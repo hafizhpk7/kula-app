@@ -226,7 +226,7 @@ Dengan flag fitur baru **masih mati**, pastikan app tidak berubah:
 1. Masuk dengan akun pemilik. Beranda, Keuangan, dan Bayi terbuka dan data lama terbaca.
 2. Catat satu transaksi tiruan lalu hapus.
 3. Buka konsol browser (DevTools) saat memakai app dan pastikan tidak ada galat `permission-denied` baru.
-4. Baru lanjut ke R0.4 (menyalakan flag satu per satu).
+4. Baru lanjut ke bagian 4 dan 5 di bawah (menyalakan flag satu per satu).
 
 ### Cara mundur
 
@@ -242,16 +242,70 @@ Dengan flag fitur baru **masih mati**, pastikan app tidak berubah:
 - Indeks bersifat tambahan. Hapus indeks yang baru lewat Console, tab **Indexes**. Untuk pengecualian bidang (`fieldOverrides`), hapus entrinya di bagian **Single field** (tab Indexes, "Exemptions").
 - Menghapus pengecualian `momenFoto.thumb` dan `penuh.foto` membuat Firestore mengindeks bidang bytes itu lagi; itu hanya masalah bila ukurannya melebihi batas indeks.
 
-**Flag fitur:** semua fitur mati secara bawaan. Mematikan fitur = hapus variabel `VITE_FEATURE_*` dan bangun ulang (cara membangun dijelaskan di R0.4). Data yang sudah ditulis tetap ada; rules tidak perlu dikembalikan hanya karena fitur dimatikan.
+**Flag fitur:** semua fitur mati secara bawaan. Mematikan fitur = hapus variabel `VITE_FEATURE_*` dan bangun ulang (lihat bagian 4). Data yang sudah ditulis tetap ada; rules tidak perlu dikembalikan hanya karena fitur dimatikan.
 
 ---
+
+---
+
+## 4. Cara flag masuk ke build produksi
+
+Hasil pemeriksaan repo (R0.4):
+
+- Flag dibaca **saat build**: `import.meta.env.VITE_FEATURE_* === "true"` di `src/config/features.ts`. Vite menanamkan nilainya ke bundel. Artinya mengubah flag **selalu butuh build baru**, dan nilai yang bukan persis `true` (mis. `TRUE`, `1`, `true ` dengan spasi) dihitung mati.
+- Repo **tidak** memuat konfigurasi hosting atau CI: tidak ada `vercel.json`, tidak ada `.github/`, `firebase.json` tidak punya bagian `hosting`, dan `.env*` di-`.gitignore` (kecuali `.env.example`), jadi `.env.production` tidak pernah masuk repo. Variabel flag karena itu harus diatur di **pengaturan platform hosting** (atau di berkas `.env.production` lokal bila Anda membangun di mesin sendiri).
+- Petunjuk hosting: PR #24 memasang Vercel Web Analytics, yang hanya aktif pada build produksi di Vercel. Jadi kemungkinan besar app dihosting di Vercel. **Ini dugaan dari repo, bukan bukti.** Konfirmasi di dashboard hosting Anda sebelum mengikuti langkah di bawah. Kalau hostingnya lain, prinsipnya sama: set variabel lingkungan lalu bangun ulang.
+
+### Langkah di Vercel (bila memang di Vercel)
+
+1. Buka proyek di dashboard Vercel, **Settings**, **Environment Variables**.
+2. Tambah variabel, mis. `VITE_FEATURE_REVISI_BAYI` dengan nilai `true`. Pilih lingkungan **Preview** dulu (untuk tes di HP), baru **Production** setelah ceklis lulus. Jangan menaruh rahasia di variabel `VITE_*`.
+3. Variabel baru **tidak** memengaruhi deployment yang sudah ada. Picu build baru: **Deployments**, deployment terakhir, **Redeploy** (atau push commit).
+4. Buka alamat deployment dan pastikan flag aktif lewat perilaku (app memakai HashRouter, jadi alamatnya `https://<host>/#/...`):
+
+| Flag | Cara memastikan aktif |
+|---|---|
+| `revisiBayi` | `/#/bayi/lainnya` terbuka (kalau mati, dialihkan ke `/#/bayi/beranda`) |
+| `tumbuhKembang` | `/#/bayi/tumbuh-kembang` terbuka |
+| `mpasi` | `/#/bayi/mpasi` terbuka |
+| `resep` | `/#/bayi/resep` terbuka |
+| `asisten` | `/#/bayi/asisten` terbuka |
+| `animasiTumbuh` | `/#/bayi/pratinjau-gerakan` terbuka |
+| `fotoMomen` | tombol "Tambah foto" aktif di form Momen |
+
+5. Mundur untuk satu flag: hapus variabelnya (atau ubah ke `false`), **Redeploy**. Untuk mundur cepat tanpa build, di dashboard Vercel pilih deployment sebelumnya lalu **Promote to Production** (atau "Instant Rollback"). Data yang sudah ditulis tetap ada.
+
+Catatan: tab Preview dan Production memakai database Firestore yang sama (konfigurasi klien ada di `firebase-applet-config.json`). **Tes di Preview menulis ke data produksi.** Pakai akun dan keluarga uji, bukan data keluarga sendiri.
+
+## 5. Urutan menyalakan
+
+Satu flag dinyalakan sekali, diuji, lalu baru berikutnya. Syarat tiap langkah:
+
+- **Rules sudah di-deploy** = bagian 3 selesai dan `diff` hasil akhirnya kosong.
+- **Ceklis** = butir bertanda ✔ di [`CEKLIS-HP.md`](CEKLIS-HP.md) untuk kelompok itu **dan** kelompok U (umum) berstatus Lulus.
+- Hanya satu flag per rilis, supaya bila ada masalah penyebabnya jelas dan mundurnya satu variabel.
+
+| # | Flag | Variabel | Syarat sebelum menyalakan di Production | Catatan |
+|---|---|---|---|---|
+| 1 | `revisiBayi` | `VITE_FEATURE_REVISI_BAYI` | Kelompok **U** dan **RB** lulus (✔). Tidak butuh rules baru | Memberi nav 4 slot, Beranda baru, dan halaman Lainnya (tempat ubin MPASI, Resep, Asisten muncul) |
+| 2 | `tumbuhKembang` | `VITE_FEATURE_TUMBUH_KEMBANG` | Rules ter-deploy (`kpsp`, `milestone`, `pengukuran`, `jurnal`, `stimulasi`, dan kolom `jenisKelamin`, `usiaKehamilanMinggu` di `babies`). **TK** lulus (✔), termasuk TK-8 (membuktikan rules produksi) | Tanpa rules, mode keluarga akan menulis dan ditolak server. Mode tamu dan pribadi tidak butuh rules baru |
+| 3 | `mpasi` lalu `resep` | `VITE_FEATURE_MPASI`, `VITE_FEATURE_RESEP` | Rules `makan` (untuk `mpasi`) dan `resepSaya` (untuk `resep`) ter-deploy. **MP** dan **RS** lulus (✔) | Satu per satu, `mpasi` dulu. Saran resep dari catatan makan butuh `mpasi` menyala |
+| 4 | `asisten` | `VITE_FEATURE_ASISTEN` | **AS** lulus (✔). Tidak menulis ke database, tidak butuh rules | Hanya mengambil dari konten yang sudah ada. Ubin Asisten bergantung pada flag di atas yang menyala (mpasi, resep, tumbuhKembang) |
+| 5 | `animasiTumbuh` | `VITE_FEATURE_ANIMASI_TUMBUH` | **AN** lulus (✔), terutama AN-2 (HP lemah) | Hanya halaman pratinjau gerakan. Seluruh pose masih `perluReview: true` |
+| 6 | `fotoMomen` | `VITE_FEATURE_FOTO_MOMEN` | **Terakhir**, dan hanya bila bagian 1 membuktikan database produksi memegang kuota gratis. Rules `jurnal` keluarga **lebih dulu** ter-deploy daripada `momenFoto`, plus indeks (`fieldOverrides`). **FM** lulus (✔). Pantau penyimpanan seminggu (FM-6) | Foto adalah penyumbang terbesar penyimpanan dan biaya |
+
+Aturan umum:
+
+- **Label tinjauan tetap tampil.** Selama konten berstatus `perluReview: true` (saat ini: 16 formulir KPSP, aturan KPSP dan pertumbuhan, 12 aktivitas stimulasi, tahap MPASI, 9 resep, semua pose 3D), layar menampilkan "menunggu tinjauan tenaga kesehatan" atau "belum ditinjau tenaga kesehatan". Ini dijaga tes `src/test/rilis/label_tinjauan.test.tsx`. Jangan mengubah `perluReview` menjadi `false` sebelum tenaga kesehatan benar-benar meninjau, dan saat itu terjadi, perbarui teks sumber bersama di `src/modules/bayi/tumbuhkembang/logic/istilah.ts`.
+- Permintaan tinjauan ke bidan: kirim tautan Preview dengan flag `tumbuhKembang`, `mpasi`, `resep`, `asisten` menyala, bukan Production.
+- Setelah tiap langkah, lihat Console peramban dan Usage Firestore selama beberapa hari sebelum lanjut.
 
 ## Ringkasan yang perlu Anda lakukan
 
 1. Cek Console (Bagian 1) dan putuskan soal kuota gratis dan fitur yang ditahan.
 2. Cadangkan rules dan indeks produksi (langkah 1) dan jalankan `diff` (langkah 2). Kirim hasil `diff` kalau ada yang di luar blok baru.
 3. Deploy indeks lalu rules dengan `--config firebase.produksi.json` (langkah 3 dan 4), lalu uji cepat (langkah 5).
-4. Lanjut ke R0.4 hanya kalau langkah 5 beres.
+4. Lanjut ke bagian 4 dan 5 (menyalakan flag bertahap) hanya kalau langkah 5 beres.
 
 ## Yang tidak dikerjakan di R0.1
 
