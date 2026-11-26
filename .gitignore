@@ -11,3 +11,7 @@ coverage/
 docs/sumber/*.pdf
 docs/sumber/*.xlsx
 docs/sumber/who/
+
+# Artefak build dan snapshot yang dibuat otomatis
+dev-dist/
+hashes.txt
