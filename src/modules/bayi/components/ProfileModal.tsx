@@ -4,7 +4,7 @@ import { BottomSheet } from "../../../components/common/BottomSheet";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { createNewProfile } from "../../../data/seed";
 import { JenisKelamin, Profile } from "../../../types";
-import { getChildAge } from "../../../utils/dates";
+import { getChildAge, todayLocal } from "../../../utils/dates";
 import { FEATURES } from "../../../config/features";
 import { FieldUsiaKehamilan } from "../tumbuhkembang/components/FieldUsiaKehamilan";
 import { FieldJenisKelamin } from "../tumbuhkembang/components/FieldJenisKelamin";
@@ -37,7 +37,7 @@ export const ProfileModal: React.FC<Props> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [panggilan, setPanggilan] = useState("");
   const [tanggalLahir, setTanggalLahir] = useState(
-    new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
+    todayLocal(new Date(Date.now() - 180 * 24 * 60 * 60 * 1000))
   );
   const [catatan, setCatatan] = useState("");
   const [usiaKehamilan, setUsiaKehamilan] = useState("");
@@ -56,7 +56,7 @@ export const ProfileModal: React.FC<Props> = ({
     if (isOpen) {
       if (initialMode === "add") {
         setPanggilan("");
-        setTanggalLahir(new Date().toISOString().split("T")[0]);
+        setTanggalLahir(todayLocal());
         setCatatan("");
         setUsiaKehamilan("");
         setJenisKelamin("");
@@ -73,7 +73,7 @@ export const ProfileModal: React.FC<Props> = ({
 
   const startAdd = () => {
     setPanggilan("");
-    setTanggalLahir(new Date().toISOString().split("T")[0]);
+    setTanggalLahir(todayLocal());
     setCatatan("");
     setUsiaKehamilan("");
     setJenisKelamin("");

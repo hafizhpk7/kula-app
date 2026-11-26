@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Lipat } from "../../../components/common/Lipat";
+import { todayLocal } from "../../../utils/dates";
 import { ClaimStatus, FacilityType, ScheduleRow, VaccineRecord } from "../../../types";
 
 interface Props {
@@ -18,7 +19,7 @@ export const RecordModal: React.FC<Props> = ({
   onClose,
   onSave
 }) => {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = todayLocal();
 
   const [diberikan, setDiberikan] = useState<boolean>(record?.diberikan ?? true);
   const [tanggalDiberikan, setTanggalDiberikan] = useState<string>(

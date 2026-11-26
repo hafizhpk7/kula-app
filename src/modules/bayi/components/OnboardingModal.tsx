@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { Baby } from "lucide-react";
 import { createNewProfile } from "../../../data/seed";
 import { Profile } from "../../../types";
+import { todayLocal } from "../../../utils/dates";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
   const [panggilan, setPanggilan] = useState("");
   const [tanggalLahir, setTanggalLahir] = useState(
-    new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
+    todayLocal(new Date(Date.now() - 180 * 24 * 60 * 60 * 1000))
   );
   const [errorMsg, setErrorMsg] = useState("");
   const namaRef = useRef<HTMLInputElement>(null);
