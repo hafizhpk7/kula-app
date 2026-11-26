@@ -36,7 +36,7 @@ Branch `fix/audit-ui-ux`. Label bukti: [lihat] diukur/dilihat di browser, [kode]
 | DATA-1 | Selesai | Urungkan hanya memulihkan catatan; tes `quickmark_undo` |
 | A11Y-1 | Selesai | [lihat] sheet |
 | A11Y-2 | Selesai | `border-field` |
-| A11Y-3 | Sebagian | Form Keuangan dan Auth sudah `aria-invalid`/`FieldError`. Form Bayi, Keluarga, Gabung belum |
+| A11Y-3 | Selesai (R0.3) | Form Keuangan, Auth, Bayi (Onboarding, Profil, Jadwal kustom), Keluarga (Buat, Ubah nama), dan Gabung memakai `FieldError` + `aria-invalid` + `aria-describedby`; tes `r03_a11y_form.test.tsx` |
 | A11Y-4, A11Y-5 | Selesai | `text-danger-text`, `text-warning-text` |
 | A11Y-6 + UI-1 | Selesai | 0 target kecil setelah perbaikan saklar |
 | A11Y-7 | Sebagian | `role="img"` dan label teks, kontur batang. Seri grafik masih berbeda terutama oleh hue |

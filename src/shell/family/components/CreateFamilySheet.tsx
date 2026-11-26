@@ -4,6 +4,7 @@ import { db } from "../../../services/firebase";
 import { useAuth } from "../../../context/AuthContext";
 import { useToast } from "../../../components/common/Toast";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { rayakan } from "../../../components/common/Perayaan";
 import { useFamily } from "../context/FamilyContext";
 import { Relation, RELATIONS, RELATION_LABELS } from "../types";
@@ -26,6 +27,9 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
   const [migrateDataChecked, setMigrateDataChecked] = useState(true);
   const [hasPersonalCloudData, setHasPersonalCloudData] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; relation?: string; display?: string }>({});
+  const hapusError = (k: "name" | "relation" | "display") =>
+    setErrors((prev) => (prev[k] ? { ...prev, [k]: undefined } : prev));
 
   // Cek apakah ada data keuangan pribadi di cloud (untuk kotak centang migrasi)
   useEffect(() => {
@@ -52,19 +56,16 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
   const handleCreateFamily = async (e: React.FormEvent) => {
     e.preventDefault();
     const nameErr = validateFamilyName(createName);
-    if (nameErr) {
-      showToast(nameErr);
-      return;
-    }
-    if (!createRelation) {
-      showToast("Pilih hubungan Anda dalam keluarga.");
-      return;
-    }
+    const relationErr = createRelation ? null : "Pilih hubungan Anda dalam keluarga.";
     const displayErr = validateDisplayName(createDisplayName);
-    if (displayErr) {
-      showToast(displayErr);
+    if (nameErr || relationErr || displayErr || !createRelation) {
+      setErrors({ name: nameErr ?? undefined, relation: relationErr ?? undefined, display: displayErr ?? undefined });
+      // Fokus ke kolom salah pertama, sesuai urutan di layar.
+      const pertama = nameErr ? "create-family-name" : relationErr ? "create-family-relation" : "create-family-display-name";
+      document.getElementById(pertama)?.focus();
       return;
     }
+    setErrors({});
 
     setCreating(true);
     try {
@@ -118,12 +119,17 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
             id="create-family-name"
             type="text"
             value={createName}
-            onChange={(e) => setCreateName(e.target.value)}
+            onChange={(e) => {
+              setCreateName(e.target.value);
+              hapusError("name");
+            }}
             placeholder="misal: Keluarga Ardiansyah"
             maxLength={80}
             required
+            {...ariaField("create-family-name", errors.name)}
             className={field}
           />
+          <FieldError id="create-family-name">{errors.name}</FieldError>
         </div>
 
         <div className="space-y-1.5">
@@ -133,8 +139,12 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
           <select
             id="create-family-relation"
             value={createRelation}
-            onChange={(e) => setCreateRelation(e.target.value as Relation)}
+            onChange={(e) => {
+              setCreateRelation(e.target.value as Relation);
+              hapusError("relation");
+            }}
             required
+            {...ariaField("create-family-relation", errors.relation)}
             className={field}
           >
             <option value="" disabled>
@@ -146,6 +156,7 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
               </option>
             ))}
           </select>
+          <FieldError id="create-family-relation">{errors.relation}</FieldError>
         </div>
 
         <div className="space-y-1.5">
@@ -156,12 +167,17 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
             id="create-family-display-name"
             type="text"
             value={createDisplayName}
-            onChange={(e) => setCreateDisplayName(e.target.value)}
+            onChange={(e) => {
+              setCreateDisplayName(e.target.value);
+              hapusError("display");
+            }}
             placeholder="Nama Anda"
             maxLength={80}
             required
+            {...ariaField("create-family-display-name", errors.display)}
             className={field}
           />
+          <FieldError id="create-family-display-name">{errors.display}</FieldError>
         </div>
 
         {hasPersonalCloudData && (

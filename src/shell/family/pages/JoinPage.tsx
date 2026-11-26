@@ -8,6 +8,7 @@ import { Invite, RELATION_LABELS, ROLE_LABELS } from "../types";
 import { formatInviteCode, normalizeInviteCode, resolveDefaultDisplayName } from "../utils";
 import { belum, pesanPengguna } from "../../../utils/pesanError";
 import * as familyService from "../service/family";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 
 export const JoinPage: React.FC = () => {
   const navigate = useNavigate();
@@ -114,8 +115,9 @@ export const JoinPage: React.FC = () => {
           </div>
         )}
 
-        {errorMsg && (
-          <div className="p-3.5 rounded-xl border border-danger/40 bg-danger-tint text-danger-text text-[13px] flex items-start gap-2">
+        {/* Galat langkah 1 (kode) tampil di bawah kolom kodenya; galat langkah 2 (gabung) di banner ini. */}
+        {errorMsg && invite && (
+          <div role="alert" className="p-3.5 rounded-xl border border-danger/40 bg-danger-tint text-danger-text text-[13px] flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -140,6 +142,7 @@ export const JoinPage: React.FC = () => {
                 value={rawCode}
                 onChange={handleCodeInputChange}
                 maxLength={11}
+                {...ariaField("invite-code-input", errorMsg ?? undefined)}
                 placeholder="XXXXX-XXXXX"
                 disabled={previewLoading || isGuest}
                 className="flex-1 px-3.5 py-2.5 bg-surface-sunken border border-border rounded-xl text-center font-mono font-bold tracking-wider uppercase text-base focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[44px]"
@@ -153,6 +156,7 @@ export const JoinPage: React.FC = () => {
                 {previewLoading ? "Memeriksa..." : "Periksa"}
               </button>
             </div>
+            <FieldError id="invite-code-input">{errorMsg}</FieldError>
           </div>
         ) : (
           /* Step 2: Preview & Confirm Join */

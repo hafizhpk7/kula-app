@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Plus, Trash2, Edit2 } from "lucide-react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { createNewProfile } from "../../../data/seed";
 import { JenisKelamin, Profile } from "../../../types";
 import { getChildAge } from "../../../utils/dates";
@@ -42,6 +43,13 @@ export const ProfileModal: React.FC<Props> = ({
   const [usiaKehamilan, setUsiaKehamilan] = useState("");
   const [jenisKelamin, setJenisKelamin] = useState<"" | JenisKelamin>("");
   const [errorMsg, setErrorMsg] = useState("");
+  // Kolom yang salah, supaya pesan tampil di bawah kolomnya dan kolom itu yang difokuskan.
+  const [errorField, setErrorField] = useState<"panggilan" | "usia" | null>(null);
+  const namaRef = useRef<HTMLInputElement>(null);
+  const limpaskanError = () => {
+    setErrorMsg("");
+    setErrorField(null);
+  };
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   React.useEffect(() => {
@@ -52,12 +60,12 @@ export const ProfileModal: React.FC<Props> = ({
         setCatatan("");
         setUsiaKehamilan("");
         setJenisKelamin("");
-        setErrorMsg("");
+        limpaskanError();
         setConfirmDeleteId(null);
         setMode("add");
       } else {
         setMode("list");
-        setErrorMsg("");
+        limpaskanError();
         setConfirmDeleteId(null);
       }
     }
@@ -69,7 +77,7 @@ export const ProfileModal: React.FC<Props> = ({
     setCatatan("");
     setUsiaKehamilan("");
     setJenisKelamin("");
-    setErrorMsg("");
+    limpaskanError();
     setConfirmDeleteId(null);
     setMode("add");
   };
@@ -81,7 +89,7 @@ export const ProfileModal: React.FC<Props> = ({
     setCatatan(p.catatan || "");
     setUsiaKehamilan(typeof p.usiaKehamilanMinggu === "number" ? String(p.usiaKehamilanMinggu) : "");
     setJenisKelamin(p.jenisKelamin ?? "");
-    setErrorMsg("");
+    limpaskanError();
     setConfirmDeleteId(null);
     setMode("edit");
   };
@@ -90,6 +98,8 @@ export const ProfileModal: React.FC<Props> = ({
     e.preventDefault();
     if (!panggilan.trim()) {
       setErrorMsg("Isi nama panggilan anak dulu.");
+      setErrorField("panggilan");
+      namaRef.current?.focus();
       return;
     }
 
@@ -97,6 +107,7 @@ export const ProfileModal: React.FC<Props> = ({
     const usia = FEATURES.tumbuhKembang ? parseUsiaKehamilan(usiaKehamilan) : ({ ok: true, nilai: undefined } as const);
     if (!usia.ok) {
       setErrorMsg(usia.pesan);
+      setErrorField("usia");
       return;
     }
 
@@ -144,8 +155,8 @@ export const ProfileModal: React.FC<Props> = ({
       title={mode === "list" ? "Kelola profil anak" : mode === "add" ? "Tambah profil anak" : "Ubah profil anak"}
     >
         <div className="space-y-4 text-[14px]">
-          {errorMsg && (
-            <div className="p-3 bg-danger-tint text-danger-text rounded-control text-[13px]">
+          {errorMsg && !errorField && (
+            <div role="alert" className="p-3 bg-danger-tint text-danger-text rounded-control text-[13px]">
               {errorMsg}
             </div>
           )}
@@ -259,25 +270,33 @@ export const ProfileModal: React.FC<Props> = ({
           ) : (
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-1">
-                <label className="text-[13px] font-medium text-text">
+                <label htmlFor="profil-nama" className="text-[13px] font-medium text-text">
                   Nama panggilan anak
                 </label>
                 <input
+                  id="profil-nama"
+                  ref={namaRef}
                   type="text"
                   required
                   value={panggilan}
                   maxLength={40}
-                  onChange={(e) => setPanggilan(e.target.value)}
+                  {...ariaField("profil-nama", errorField === "panggilan" ? errorMsg : undefined)}
+                  onChange={(e) => {
+                    setPanggilan(e.target.value);
+                    if (errorField === "panggilan") limpaskanError();
+                  }}
                   placeholder="Contoh: Kayla / Danis"
                   className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
+                <FieldError id="profil-nama">{errorField === "panggilan" ? errorMsg : undefined}</FieldError>
               </div>
 
               <div className="space-y-1">
-                <label className="text-[13px] font-medium text-text">
+                <label htmlFor="profil-lahir" className="text-[13px] font-medium text-text">
                   Tanggal lahir
                 </label>
                 <input
+                  id="profil-lahir"
                   type="date"
                   required
                   value={tanggalLahir}
@@ -287,7 +306,14 @@ export const ProfileModal: React.FC<Props> = ({
               </div>
 
               {FEATURES.tumbuhKembang && <FieldJenisKelamin value={jenisKelamin} onChange={setJenisKelamin} />}
-              {FEATURES.tumbuhKembang && <FieldUsiaKehamilan value={usiaKehamilan} onChange={setUsiaKehamilan} />}
+              {FEATURES.tumbuhKembang && <FieldUsiaKehamilan
+                  value={usiaKehamilan}
+                  onChange={(v) => {
+                    setUsiaKehamilan(v);
+                    if (errorField === "usia") limpaskanError();
+                  }}
+                  error={errorField === "usia" ? errorMsg : undefined}
+                />}
 
               <div className="space-y-1">
                 <label className="text-[13px] font-medium text-text">
