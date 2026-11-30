@@ -11,6 +11,8 @@ import { AturanKategori, Category, DrafTransaksi, FinanceConfig, TemplatPenyedia
 import { usulkanKategori, pelajariAturan } from "../draf/aturan";
 import { alasanMasukanTidakSah, bangunDraf, dompetBawaan, MasukanDraf, transaksiDariDraf } from "../draf/bangun";
 import { kunciKandidat } from "../draf/kunci";
+import { terbitkanPengingat } from "../../push/sumber";
+import { pengingatMendatang, untukPush } from "../../pengingat/pengingatMendatang";
 import { buatTemplat, idTemplat, MAKS_TEMPLAT, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { jenisKeTipe } from "../draf/normalisasi";
 import { buildRecurringTransaction } from "../utils/recurring";
@@ -162,6 +164,12 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     () => (FEATURES.tagihan && adaAturanTagihan ? hitungTagihan(recurringRules, (id) => idBayarTagihan.has(id), todayLocal()) : []),
     [adaAturanTagihan, recurringRules, idBayarTagihan]
   );
+
+  // Push (PN2): terbitkan tagihan sebagai {jenis, tanggal} saja (tanpa nama atau nominal) untuk disinkronkan ke jadwal push
+  useEffect(() => {
+    if (!FEATURES.pushNotif) return;
+    terbitkanPengingat("keuangan", untukPush(pengingatMendatang({ sekarang: new Date(), tagihan, anak: [] })).filter((e) => e.jenis === "tagihan"));
+  }, [tagihan]);
 
   // Evaluate recurring rules engine on mount / rules change
   useEffect(() => {

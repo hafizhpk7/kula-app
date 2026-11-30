@@ -128,4 +128,4 @@ developers.cloudflare.com: `workers/platform/limits`, `workers/platform/pricing`
 | D4 | Jadwal bawaan (imunisasi H-7 dan H-1, KPSP H-7 dan H-1, tagihan H-3 dan hari-H) dan jam pengingat 08:00? | **Ikut**, bisa diubah per jenis |
 | D5 | Lanjut PN2? Butuh: akun Cloudflare gratis (lu yang daftar), persetujuan `wrangler` sebagai devDependency | **Ya**, setelah D1 sampai D4 |
 
-Disetujui. PN2 dimulai dengan pertanyaan soal `wrangler` dan branch dasar.
+Disetujui. PN2 diimplementasikan di branch `feat/pn2-push` (Worker di `worker/`, app di `src/modules/push/`); langkah deploy di `PUSH-DEPLOY.md`. Pengiriman ke layanan push sungguhan belum diuji.

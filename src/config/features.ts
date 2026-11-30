@@ -20,6 +20,8 @@
  *   dan rules `drafTransaksi` di-deploy.
  * - `tangkapTeks`: Keuangan v2, "Tempel teks" notifikasi dan "Bagikan ke Kula" (Web Share Target) ke "Perlu dicek" (K4a). Diproses di perangkat.
  *   Butuh flag `drafTransaksi` dan rules `drafTransaksi` di-deploy. Flag ini juga menambah `share_target` ke manifest PWA saat build.
+ * - `pushNotif`: push notifikasi gratis untuk pengingat imunisasi, KPSP, dan tagihan (PN2, docs/fitur/PUSH-OPSI.md). Butuh Worker Cloudflare yang
+ *   sudah di-deploy (docs/fitur/PUSH-DEPLOY.md) serta `VITE_PUSH_WORKER_URL` dan `VITE_VAPID_PUBLIC_KEY` saat build. Flag ini juga menambah handler push ke service worker.
  * - `fotoMomen`: foto di Momen (R3b, D4; docs/fitur/USULAN-R3B.md). Butuh rules dan indeks R3b sudah di-deploy.
  */
 export const FEATURES = {
@@ -33,5 +35,6 @@ export const FEATURES = {
   drafTransaksi: import.meta.env.VITE_FEATURE_DRAF_TRANSAKSI === "true",
   tagihan: import.meta.env.VITE_FEATURE_TAGIHAN === "true",
   imporCsv: import.meta.env.VITE_FEATURE_IMPOR_CSV === "true",
-  tangkapTeks: import.meta.env.VITE_FEATURE_TANGKAP_TEKS === "true"
+  tangkapTeks: import.meta.env.VITE_FEATURE_TANGKAP_TEKS === "true",
+  pushNotif: import.meta.env.VITE_FEATURE_PUSH_NOTIF === "true"
 } as const;
