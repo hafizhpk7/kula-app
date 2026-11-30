@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           // Chunk three bersama (±910 kB) dan pemakainya (maskot 3D, ilustrasi gerakan) hanya diunduh saat dipakai.
           // Jangan diunduh paksa oleh setiap HP yang memasang PWA; di-cache saat dipakai (runtime caching di bawah).
-          globIgnores: ['**/three-*.js', '**/KulaMascot-*.js', '**/AnimasiTumbuh3D-*.js', ...(pushNotif ? [] : ['push-sw.js'])],
+          globIgnores: ['**/three-*.js', '**/KulaMascot-*.js', '**/AnimasiTumbuh3D-*.js'],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/(three|KulaMascot|AnimasiTumbuh3D)-[^/]+\.js$/i,
