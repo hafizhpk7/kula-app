@@ -42,3 +42,11 @@ export function useVaccineCostSources(): VaccineCostSource[] {
     }));
   }, [appState?.profiles]);
 }
+
+// Foto: dipakai Keuangan untuk foto struk (L1), memakai ulang pemampat, pembuang EXIF, dan penyimpanan perangkat foto momen.
+export { siapkanFoto, GalatFoto, BATAS_FOTO } from "./momen/foto/kompres";
+export type { FotoSiap, BatasUkuran } from "./momen/foto/kompres";
+export type { MimeFoto } from "./momen/foto/metadata";
+export { tokoFotoPerangkat } from "./momen/foto/tokoLokal";
+export type { TokoFoto, RekamanFoto } from "./momen/foto/tokoLokal";
+export { kuotaHabis } from "./momen/foto/layanan";

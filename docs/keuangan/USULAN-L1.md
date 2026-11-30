@@ -1,6 +1,6 @@
 # L1: Foto struk (jalur foto momen, dengan pagar)
 
-Status: **usulan, menunggu "ok"**. Belum ada kode. Menambah koleksi, field, dan rules, jadi diusulkan dulu (gerbang skema).
+Status: **disetujui (D1 sampai D6 ikut rekomendasi) dan diimplementasikan** di branch `feat/l1-foto-struk` (dari `feat/k7-biaya-anak`), di balik flag `fotoStruk` (`VITE_FEATURE_FOTO_STRUK`, default mati). **Rules dan indeks belum di-deploy**; perintahnya di bagian 6. **Flag tidak boleh dinyalakan di produksi sebelum batas AI shared quota dicek.**
 
 ## 0. Gerbang kuota (hasil cek Console, 2026-11-30)
 
@@ -128,4 +128,19 @@ Aditif: transaksi dan draf lama lolos (field boleh tidak ada); tidak ada aturan 
 | D5 | Tanpa OCR dan tanpa membaca isi struk? | **Ya**, tegas di UI dan dokumen |
 | D6 | Kuota harian habis: transaksi tersimpan tanpa foto (tanpa antrean draf)? | **Ya** |
 
-Setelah "ok": implementasi, tes rules di emulator, lalu gue tulis perintah deploy rules dan indeks (`diff` dulu) untuk lu. Gue tidak men-deploy, dan flag tidak dinyalakan sebelum lu cek batas AI shared quota.
+## 6. Hasil implementasi
+
+- **Rules dan indeks:** `strukFoto` (pribadi dan keluarga) dengan `penuh/data`, `fotoStrukId` pada transaksi dan draf, izin `fotoStrukId` di `isDrafUpdateSah`, pengecualian indeks `thumb`. `tests/rules/struk.test.ts` (batas ukuran persis 15.360 dan 160.000, bukan-admin ditolak, tanpa update, bentuk id, field asing, draf bisa dilampiri foto, transaksi dan draf lama lolos). `npm run test:rules` hijau (230).
+- **Dipakai ulang:** pemampat, pembuang EXIF, dan toko perangkat foto momen, lewat `bayi/public.ts` (aturan arsitektur T-ARCH-1 tetap berlaku). Pemampat menerima batas sebagai parameter (bawaan: batas momen); toko perangkat menerima nama basis data (`kula-struk-foto`).
+- **Kode:** `src/modules/keuangan/struk/` (batas, layanan tamu dan Firestore, hook thumbnail dan foto penuh), `components/FotoStrukField.tsx`, form transaksi, Perlu dicek, badge "Ada foto struk" di baris transaksi.
+- **Perilaku:** foto baru disimpan sebelum transaksi; gagal (penuh 60, kuota habis, jaringan) = transaksi tetap tersimpan tanpa foto, dengan pesan. Mengganti atau melepas foto menghapus yang lama. Hapus transaksi menghapus fotonya **setelah 10 detik** (jendela "Urungkan"; urungkan memulihkan transaksi beserta foto). Konfirmasi draf membawa `fotoStrukId` ke transaksi tanpa menyalin foto. "Hapus semua data keuangan" menghapus koleksi `strukFoto`. Draf yang dibuang tidak menghapus fotonya (bisa diurungkan); foto yatim akibat aplikasi ditutup dalam 10 detik itu masih dihitung ke batas 60 (celah kecil, diterima).
+- **Mengubah transaksi tanpa kunci `fotoStrukId`** (flag mati) mempertahankan fotonya; badge dan kolom foto hanya tampil bila flag menyala.
+- **Diuji di browser** (emulator, rules sungguhan, admin keluarga, canvas sungguhan): foto 727 KB menjadi **76,8 KB WebP (960×1280)**, thumbnail 8 KB, tersimpan di `strukFoto`, transaksi menyimpan `fotoStrukId`, thumbnail dan foto penuh dibaca kembali dengan teks struk terbaca. Belum diuji di HP (kamera), dan belum diuji terhadap kuota produksi.
+
+**Deploy rules dan indeks (untuk Anda)**, setelah `diff` dengan produksi sesuai `docs/rilis/RILIS-0.md` bagian 3, dan **setelah cek batas AI shared quota**:
+
+```bash
+npx firebase-tools deploy --only firestore:rules,firestore:indexes --project enhanced-airline-rghtt --config firebase.produksi.json
+```
+
+Peringatan indeks: bila di Console pernah dibuat indeks manual, `firestore:indexes` menawarkan menghapusnya; jawab "No" atau ekspor dulu (lihat `USULAN-R3B.md` bagian 3).
