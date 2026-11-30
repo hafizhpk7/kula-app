@@ -11,3 +11,6 @@ coverage/
 docs/sumber/*.pdf
 docs/sumber/*.xlsx
 docs/sumber/who/
+
+# Worker push (PN2): state lokal wrangler
+worker/.wrangler/
