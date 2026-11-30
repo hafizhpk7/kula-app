@@ -10,7 +10,7 @@ import {
   Legend,
   CartesianGrid
 } from "recharts";
-import { ShieldAlert, Info, Plus, ArrowRight, RefreshCw, AlertTriangle, ChevronRight, Inbox } from "lucide-react";
+import { FileBarChart, ShieldAlert, Info, Plus, ArrowRight, RefreshCw, AlertTriangle, ChevronRight, Inbox } from "lucide-react";
 import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
 import { MODULE_REGISTRY } from "../../registry";
@@ -104,6 +104,17 @@ export const RingkasanPage: React.FC = () => {
     <PageHeader
       title="Ringkasan"
       subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
+      action={
+        FEATURES.laporanKeuangan ? (
+          <Link
+            to="/keuangan-keluarga/laporan"
+            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
+          >
+            <FileBarChart className="w-4 h-4" aria-hidden="true" />
+            <span>Laporan</span>
+          </Link>
+        ) : undefined
+      }
     />
   );
 

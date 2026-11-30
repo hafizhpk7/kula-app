@@ -58,6 +58,14 @@ export interface FinanceContextType {
 
   deleteAllFinanceData: () => Promise<void>;
 
+  // ---- Laporan (K6) ----
+  laporanSumber: {
+    /** Langganan transaksi manual untuk rentang tanggal (yyyy-MM-dd) di luar jendela Ringkasan. */
+    berlangganan: (range: { from: string; to: string }, onData: (txs: Transaction[]) => void, onError: (e: Error) => void) => () => void;
+    /** Transaksi + biaya vaksin (bila disertakan di pengaturan) untuk rentang itu. */
+    gabungVaksin: (txs: Transaction[], range: { from: string; to: string }) => LedgerEntry[];
+  };
+
   // ---- Perlu dicek (K2). Kosong dan tidak berlangganan bila flag drafTransaksi mati. ----
   /** Draf berstatus "baru". */
   draf: DrafTransaksi[];

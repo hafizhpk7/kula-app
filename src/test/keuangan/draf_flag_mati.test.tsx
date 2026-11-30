@@ -111,3 +111,12 @@ describe("flag tangkapTeks mati", () => {
     expect(ambilBagikan()).toBeNull();
   });
 });
+
+describe("flag laporanKeuangan mati", () => {
+  it("rute /laporan dialihkan ke Ringkasan dan tidak ada tautan Laporan", async () => {
+    window.location.hash = "#/keuangan-keluarga/laporan";
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Ringkasan" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Laporan/ })).not.toBeInTheDocument();
+  });
+});

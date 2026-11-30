@@ -313,6 +313,20 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return [...manualLedger, ...filteredVax];
   }, [manualTransactions, vaxEntries, config.includeVaccineCosts, windowRange]);
 
+  // Laporan (K6): rentang bulan yang lebih lebar daripada jendela Ringkasan, dibaca hanya saat layar Laporan terbuka
+  const laporanSumber = useMemo(
+    () => ({
+      berlangganan: (range: { from: string; to: string }, onData: (txs: Transaction[]) => void, onError: (e: Error) => void) =>
+        repository.subscribeTransactions(range, onData, onError),
+      gabungVaksin: (txs: Transaction[], range: { from: string; to: string }): LedgerEntry[] => {
+        const manual: LedgerEntry[] = txs.map((tx) => ({ ...tx, source: "manual" as const, readOnly: false }));
+        if (!config.includeVaccineCosts) return manual;
+        return [...manual, ...vaxEntries.filter((ve) => ve.date >= range.from && ve.date <= range.to)];
+      }
+    }),
+    [repository, vaxEntries, config.includeVaccineCosts]
+  );
+
   // Transaction Handlers
   const addTransaction = useCallback(
     async (input: {
@@ -980,6 +994,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,
@@ -1029,6 +1044,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,
