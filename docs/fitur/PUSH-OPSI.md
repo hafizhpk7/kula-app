@@ -1,6 +1,6 @@
 # Push notifikasi gratis: rancangan final (PN1)
 
-Status: **rancangan final, menunggu "ok"** (dokumen saja, tanpa kode produksi). Menggantikan versi "opsi" sebelumnya, yang merekomendasikan menunda karena Functions butuh paket Firebase berbayar. Rancangan ini tidak memakai Firebase Functions maupun FCM, jadi tidak butuh paket berbayar.
+Status: **disetujui (D1 sampai D5 ikut rekomendasi)**. Dokumen saja, tanpa kode produksi; implementasi di PN2. Menggantikan versi "opsi" sebelumnya, yang merekomendasikan menunda karena Functions butuh paket Firebase berbayar. Rancangan ini tidak memakai Firebase Functions maupun FCM, jadi tidak butuh paket berbayar.
 
 Label: **[dokumen]** angka dibaca dari dokumentasi resmi pada 2026-11-30 (halaman disebut di bagian 9). **[verifikasi]** belum terbaca dari sumber resmi atau perlu diukur saat PN2; jangan dijadikan dasar sebelum dicek. **[estimasi]** hitungan sendiri.
 
@@ -128,4 +128,4 @@ developers.cloudflare.com: `workers/platform/limits`, `workers/platform/pricing`
 | D4 | Jadwal bawaan (imunisasi H-7 dan H-1, KPSP H-7 dan H-1, tagihan H-3 dan hari-H) dan jam pengingat 08:00? | **Ikut**, bisa diubah per jenis |
 | D5 | Lanjut PN2? Butuh: akun Cloudflare gratis (lu yang daftar), persetujuan `wrangler` sebagai devDependency | **Ya**, setelah D1 sampai D4 |
 
-**STOP.** Menunggu "ok" sebelum PN2.
+Disetujui. PN2 dimulai dengan pertanyaan soal `wrangler` dan branch dasar.
