@@ -9,6 +9,7 @@ import { TagihanPage } from "./pages/TagihanPage";
 import { ImporCsvPage } from "./pages/ImporCsvPage";
 import { TempelTeksPage } from "./pages/TempelTeksPage";
 import { LaporanPage } from "./pages/LaporanPage";
+import { BiayaAnakPage } from "./pages/BiayaAnakPage";
 import { AjariKulaPage } from "./pages/AjariKulaPage";
 import { FEATURES } from "../../config/features";
 import { RingkasanPage } from "./pages/RingkasanPage";
@@ -26,6 +27,7 @@ export const KeuanganModule: React.FC = () => {
           <Route path="anggaran" element={<AnggaranPage />} />
           <Route path="tabungan" element={<TabunganPage />} />
           <Route path="pengaturan" element={<PengaturanPage />} />
+          {FEATURES.biayaAnak && <Route path="biaya-anak" element={<BiayaAnakPage />} />}
           {FEATURES.laporanKeuangan && <Route path="laporan" element={<LaporanPage />} />}
           {FEATURES.drafTransaksi && <Route path="perlu-dicek" element={<PerluDicekPage />} />}
           {FEATURES.tagihan && <Route path="tagihan" element={<TagihanPage />} />}

@@ -1,6 +1,6 @@
 # K7: Biaya per anak (`anakId` pada transaksi)
 
-Status: **usulan, menunggu "ok"**. Belum ada kode. Perubahan skema (satu field opsional) dan rules, jadi diusulkan dulu (gerbang skema).
+Status: **disetujui (D1 sampai D5 ikut rekomendasi) dan diimplementasikan** di branch `feat/k7-biaya-anak` (dari `feat/k6-laporan`), di balik flag `biayaAnak` (`VITE_FEATURE_BIAYA_ANAK`, default mati). **Rules belum di-deploy**; perintahnya di bagian 7.
 
 ## 1. Yang diminta
 
@@ -77,4 +77,17 @@ Tes rules (emulator): `anakId` valid, format salah ditolak, field asing lain tet
 | D4 | Mode keluarga: biaya vaksin tetap tidak dihitung (keputusan P8), sehingga laporan keluarga hanya memuat transaksi berlabel? | **Ikuti P8**; laporan menjelaskannya dengan satu kalimat |
 | D5 | Satu transaksi untuk satu anak saja (biaya bersama dibiarkan tanpa label, tidak dibagi)? | **Ya**; pembagian antar anak ditunda |
 
-Setelah "ok": implementasi, tes rules di emulator, lalu gue tulis perintah deploy rules (`diff` dulu) untuk lu. Gue tidak men-deploy.
+## 7. Hasil implementasi
+
+- Rules `anakId` di `isValidFinanceTx` (pribadi) dan `isValidFamilyFinanceTx` (keluarga), `tests/rules/anak.test.ts` (7 kasus), `npm run test:rules` hijau (221).
+- Tipe, repository (Local, Cloud, Family; baca, tulis, ubah, konfirmasi draf, unggah data tamu), provider (`addTransaction`, `updateTransaction`, `konfirmasiDraf`, `konfirmasiBanyak`). **Mengubah transaksi tanpa mengirim kunci `anakId` mempertahankan label** (jalur lama dan flag mati tidak menghapusnya); kunci ada tetapi kosong menghapus label.
+- UI: "Untuk anak" di form transaksi (hanya pengeluaran), "Untuk anak" di baris Perlu dicek (berlaku saat dikonfirmasi; draf tidak berubah), halaman `#/keuangan-keluarga/biaya-anak`, tautan di Pengaturan Keuangan. Pilihan anak dari `useDaftarAnak()` (id dan nama panggilan saja) di `bayi/public.ts`.
+- Laporan: per anak total, bagian transaksi berlabel dan biaya vaksin (terpisah), rincian kategori, perbandingan bulan lalu, tren 6 bulan (tabel), baris "Belum dilabeli", ekspor Excel. Mode keluarga: catatan bahwa biaya vaksin belum dihitung (P8).
+- Satu bug ketemu lewat tes dan sudah diperbaiki: pilihan anak transaksi sebelumnya ikut terbawa ke transaksi baru di form.
+- Diuji ujung ke ujung di browser (emulator, rules sungguhan, admin keluarga): profil anak dibuat lewat UI, transaksi tersimpan dengan `anakId`, laporan tampil. Belum diuji di HP.
+
+**Deploy rules (untuk Anda)**, setelah `diff` dengan produksi sesuai `docs/rilis/RILIS-0.md` bagian 3. Rules ini menambah `anakId` (K7) di atas K2, K4b, dan K5:
+
+```bash
+npx firebase-tools deploy --only firestore:rules --project enhanced-airline-rghtt --config firebase.produksi.json
+```

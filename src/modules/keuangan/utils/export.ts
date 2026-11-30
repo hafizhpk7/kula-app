@@ -3,6 +3,7 @@ import { FinanceConfig, LedgerEntry } from "../types";
 import { resolveCategoryName } from "./categories";
 import { monthKeyOf } from "./dates";
 import { summarizeMonth } from "./calculations";
+import { LaporanBiayaAnak } from "./biayaAnak";
 import { LaporanBulanan, LaporanTahunan, SeriKategori, TitikTren } from "./laporan";
 
 export function buildExportRows(
@@ -170,4 +171,27 @@ export function exportLaporanToExcel(sheets: SheetLaporan[], namaBerkas: string)
   const wb = XLSX.utils.book_new();
   for (const s of sheets) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s.baris), s.nama.slice(0, 31));
   XLSX.writeFile(wb, namaBerkas);
+}
+
+/** Isi berkas Excel "Biaya per anak": ringkasan per anak, rincian kategori, tren bulanan, dan yang belum dilabeli. */
+export function buildBiayaAnakSheets(l: LaporanBiayaAnak): SheetLaporan[] {
+  const ringkas: BarisSheet[] = l.anak.map((a) => ({
+    Anak: a.nama,
+    "Total (Rp)": a.total,
+    "Transaksi berlabel (Rp)": a.transaksi,
+    "Biaya vaksin dari Bayi (Rp)": a.vaksin,
+    "Bulan lalu (Rp)": a.sebelumnya
+  }));
+  const kategori: BarisSheet[] = l.anak.flatMap((a) => a.kategori.map((k) => ({ Anak: a.nama, Kategori: k.nama, "Total (Rp)": k.total })));
+  const tren: BarisSheet[] = l.tren.seri.map((s) => {
+    const b: BarisSheet = { Anak: s.nama };
+    l.tren.bulan.forEach((m, i) => (b[m] = s.nilai[i]));
+    return b;
+  });
+  return [
+    { nama: "Ringkasan", baris: ringkas },
+    { nama: "Kategori", baris: kategori },
+    { nama: "Tren", baris: tren },
+    { nama: "Belum dilabeli", baris: [{ Keterangan: "Pengeluaran kategori anak tanpa label (Rp)", Nilai: l.belumDilabeli.total }, { Keterangan: "Jumlah transaksi", Nilai: l.belumDilabeli.jumlah }] }
+  ];
 }

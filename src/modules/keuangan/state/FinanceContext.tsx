@@ -23,6 +23,8 @@ export interface FinanceContextType {
     walletId?: string;
     date: string;
     note?: string;
+    /** K7: id anak tujuan biaya (opsional). */
+    anakId?: string;
   }) => Promise<{ ok: boolean; errors?: any }>;
 
   updateTransaction: (
@@ -34,6 +36,8 @@ export interface FinanceContextType {
       walletId?: string;
       date: string;
       note?: string;
+      /** Kunci ada tetapi kosong = hapus label anak; kunci tidak ada = pertahankan. */
+      anakId?: string;
     }
   ) => Promise<{ ok: boolean; errors?: any }>;
 
@@ -80,8 +84,8 @@ export interface FinanceContextType {
   bolehUbahDraf: boolean;
   /** Pintu masuk bersama untuk CSV (K3), pengurai teks (K4), dan Android (NA): hanya hasil uraian. */
   tambahDraf: (masukan: MasukanDraf[]) => Promise<{ baru: number; duplikat: number; tidakSah: number }>;
-  konfirmasiDraf: (id: string, categoryId: string, walletId?: string) => Promise<{ ok: boolean; error?: string }>;
-  konfirmasiBanyak: (item: { id: string; categoryId: string }[]) => Promise<{ berhasil: number; gagal: number }>;
+  konfirmasiDraf: (id: string, categoryId: string, walletId?: string, anakId?: string) => Promise<{ ok: boolean; error?: string }>;
+  konfirmasiBanyak: (item: { id: string; categoryId: string; anakId?: string }[]) => Promise<{ berhasil: number; gagal: number }>;
   buangDraf: (ids: string[]) => Promise<void>;
   ubahKategoriUsulan: (id: string, categoryId: string) => Promise<void>;
   ubahKategoriAturan: (id: string, categoryId: string) => Promise<void>;
