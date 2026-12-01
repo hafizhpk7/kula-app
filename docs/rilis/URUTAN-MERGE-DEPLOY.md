@@ -1,44 +1,56 @@
 # Urutan merge dan deploy (roadmap opsi B)
 
-Dibuat 2026-12-01 dari kondisi repo saat itu (`origin/main` = `1aeb079`, merge PR #24). Semua fitur baru di balik flag **default mati**, jadi merge ke `main` tidak mengubah perilaku app sampai flag dinyalakan di build.
+Dibuat 2026-12-01 dari `origin/main` = `1aeb079` (merge PR #24); **diperbarui 2026-12-01** setelah sebagian besar PR di-merge (bagian 1 dan 2 menggambarkan kondisi terbaru, `origin/main` = merge PR #32). Semua fitur baru di balik flag **default mati**, jadi merge ke `main` tidak mengubah perilaku app sampai flag dinyalakan di build.
 
-## 1. Peta branch dan PR
+## 1. Status PR
 
-| PR | Branch → base | Isi | Bergantung pada |
+**Sudah di-merge ke `main` (2026-12-01, dengan merge commit):**
+
+| PR | Isi |
+|---|---|
+| #33 | R0.2: dependency, tes maskot 3D, README, `dev-dist` dan `hashes.txt` keluar dari git |
+| #34 | R0.3: A11Y form, `savePreferences` keluarga, "hari ini" WIB, tes rules `appData` |
+| #35 | R0.4 + isi R0.1: `RILIS-0.md`, `CEKLIS-HP.md`, label tinjauan MPASI |
+| #25 | K1-K5: audit, Perlu dicek, impor CSV, tempel teks, Ajari Kula, tagihan |
+| #27 | K6 laporan + K7 biaya per anak |
+| #28 | L1 foto struk |
+| #26 | PN1 + PN2: rancangan dan Worker push gratis (konflik dengan `main` digabung: `.gitignore`, `package.json`, `features.ts`, `FinanceProvider.tsx`) |
+| #39 | Tes keuangan: tanggal uji tidak bergantung pada hari berjalan (tes lama gagal pada tanggal 1-9) |
+| #40 | Hapus symlink `node_modules` yang tidak sengaja ter-commit lewat merge #26 |
+| #41 | NA0-NA2: app pendamping Android, dipindah ke atas `main` tanpa rantai L2 (menggantikan #30 dan #31) |
+| #32 | Dokumen ini |
+
+**Ditutup:** #30 dan #31 (digantikan #41).
+
+**Masih terbuka:**
+
+| PR | Branch → base | Isi | Catatan |
 |---|---|---|---|
-| **belum ada PR** | `feat/r0-2-beres-repo` | R0.2: dependency, tes maskot 3D, README, `dev-dist` dan `hashes.txt` keluar dari git | – |
-| **belum ada PR** | `feat/r0-3-sisa-audit` | R0.3: A11Y form, `savePreferences` keluarga, "hari ini" WIB, tes rules `appData` | – |
-| **belum ada PR** | `feat/r0-4-nyalakan-bertahap` | R0.4 + isi R0.1: `docs/rilis/RILIS-0.md`, `CEKLIS-HP.md`, label tinjauan MPASI | – |
-| #25 | `feat/k4b-ajari-kula` → `main` | K1, K2, K3, K4a, K4b, K5 (audit, Perlu dicek, impor CSV, tempel teks, Ajari Kula, tagihan) | – |
-| #26 | `feat/pn2-push` → `feat/k4b-ajari-kula` | PN1 + PN2 (rancangan dan Worker push gratis) | #25 |
-| #27 | `feat/k7-biaya-anak` → `feat/k4b-ajari-kula` | K6 laporan + K7 biaya per anak | #25 |
-| #28 | `feat/l1-foto-struk` → `feat/k7-biaya-anak` | L1 foto struk | #27 |
-| #29 | `feat/l2-stimulasi-12-24` → `feat/l1-foto-struk` | L2 stimulasi 12-23 bulan | #28 |
-| #30 | `feat/na1-android-plugin` → `feat/l2-stimulasi-12-24` | NA0 + NA1 (app pendamping Android) | #29 |
-| #31 | `feat/na2-pendamping-ui` → `feat/na1-android-plugin` | NA2 (layar dan penyaluran) | #30 |
-| #23 | `vercel/install-and-configure-vercel-w-w8u25e` → `main` | "Install and configure Vercel Web Analytics" | – |
+| #29 | `feat/l2-stimulasi-12-24` → `feat/l1-foto-struk` | L2 stimulasi 12-23 bulan | **Ditahan.** Base sudah ter-merge: ganti base ke `main` |
+| #36 | `feat/l2b-stimulasi-24-35` → `feat/l2-stimulasi-12-24` | L2b stimulasi 24-35 bulan | Ditahan, bertumpuk di #29 |
+| #37 | `feat/l2c-stimulasi-36-72` → `feat/l2b-stimulasi-24-35` | L2c stimulasi 36-72 bulan | Ditahan, bertumpuk di #36 |
+| #38 | `feat/l2d-catatan-sentuhan-aman` → `feat/l2c-stimulasi-36-72` | L2d catatan keselamatan sentuhan aman | Ditahan, bertumpuk di #37 |
+| #23 | `vercel/install-and-configure-vercel-w-w8u25e` → `main` | "Install and configure Vercel Web Analytics" | Kemungkinan **sudah digantikan #24** (sudah di `main`); cek, lalu tutup bila isinya sama |
 
-PR #23 kemungkinan **sudah digantikan #24** (sudah di `main`); cek, lalu tutup bila isinya sama.
+**Mengapa #29 dan #36-#38 ditahan:** flag `VITE_FEATURE_TUMBUH_KEMBANG` di production **menyala**. Begitu konten stimulasi 12-72 bulan masuk `main` dan di-deploy, anak umur itu langsung melihatnya, padahal semua butirnya `perluReview: true` dan belum ditinjau tenaga kesehatan. Merge hanya setelah tinjauan selesai (atau flag dimatikan lebih dulu).
 
-## 2. Urutan merge
+## 2. Urutan merge yang tersisa
 
-**Dua ketentuan yang berlaku untuk semua langkah:** merge **dari bawah ke atas**, dan nyalakan "hapus branch setelah merge" supaya GitHub memindahkan base PR di atasnya ke `main` sendiri. Tiap PR gue tulis "ganti base ke `main` setelah yang di bawahnya masuk".
+Hasil `git merge-tree` terhadap `main` saat ini: keempat branch (#29, #36, #37, #38) **tanpa konflik**.
 
-1. **R0.2, R0.3, R0.4** (buka PR dulu; ketiganya tidak saling konflik dan tidak konflik dengan rantai K, hasil uji `git merge-tree`). R0.4 membawa `RILIS-0.md` dan `CEKLIS-HP.md` yang dirujuk langkah deploy di bawah. R0.2 mengubah `package.json`; ia konflik dengan #30 dan #31 (lihat langkah 6).
-2. **#25** (K1–K5).
-3. **#26** (PN). Bersih terhadap `main` setelah #25.
-4. **#27** (K6 + K7). **Konflik** dengan #26 di `src/config/features.ts` dan `src/modules/keuangan/state/FinanceProvider.tsx`: dua-duanya penambahan bersebelahan (flag baru, efek baru), jadi gabungkan kedua sisi. Caranya: di branch `feat/k7-biaya-anak`, `git merge origin/main`, selesaikan dua berkas itu, jalankan `npx tsc --noEmit` dan `npx vitest run`, push. Hasil penyelesaian ikut ke #28, #29, #30, #31 karena mereka bertumpuk di atasnya.
-5. **#28** (L1), **#29** (L2). Tanpa konflik baru.
-6. **#30** (NA0 + NA1). Konflik tambahan di `.gitignore` dan `package.json` (aturan ignore baru dan dependency `wrangler` lawan Capacitor): gabungkan kedua sisi, lalu `bun install` (lihat bagian 4).
-7. **#31** (NA2). Bersih setelah #30.
+1. **#29** (L2): ganti base ke `main`, merge. Commit tes tanggal di dalamnya sama dengan #39; git menganggapnya sudah diterapkan.
+2. **#36**, lalu **#37**, lalu **#38**: tiap kali ganti base ke `main` setelah yang di bawahnya masuk (atau nyalakan "hapus branch setelah merge" agar GitHub memindahkan base sendiri).
+3. Pada tiap langkah: `npx tsc --noEmit`, `npx vitest run`, `npm run build`. **Satu-satunya check di GitHub adalah "Vercel Preview Comments"; tes tidak berjalan di CI**, jadi jalankan tes sendiri.
 
-Pada tiap langkah: `npx tsc --noEmit`, `npx vitest run`, `npm run build`, dan `npm run test:rules` (butuh Java; lihat memori `JDK lokal`).
+Catatan dari merge hari ini:
+- Gunakan `git add <berkas>`, bukan `git add -A`, di worktree yang memakai symlink `node_modules` (kesalahan itu yang menyebabkan #40).
+- Pola `.gitignore` `node_modules/` hanya cocok dengan folder; kini ada juga `node_modules`.
 
 ## 3. Urutan deploy
 
 Hosting produksi belum terkonfirmasi di repo (dugaan Vercel). Semua variabel `VITE_*` diisi di pengaturan build host, bukan di repo.
 
-**A. Deploy app dengan semua flag mati** (setelah merge). Tidak ada perubahan perilaku; ini memastikan build produksi sehat.
+**A. Deploy app dengan semua flag baru mati** (setelah merge). Tidak ada perubahan perilaku; ini memastikan build produksi sehat. Merge ke `main` kemungkinan memicu deploy otomatis (dugaan Vercel); cek build di dashboard host.
 
 **B. Deploy rules dan indeks Firestore** (sekali, dari `main` yang sudah memuat semuanya), setelah `diff` dengan produksi sesuai `RILIS-0.md` bagian 3:
 
@@ -67,17 +79,19 @@ npx firebase-tools deploy --only firestore:rules,firestore:indexes --project enh
 | 8 | `FOTO_STRUK` | **Rules dan indeks langkah B + cek kuota** | Foto struk di form; lihat kembali; hapus |
 | 9 | `ANDROID_PENDAMPING` | Hanya untuk build APK (flag web tidak berpengaruh di luar app Capacitor) | Lihat bagian 5 |
 
-Flag bagian Bayi (`TUMBUH_KEMBANG`, `REVISI_BAYI`, `MPASI`, `RESEP`, `ASISTEN`, `ANIMASI_TUMBUH`, `FOTO_MOMEN`) mengikuti `docs/rilis/CEKLIS-HP.md` (dari R0.4). **`TUMBUH_KEMBANG` untuk anak 12-23 bulan menunggu tinjauan tenaga kesehatan atas konten L2.**
+Flag bagian Bayi (`TUMBUH_KEMBANG`, `REVISI_BAYI`, `MPASI`, `RESEP`, `ASISTEN`, `ANIMASI_TUMBUH`, `FOTO_MOMEN`) mengikuti `docs/rilis/CEKLIS-HP.md` (dari R0.4). **`TUMBUH_KEMBANG` sudah menyala di production.** Konten L2-L2d (12-72 bulan) dan catatan keselamatan sentuhan aman (36-72 bulan) menunggu tinjauan tenaga kesehatan; jangan di-merge sebelum itu (bagian 1).
 
-## 4. Sebelum merge: pekerjaan kecil di sisi lu
+## 4. Yang masih di sisi lu
 
-- `bun install` (atau pasang ulang dependency) setelah merge: `bun.lock` belum diperbarui untuk `wrangler`, `@cloudflare/workers-types`, dan Capacitor.
+- `bun install` (atau pasang ulang dependency): `bun.lock` belum diperbarui untuk `wrangler`, `@cloudflare/workers-types`, dan Capacitor.
+- Cek build production di dashboard host setelah merge hari ini.
+- Deploy rules dan indeks (bagian 3B), lalu Worker push (3C) bila ingin push.
 - Pastikan `.env.local` lokal tidak ikut ke repo; rahasia (VAPID privat, HMAC, keystore) tidak ada di repo.
-- Buka PR untuk R0.2, R0.3, R0.4 (gue bisa membukanya), dan putuskan nasib #23.
+- Tinjauan tenaga kesehatan atas konten L2-L2d (`docs/fitur/STIMULASI-12-24.md`, `STIMULASI-24-35.md`, `STIMULASI-36-72.md`, `CATATAN-SENTUHAN-AMAN.md`), lalu putuskan dua butir keselamatan yang ditinggal di `STIMULASI-36-72.md` dan nasib #23.
 
 ## 5. App pendamping Android (terpisah dari deploy web)
 
-Tidak di-deploy ke host. Bangun APK di Android Studio dengan JDK 21 (`docs/keuangan/ANDROID-BUILD.md`), pasang manual di HP. **Semua kode Java dan Gradle belum pernah dikompilasi**; kirim galat build ke gue untuk diperbaiki sebelum mengandalkannya.
+Kode sudah di `main` (#41), di balik flag `androidPendamping`. Tidak di-deploy ke host. Bangun APK di Android Studio dengan JDK 21 (`docs/keuangan/ANDROID-BUILD.md`), pasang manual di HP. **Semua kode Java dan Gradle belum pernah dikompilasi**; kirim galat build ke gue untuk diperbaiki sebelum mengandalkannya.
 
 ## 6. Yang belum pernah diuji dengan data atau perangkat asli
 
