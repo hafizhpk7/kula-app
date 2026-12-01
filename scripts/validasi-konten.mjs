@@ -283,6 +283,30 @@ function periksaStimulasi(path) {
   });
 }
 
+function periksaCatatanKeselamatan(path) {
+  const daftar = baca(path);
+  if (!daftar) return;
+  if (!Array.isArray(daftar)) return catat(path, "harus berupa daftar");
+  const idPernah = new Set();
+  daftar.forEach((c, i) => {
+    const lokasi = `${path} catatan ${i + 1}`;
+    if (!punyaTeks(c.id)) catat(lokasi, "id kosong");
+    else if (idPernah.has(c.id)) catat(lokasi, `id ganda: ${c.id}`);
+    else idPernah.add(c.id);
+    if (!Number.isInteger(c.umurMinBulan) || !Number.isInteger(c.umurMaxBulan) || c.umurMinBulan < 0 || c.umurMinBulan > c.umurMaxBulan) catat(lokasi, "rentang umur tidak valid");
+    if (!punyaTeks(c.judul)) catat(lokasi, "judul kosong");
+    periksaMeta(lokasi, c);
+    if (!Array.isArray(c.butir) || c.butir.length === 0) return catat(lokasi, "butir kosong");
+    c.butir.forEach((b, j) => {
+      const l = `${lokasi} butir ${j + 1}`;
+      if (!punyaTeks(b.teks)) catat(l, "teks kosong");
+      if (!punyaTeks(b.sumber)) catat(l, "sumber kosong");
+      if (!Number.isInteger(b.halamanPdf)) catat(l, "halamanPdf harus bilangan bulat");
+      if (MEREK_ATAU_TAUTAN.test(b.teks ?? "")) catat(l, "ada tautan atau ajakan beli (dilarang)");
+    });
+  });
+}
+
 if (!existsSync(DIR)) {
   console.error(`Folder konten tidak ada: ${DIR}`);
   process.exit(1);
@@ -292,6 +316,7 @@ periksaAturan(join(DIR, "aturan.json"));
 periksaPertumbuhan(join(DIR, "pertumbuhan"));
 periksaAturanPertumbuhan(join(DIR, "aturan-pertumbuhan.json"));
 periksaStimulasi(join(DIR, "stimulasi", "aktivitas.json"));
+periksaCatatanKeselamatan(join(DIR, "stimulasi", "catatan-keselamatan.json"));
 periksaMpasi(join(DIR, "mpasi", "tahap.json"));
 periksaResep(join(DIR, "resep", "resep.json"));
 

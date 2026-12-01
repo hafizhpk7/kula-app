@@ -23,7 +23,10 @@ import {
   pilihAktivitas,
   simpanOffsetGanti
 } from "../logic/stimulasi";
-import { AKTIVITAS_STIMULASI, aktivitasDenganId } from "../stimulasiKonten";
+import { AKTIVITAS_STIMULASI, aktivitasDenganId, catatanKeselamatanUntukUmur } from "../stimulasiKonten";
+import { CatatanKeselamatanKartu } from "./CatatanKeselamatanKartu";
+
+const UMUR_MAKS_KONTEN = Math.max(...AKTIVITAS_STIMULASI.map((a) => a.umurMaxBulan));
 
 interface Props {
   profile: Profile;
@@ -105,8 +108,10 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
   };
 
   const semuaDisembunyikan = kandidatSemua.length > 0 && kandidatTampil.length === 0;
+  const catatanKeselamatan = catatanKeselamatanUntukUmur(umurBulan);
 
   return (
+    <>
     <section className={`${kartu} space-y-4`} aria-labelledby="tk-stimulasi">
       <div className="space-y-1">
         <h2 id="tk-stimulasi" className="font-display text-[16px] text-text">
@@ -275,7 +280,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
               <PemanduKura>Tidak ada yang perlu dikejar.</PemanduKura>
               <p className="text-[14px] text-text font-medium">Aktivitas untuk umur ini belum tersedia.</p>
               <p className="text-[13px] text-text-2">
-                Saat ini ada {AKTIVITAS_STIMULASI.length} aktivitas untuk bayi umur 0 sampai 11 bulan. Untuk umur lain, tanyakan ide bermain ke tenaga kesehatan.
+                Saat ini ada {AKTIVITAS_STIMULASI.length} aktivitas untuk umur 0 sampai {UMUR_MAKS_KONTEN} bulan. Untuk umur lain, tanyakan ide bermain ke tenaga kesehatan.
               </p>
             </>
           )}
@@ -304,5 +309,9 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
         </details>
       )}
     </section>
+    {catatanKeselamatan.map((c) => (
+      <CatatanKeselamatanKartu key={c.id} catatan={c} />
+    ))}
+    </>
   );
 };
