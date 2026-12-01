@@ -19,23 +19,23 @@ Semua gerakan bertanda `perluReview`: dicek tenaga kesehatan sebelum dipakai ke 
 | | Total | Punya gerakan | Tanpa animasi |
 |---|---|---|---|
 | Butir milestone | 160 | 19 | 141 |
-| Aktivitas stimulasi | 58 | 7 | 51 |
+| Aktivitas stimulasi | 98 | 7 | 91 |
 
 ## Alasan tanpa animasi
 
 | Kode | Jumlah | Arti |
 |---|---|---|
 | `wajah-suara` | 17 | Butuh ekspresi wajah, arah tatapan, atau suara. Karakter tidak punya wajah detail (D6) dan animasi tidak bersuara. |
-| `bahasa-konsep` | 19 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
-| `kegiatan-harian` | 16 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
-| `menggambar` | 7 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
+| `bahasa-konsep` | 33 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
+| `kegiatan-harian` | 20 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
+| `menggambar` | 10 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
 | `sejauh-sudut` | 5 | Yang dinilai adalah seberapa jauh atau berapa derajat (sudut kepala, sejauh mana kepala menoleh). Animasi menunjukkan satu ukuran tetap yang bisa disangka patokan; patokannya ada di teks dan gambar Pedoman. |
-| `benda-kecil` | 7 | Memakai benda kecil (kismis, kacang, biskuit) yang bisa tertelan. Ilustrasi tidak menampilkannya. |
+| `benda-kecil` | 11 | Memakai benda kecil (kismis, kacang, biskuit) yang bisa tertelan. Ilustrasi tidak menampilkannya. |
 | `butuh-orang` | 4 | Butuh orang dewasa lebih dari satu tangan (dua tangan, mengangkat lewat ketiak, orang di belakang atau yang bersembunyi). |
 | `butuh-perabot` | 6 | Butuh perabot atau benda besar (meja, kain penutup, pegangan) yang belum ada propertinya. |
 | `belum-dibuat` | 26 | Gerakan dasarnya belum dibuat (bangkit ke berdiri, berdiri dari duduk, berlari, menendang, naik tangga, membungkuk memungut, menyusun balok, merangkak). Kandidat tahap berikutnya. |
-| `emosi-sosial` | 5 | Perilaku sosial atau emosi tanpa gerakan tubuh yang khas (membedakan orang, menunjukkan keinginan). |
-| `di-luar-karakter` | 80 | Umur 30 bulan ke atas: karakter dibuat sebagai bayi (D6); sosok anak prasekolah belum ada. |
+| `emosi-sosial` | 10 | Perilaku sosial atau emosi tanpa gerakan tubuh yang khas (membedakan orang, menunjukkan keinginan). |
+| `di-luar-karakter` | 90 | Umur 30 bulan ke atas: karakter dibuat sebagai bayi (D6); sosok anak prasekolah belum ada. |
 
 ## Gerakan dasar
 
@@ -124,6 +124,46 @@ Dari 20 gerakan yang diusulkan di R0 (SKEMA-REVISI.md bagian 4), 13 dibuat (`gen
 | `stim-24-35-berpakaian` Melatih anak berpakaian | 24-35 | tanpa animasi: `kegiatan-harian` |  |
 | `stim-24-35-bersih-diri` Ajak anak membersihkan tubuhnya ketika kotor kemudian mengelapnya dengan bantuan Anda sesedikit mungkin | 24-35 | tanpa animasi: `kegiatan-harian` |  |
 | `stim-24-35-berdandan` Mengajak anak berdandan | 24-35 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-36-47-garis-lurus` Melatih anak berjalan mengikuti garis lurus | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-melompat` Melatih anak melompat | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-tangga` Melatih anak naik dan turun tangga | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-tangkap-bola` Melatih anak menangkap dan melempar bola | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-lempar-atas` Melatih anak melempar ke atas dan menjatuhkan benda | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-tiru-hewan` Mengajak anak menirukan hewan | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-lampu-hijau-merah` Mengajak anak bermain permainan lampu hijau-merah | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-gambar-tulis` Melatih anak menggambar atau menulis | 36-47 | tanpa animasi: `menggambar` |  |
+| `stim-36-47-gunting` Melatih anak menggunting | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-tempel-gambar` Mengajak anak menempel potongan gambar | 36-47 | tanpa animasi: `menggambar` |  |
+| `stim-36-47-menjahit` Melatih anak menjahit | 36-47 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-36-47-berhitung` Mengajarkan konsep berhitung | 36-47 | tanpa animasi: `benda-kecil` |  |
+| `stim-36-47-campur-warna` Mengajak anak bermain mencampur warna | 36-47 | tanpa animasi: `menggambar` |  |
+| `stim-36-47-membacakan-cerita` Membacakan cerita | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-berbicara` Mengajak anak berbicara | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-cerita-diri` Mengajak anak bercerita mengenai dirinya | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-huruf` Melatih anak mengenal huruf | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-album-foto` Mengajak anak membuat album foto | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-instruksi` Melatih anak melaksanakan instruksi | 36-47 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-36-47-cuci-tangan-kaki` Melatih anak cara mencuci tangan dan kaki | 36-47 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-36-47-kancing-tarik` Melatih anak mengancingkan kancing tarik | 36-47 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-36-47-memasak` Melibatkan anak dalam aktivitas memasak | 36-47 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-36-47-sosialisasi` Melatih anak bersosialisasi | 36-47 | tanpa animasi: `emosi-sosial` |  |
+| `stim-48-59-main-teman` Mengajak anak bermain lomba balap karung, bermain engklek, lompat tali, mendengarkan musik sembari menari, dan bermain puzzle | 48-59 | tanpa animasi: `emosi-sosial` |  |
+| `stim-48-59-angka-kartu` Mengenalkan angka, konsep hitung, dan mencocokkan | 48-59 | tanpa animasi: `benda-kecil` |  |
+| `stim-48-59-besar-kecil` Mengenalkan konsep besar-kecil, panjang-pendek, banyak-sedikit, berat-ringan | 48-59 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-48-59-berkebun` Mengajak anak berkebun | 48-59 | tanpa animasi: `benda-kecil` |  |
+| `stim-48-59-lengkapi-kalimat` Melatih anak melengkapi kalimat | 48-59 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-48-59-belanja-toko` Mengajak anak bermain peran | 48-59 | tanpa animasi: `emosi-sosial` |  |
+| `stim-48-59-percaya-diri` Latih kepercayaan diri anak pada setiap kesempatan | 48-59 | tanpa animasi: `emosi-sosial` |  |
+| `stim-60-72-kerajinan` Mengajak anak membuat berbagai kerajinan tangan dari tanah liat, pasir, plastisin atau lilin | 60-72 | tanpa animasi: `di-luar-karakter` |  |
+| `stim-60-72-urutan-kegiatan` Melatih anak mengerti urutan kegiatan | 60-72 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-60-72-konsep-waktu` Melatih anak mengenal konsep waktu | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-bulan-minggu-hari` Melatih anak mengenal konsep bulan, minggu, hari | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-mengukur` Mengajak anak belajar mengukur | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-uang` Mengenalkan uang | 60-72 | tanpa animasi: `benda-kecil` |  |
+| `stim-60-72-mengapa` Melatih anak menjawab pertanyaan 'mengapa?' | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-tanya-jawab` Mengajak anak bermain tanya jawab | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-komunikasi` Berkomunikasi dengan anak | 60-72 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-60-72-peraturan-keluarga` Melatih anak mematuhi peraturan keluarga | 60-72 | tanpa animasi: `emosi-sosial` |  |
 
 ## Milestone (butir KPSP)
 

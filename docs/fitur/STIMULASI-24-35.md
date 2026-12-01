@@ -1,6 +1,6 @@
 # Stimulasi 24-35 bulan (L2b)
 
-Lanjutan [STIMULASI-12-24.md](STIMULASI-12-24.md): **19 aktivitas** untuk 24-35 bulan, ditranskripsi dari **Pedoman SDIDTK 2022** (`docs/sumber/BUKU-PEDOMAN-SDIDTK-revisi-23082022.pdf`), bagian "Umur 24-35 bulan", Tabel 3.7, bagian STIMULASI. Total aktivitas sekarang 58 (0-35 bulan). Tampil hanya bila flag `tumbuhKembang` menyala. Umur 36 bulan ke atas tetap menampilkan "belum tersedia".
+Lanjutan [STIMULASI-12-24.md](STIMULASI-12-24.md): **19 aktivitas** untuk 24-35 bulan, ditranskripsi dari **Pedoman SDIDTK 2022** (`docs/sumber/BUKU-PEDOMAN-SDIDTK-revisi-23082022.pdf`), bagian "Umur 24-35 bulan", Tabel 3.7, bagian STIMULASI. Total aktivitas sekarang 58 (0-35 bulan). Tampil hanya bila flag `tumbuhKembang` menyala. 36-72 bulan dikerjakan terpisah, lihat `STIMULASI-36-72.md`.
 
 Semua butir: `sumber`, `halamanPdf`, `versi` (`S2-2022-08`), `perluReview: true`, dan `keselamatan` terisi dari kutipan sumber. Tidak ada konten medis yang ditulis dari ingatan.
 

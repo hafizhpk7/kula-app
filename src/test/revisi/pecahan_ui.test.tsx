@@ -104,8 +104,8 @@ describe("Hub Tumbuh kembang", () => {
     expect(within(kartu).getByRole("link", { name: "Mulai aktivitas" })).toHaveAttribute("href", "/bayi/stimulasi");
   });
 
-  it("umur tanpa konten stimulasi (38 bulan): pesan jujur, aksi utama pindah ke milestone", () => {
-    dalamRouter(<HubTumbuhKembang profile={profil({ tanggalLahir: "2023-05-10" })} sekarang={SEKARANG} />);
+  it("umur tanpa konten stimulasi (74 bulan): pesan jujur, aksi utama pindah ke milestone", () => {
+    dalamRouter(<HubTumbuhKembang profile={profil({ tanggalLahir: "2020-05-10" })} sekarang={SEKARANG} />);
     expect(screen.getByText(/belum tersedia atau disembunyikan/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Mulai aktivitas" })).toBeNull();
     expect(screen.getByRole("link", { name: "Lihat milestone" })).toHaveAttribute("href", "/bayi/milestone");
