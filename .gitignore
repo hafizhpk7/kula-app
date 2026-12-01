@@ -19,3 +19,8 @@ worker/.wrangler/
 # Artefak build dan snapshot yang dibuat otomatis
 dev-dist/
 hashes.txt
+
+# App pendamping Android (NA1): keystore dan rahasia penandatanganan tidak boleh masuk repo
+*.keystore
+*.jks
+android/keystore.properties
