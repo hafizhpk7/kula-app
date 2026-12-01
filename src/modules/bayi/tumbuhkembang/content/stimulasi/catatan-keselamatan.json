@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sentuhan-aman",
+    "judul": "Sentuhan yang aman dan area pribadi",
+    "umurMinBulan": 36,
+    "umurMaxBulan": 72,
+    "butir": [
+      {
+        "teks": "Ajari anak 4 bagian tubuh yang tidak boleh disentuh dan dipegang orang lain kecuali oleh orang tua dan dokter yaitu: mulut, dada, di sela-sela paha dan pantat.",
+        "sumber": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 79
+      },
+      {
+        "teks": "Ajarkan kepada anak untuk tidak mau diajak orang lain tanpa diketahui oleh orang tua",
+        "sumber": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 79
+      },
+      {
+        "teks": "Ajarkan anak mengenai 'sentuhan yang aman' dan 'area pribadi'. Tidak ada yang boleh menyentuhnya kecuali dokter atau perawat saat memeriksa atau orang tua saat sedang membersihkan bagian tubuhnya",
+        "sumber": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 87
+      },
+      {
+        "teks": "Ajarkan anak: Tidak boleh ada orang yang menyentuh bagian pribadinya, seperti kelamin, paha, dada, pantat dan kaki.",
+        "sumber": "Buku KIA 2024",
+        "halamanPdf": 47
+      },
+      {
+        "teks": "Awas! Banyak pelaku kekerasan fisik dan kejahatan seksual dilakukan oleh orang yang dikenal anak.",
+        "sumber": "Buku KIA 2024",
+        "halamanPdf": 47
+      },
+      {
+        "teks": "Jika anak cerita sesuatu hal yang sekiranya membahayakan, tanya anak bagaimana mereka menghindari bahaya tersebut",
+        "sumber": "Buku KIA 2024",
+        "halamanPdf": 47
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes) dan Buku KIA 2024",
+    "versi": "S2-2022-08; KIA-2024",
+    "perluReview": true
+  }
+]

@@ -1,5 +1,6 @@
 import { DomainPerkembangan } from "./konten";
 import aktivitasJson from "./content/stimulasi/aktivitas.json";
+import catatanJson from "./content/stimulasi/catatan-keselamatan.json";
 
 export interface SumberKeselamatan {
   dokumen: string;
@@ -34,4 +35,33 @@ export const AKTIVITAS_STIMULASI: readonly AktivitasStimulasi[] = [...(aktivitas
 
 export function aktivitasDenganId(id: string): AktivitasStimulasi | undefined {
   return AKTIVITAS_STIMULASI.find((a) => a.id === id);
+}
+
+export interface ButirCatatanKeselamatan {
+  /** Kutipan setia dari sumber, tidak diubah. */
+  teks: string;
+  sumber: string;
+  halamanPdf: number;
+}
+
+/**
+ * Catatan keselamatan: bukan aktivitas (tidak masuk kartu harian, tidak bisa dicoba atau disembunyikan).
+ * Isinya hanya kutipan dari sumber, dengan sumber dan halamannya.
+ */
+export interface CatatanKeselamatan {
+  id: string;
+  judul: string;
+  umurMinBulan: number;
+  umurMaxBulan: number;
+  butir: ButirCatatanKeselamatan[];
+  sumber: string;
+  versi: string;
+  perluReview: boolean;
+}
+
+export const CATATAN_KESELAMATAN: readonly CatatanKeselamatan[] = catatanJson as unknown as CatatanKeselamatan[];
+
+export function catatanKeselamatanUntukUmur(umurBulan: number | null): CatatanKeselamatan[] {
+  if (umurBulan === null) return [];
+  return CATATAN_KESELAMATAN.filter((c) => umurBulan >= c.umurMinBulan && umurBulan <= c.umurMaxBulan);
 }
