@@ -40,7 +40,7 @@ const NOW = new Date().toISOString();
 const ini = currentMonthKey();
 const lalu = addMonths(ini, -1);
 const tx = (id: string, bulan: string, type: "income" | "expense", amount: number, categoryId: string) => ({
-  id, type, amount, categoryId, walletId: "default", date: `${bulan}-10`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu"
+  id, type, amount, categoryId, walletId: "default", date: `${bulan}-01`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu"
 });
 
 function seed(transactions: object[], budgets: Record<string, number> = {}) {

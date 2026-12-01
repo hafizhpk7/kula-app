@@ -48,7 +48,7 @@ const blob = () => JSON.parse(localStorage.getItem(LOCAL_FINANCE_STORAGE_KEY) ??
 const ini = currentMonthKey();
 const NOW = new Date().toISOString();
 const tx = (id: string, amount: number, over: Record<string, unknown> = {}) => ({
-  id, type: "expense", amount, categoryId: "makan-minum", walletId: "default", date: `${ini}-10`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu", note: "Warung", ...over
+  id, type: "expense", amount, categoryId: "makan-minum", walletId: "default", date: `${ini}-01`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu", note: "Warung", ...over
 });
 function seed(transactions: object[], drafTransaksi: object[] = []) {
   localStorage.setItem(
@@ -176,7 +176,7 @@ describe("foto struk pada transaksi", () => {
 });
 
 describe("foto struk pada draf", () => {
-  const draf = (id: string) => ({ id, sumber: "tempel", tanggal: `${ini}-05`, nominal: 120000, jenis: "keluar", penyedia: "GoPay", merchant: "Toko Contoh", kategoriUsulan: "belanja-harian", status: "baru", createdAt: NOW, updatedAt: NOW, createdBy: "tamu", updatedBy: "tamu" });
+  const draf = (id: string) => ({ id, sumber: "tempel", tanggal: `${ini}-01`, nominal: 120000, jenis: "keluar", penyedia: "GoPay", merchant: "Toko Contoh", kategoriUsulan: "belanja-harian", status: "baru", createdAt: NOW, updatedAt: NOW, createdBy: "tamu", updatedBy: "tamu" });
   it("lampirkan foto ke draf, lalu konfirmasi: transaksi mendapat fotoStrukId yang sama", async () => {
     seed([], [draf("d1")]);
     buka("#/keuangan-keluarga/perlu-dicek");
