@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Plugin Capacitor lokal ditemukan lewat anotasi/refleksi dan service dipanggil sistem: jangan dibuang atau diacak oleh R8
+-keep class app.kula.pendamping.** { *; }

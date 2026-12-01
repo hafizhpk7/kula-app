@@ -1,5 +1,5 @@
 import { MasukanDraf } from "../draf/bangun";
-import { buatBatchId, keMasukanDraf, periksaDuplikat, RiwayatTangkap, uraikanNotifikasi } from "../tangkap";
+import { buatBatchId, DrafUraian, keMasukanDraf, periksaDuplikat, RiwayatTangkap, uraikanNotifikasi } from "../tangkap";
 import { TemplatPenyedia } from "../types";
 import type { ButirAntrean, PluginNotifikasiKeuangan } from "./plugin";
 
@@ -22,10 +22,23 @@ export interface RingkasanAntrean {
   dibuang: number;
   /** Pembayaran "diproses": tidak menjadi draf, tunggu notifikasi berhasil. */
   tunggu: number;
-  /** Kemungkinan pindah dana antar dompet sendiri: butuh pilihan arah, tidak otomatis menjadi draf. */
+  /** Kemungkinan pindah dana antar dompet sendiri: butuh pilihan arah, tidak otomatis menjadi draf. Tetap di antrean sampai diputuskan. */
   butuhArah: number;
   /** Ditolak validasi draf (nominal atau tanggal tidak sah). */
   tidakSah: number;
+}
+
+/** Butir kemungkinan pindah dana yang menunggu keputusan pengguna. Tetap di antrean native (tidak dihapus) sampai diputuskan. */
+export interface PindahTertunda {
+  id: string;
+  label: string;
+  draf: DrafUraian;
+  /** Waktu notifikasi (ms epoch), atau undefined bila tidak masuk akal. */
+  waktu?: number;
+}
+
+export interface HasilSalur extends RingkasanAntrean {
+  pindah: PindahTertunda[];
 }
 
 export interface MasukanSalur {
@@ -44,11 +57,11 @@ function waktuAman(ms: number, sekarang: Date): number | undefined {
   return ms;
 }
 
-export async function salurkanAntrean({ plugin, templat, tambahDraf, sekarang = new Date() }: MasukanSalur): Promise<RingkasanAntrean> {
+export async function salurkanAntrean({ plugin, templat, tambahDraf, sekarang = new Date() }: MasukanSalur): Promise<HasilSalur> {
   const { butir } = await plugin.ambilAntrean();
-  if (!Array.isArray(butir) || butir.length === 0) return { ...KOSONG };
+  if (!Array.isArray(butir) || butir.length === 0) return { ...KOSONG, pindah: [] };
 
-  const r: RingkasanAntrean = { ...KOSONG, dibaca: butir.length };
+  const r: HasilSalur = { ...KOSONG, dibaca: butir.length, pindah: [] };
   const riwayat: RiwayatTangkap = new Map();
   const batch = buatBatchId("android", sekarang);
   const masukan: MasukanDraf[] = [];
@@ -60,11 +73,16 @@ export async function salurkanAntrean({ plugin, templat, tambahDraf, sekarang = 
     const waktu = waktuAman(b.waktu, sekarang);
     const mentah = uraikanNotifikasi({ judul: b.judul, isi: b.isi, ...(waktu !== undefined ? { waktu } : {}) }, { templat });
     const h = await periksaDuplikat(mentah, riwayat, b.id, sekarang);
+    if (h.tindakan === "catat" && h.draf.arah === "pindah") {
+      // Menunggu keputusan pengguna: tidak dihapus dari antrean dan tidak menjadi draf
+      r.butuhArah++;
+      r.pindah.push({ id: b.id, label: b.label, draf: h.draf, ...(waktu !== undefined ? { waktu } : {}) });
+      continue;
+    }
     idSelesai.push(b.id);
     if (h.tindakan === "abaikan") r.dibuang++;
     else if (h.tindakan === "tunggu") r.tunggu++;
     else if (h.tindakan === "duplikat") r.duplikat++;
-    else if (h.draf.arah === "pindah") r.butuhArah++;
     else {
       const m = keMasukanDraf(h.draf, { sumber: "android", batchId: batch, penyedia: b.label, sekarang });
       if (m) masukan.push(m);
@@ -78,6 +96,22 @@ export async function salurkanAntrean({ plugin, templat, tambahDraf, sekarang = 
     r.duplikat += hasil.duplikat;
     r.tidakSah += hasil.tidakSah;
   }
-  await plugin.hapusButir({ id: idSelesai });
+  if (idSelesai.length > 0) await plugin.hapusButir({ id: idSelesai });
   return r;
+}
+
+/**
+ * Keputusan pengguna untuk satu butir "kemungkinan pindah dana": catat sebagai pengeluaran atau pemasukan (menjadi draf di Perlu dicek),
+ * atau abaikan (arah = null). Butir dihapus dari antrean hanya setelah draf tersimpan.
+ */
+export async function putuskanPindah(
+  p: PindahTertunda,
+  arah: "keluar" | "masuk" | null,
+  d: Pick<MasukanSalur, "plugin" | "tambahDraf"> & { sekarang?: Date }
+): Promise<void> {
+  if (arah) {
+    const m = keMasukanDraf(p.draf, { sumber: "android", batchId: buatBatchId("android", d.sekarang), penyedia: p.label, arahPindah: arah, sekarang: d.sekarang });
+    if (m) await d.tambahDraf([m]);
+  }
+  await d.plugin.hapusButir({ id: [p.id] });
 }

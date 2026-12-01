@@ -94,7 +94,7 @@ Notifikasi bank/e-wallet
 | Sesi | Isi | Keluaran |
 |---|---|---|
 | **NA1** | Proyek Capacitor, plugin Kotlin (service, daftar izin, antrean terenkripsi, saringan masuk), tes unit Kotlin atas `notif-sintetis.json`, tes JS untuk jembatan | APK debug, tanpa UI baru |
-| **NA2** | Layar onboarding, daftar izin, sakelar mati total, penyaluran antrean ke `tambahDraf` (sumber `android`), flag, dokumen pemasangan | APK rilis lokal, langkah uji di HP |
+| **NA2** (selesai di branch `feat/na2-pendamping-ui`) | Layar onboarding, daftar izin, sakelar mati total, penyaluran antrean ke `tambahDraf` (sumber `android`) dan keputusan pindah dana, flag, penandatanganan rilis lokal, dokumen pemasangan | APK rilis lokal, langkah uji di HP |
 
 Dua sesi itu butuh Android Studio di komputer lu dan persetujuan terpisah sebelum menambah dependency (Capacitor dan plugin) ke `package.json`.
 
