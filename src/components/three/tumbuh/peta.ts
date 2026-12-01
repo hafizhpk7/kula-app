@@ -31,7 +31,8 @@ export const PETA_AKTIVITAS: Readonly<Record<string, string>> = {
   "stim-3-5-duduk": "duduk-ditopang",
   "stim-6-8-wadah": "masukkan-wadah",
   "stim-6-8-bunyi": "pertemukan-balok",
-  "stim-9-11-mainan": "raih-depan"
+  "stim-9-11-mainan": "raih-depan",
+  "stim-12-17-masuk-keluar": "masukkan-wadah"
 };
 
 /** Catatan singkat tentang apa yang digambar dan apa yang tidak, per butir atau aktivitas. */
@@ -60,5 +61,6 @@ export const CATATAN_PETA: Readonly<Record<string, string>> = {
   "stim-3-5-duduk": "Digambar duduk di alas dengan satu tangan menopang punggung; versi kursi bersandar tidak digambar.",
   "stim-6-8-wadah": "Digambar dengan balok dan cangkir.",
   "stim-6-8-bunyi": "Digambar dengan dua balok yang dipertemukan.",
-  "stim-9-11-mainan": "Digambar sebagai meraih bola."
+  "stim-9-11-mainan": "Digambar sebagai meraih bola.",
+  "stim-12-17-masuk-keluar": "Digambar dengan balok dan cangkir (gerakan yang sama dengan stim-6-8-wadah); wadah lain seperti kotak, pot bunga, atau botol tidak digambar."
 };

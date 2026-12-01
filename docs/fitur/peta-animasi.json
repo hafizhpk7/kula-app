@@ -187,7 +187,34 @@
   "stim-6-8-merangkak": "!belum-dibuat",
   "stim-6-8-cari-mainan": "!butuh-perabot",
   "stim-6-8-buku": "!bahasa-konsep",
-  "stim-9-11-mainan": "raih-depan"
+  "stim-9-11-mainan": "raih-depan",
+  "stim-12-17-mundur": "!belum-dibuat",
+  "stim-12-17-tangga": "!belum-dibuat",
+  "stim-12-17-jinjit": "!belum-dibuat",
+  "stim-12-17-bola": "!belum-dibuat",
+  "stim-12-17-balok": "!belum-dibuat",
+  "stim-12-17-masuk-keluar": "masukkan-wadah",
+  "stim-12-17-mangkok": "!belum-dibuat",
+  "stim-12-17-gambar": "!menggambar",
+  "stim-12-17-suara-benda": "!belum-dibuat",
+  "stim-12-17-bagian-tubuh": "!bahasa-konsep",
+  "stim-12-17-nama-benda": "!bahasa-konsep",
+  "stim-12-17-buku": "!bahasa-konsep",
+  "stim-12-17-rumah-tangga": "!kegiatan-harian",
+  "stim-12-17-lepas-baju": "!kegiatan-harian",
+  "stim-12-17-makan": "!kegiatan-harian",
+  "stim-12-17-boneka": "!emosi-sosial",
+  "stim-18-23-seimbang": "!belum-dibuat",
+  "stim-18-23-bentuk-ukuran": "!butuh-perabot",
+  "stim-18-23-gambar-bentuk": "!menggambar",
+  "stim-18-23-kancing": "!kegiatan-harian",
+  "stim-18-23-rumah-rumahan": "!butuh-perabot",
+  "stim-18-23-bercerita": "!bahasa-konsep",
+  "stim-18-23-perintah": "!bahasa-konsep",
+  "stim-18-23-berpakaian": "!kegiatan-harian",
+  "stim-18-23-makan-minum": "!kegiatan-harian",
+  "stim-18-23-teman": "!emosi-sosial",
+  "stim-18-23-jenis-kelamin": "!bahasa-konsep"
  },
  "catatan": {
   "kpsp-03-01": "Yang dinilai adalah lengan dan tungkai bergerak mudah dan terarah; animasi menunjukkan gerak yang lancar.",
@@ -214,6 +241,7 @@
   "stim-3-5-duduk": "Digambar duduk di alas dengan satu tangan menopang punggung; versi kursi bersandar tidak digambar.",
   "stim-6-8-wadah": "Digambar dengan balok dan cangkir.",
   "stim-6-8-bunyi": "Digambar dengan dua balok yang dipertemukan.",
-  "stim-9-11-mainan": "Digambar sebagai meraih bola."
+  "stim-9-11-mainan": "Digambar sebagai meraih bola.",
+  "stim-12-17-masuk-keluar": "Digambar dengan balok dan cangkir (gerakan yang sama dengan stim-6-8-wadah); wadah lain seperti kotak, pot bunga, atau botol tidak digambar."
  }
 }

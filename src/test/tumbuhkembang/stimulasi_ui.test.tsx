@@ -135,8 +135,8 @@ describe("KartuStimulasi", () => {
     expect(screen.queryByRole("button", { name: "Sudah dicoba" })).not.toBeInTheDocument();
   });
 
-  it("umur di luar konten (14 bulan): pesan belum tersedia, tanpa tombol aksi", () => {
-    tampil(profil(undefined, { tanggalLahir: "2025-05-01" }));
+  it("umur di luar konten (26 bulan): pesan belum tersedia, tanpa tombol aksi", () => {
+    tampil(profil(undefined, { tanggalLahir: "2024-05-01" }));
     expect(screen.getByText("Aktivitas untuk umur ini belum tersedia.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Sudah dicoba" })).not.toBeInTheDocument();
   });

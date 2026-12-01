@@ -343,5 +343,861 @@
     ],
     "versi": "S2-2022-08",
     "perluReview": true
+  },
+  {
+    "id": "stim-12-17-mundur",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraKasar",
+    "judul": "Melatih anak berjalan mundur 5 langkah",
+    "langkah": [
+      "Bila anak sudah dapat berjalan tanpa berpegangan, ajari anak cara melangkah mundur.",
+      "Berikan mainan yang dapat ditarik karena anak akan mengambil langkah mundur untuk dapat memperhatikan mainan itu.",
+      "Umumnya anak senang dengan mainan yang bersuara."
+    ],
+    "bahan": [
+      "mainan yang dapat ditarik, umumnya anak senang yang bersuara"
+    ],
+    "tujuan": "Melatih anak berjalan mundur 5 langkah",
+    "keselamatan": [
+      "Berikan ruang yang cukup luas dan aman untuk eksplorasi."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 63,
+        "kutipan": "Berikan ruang yang cukup luas dan aman untuk eksplorasi"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      63,
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-tangga",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraKasar",
+    "judul": "Melatih anak berjalan naik dan turun tangga",
+    "langkah": [
+      "Bila anak sudah bisa merangkak naik dan melangkah turun tangga, ajari anak cara jalan naik tangga sambil berpegangan pada dinding atau pegangan tangga.",
+      "Tetap bersama anak ketika ia melakukan hal ini untuk pertama kalinya."
+    ],
+    "bahan": [
+      "tangga dengan dinding atau pegangan tangga"
+    ],
+    "tujuan": "Melatih anak berjalan naik dan turun tangga",
+    "keselamatan": [
+      "Anak berjalan naik tangga sambil berpegangan pada dinding atau pegangan tangga.",
+      "Tetap bersama anak ketika ia melakukan hal ini untuk pertama kalinya."
+    ],
+    "keselamatanDariSumber": "aktivitas",
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-jinjit",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraKasar",
+    "judul": "Melatih anak berjalan sambil berjinjit",
+    "langkah": [
+      "Tunjukkan kepada anak cara berjalan sambil berjinjit.",
+      "Buat agar anak mau mengikuti Anda berjinjit di sekeliling ruangan."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak berjalan sambil berjinjit",
+    "keselamatan": [
+      "Berikan ruang yang cukup luas dan aman untuk eksplorasi."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 63,
+        "kutipan": "Berikan ruang yang cukup luas dan aman untuk eksplorasi"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-bola",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraKasar",
+    "judul": "Melatih anak menangkap, melempar, dan menendang bola",
+    "langkah": [
+      "Tunjukkan kepada anak cara melempar sebuah bola besar, kemudian cara menangkap bola tersebut.",
+      "Bila anak bisa melempar bola ukuran besar, ajari anak melempar bola yang ukurannya lebih kecil.",
+      "Selain lempar tangkap, Anda dapat mengajak anak untuk belajar menendang bola."
+    ],
+    "bahan": [
+      "bola besar",
+      "bola yang ukurannya lebih kecil"
+    ],
+    "tujuan": "Melatih anak menangkap, melempar, dan menendang bola",
+    "keselamatan": [
+      "Berikan ruang yang cukup luas dan aman untuk eksplorasi.",
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 63,
+        "kutipan": "Berikan ruang yang cukup luas dan aman untuk eksplorasi"
+      },
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-balok",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraHalus",
+    "judul": "Melatih anak menyusun balok",
+    "langkah": [
+      "Beli atau buat balok-balok kecil dari kayu dengan ukuran sekitar 2,5 cm x 2,5 cm.",
+      "Ajari anak cara menyusun balok ke atas tanpa menjatuhkannya."
+    ],
+    "bahan": [
+      "balok-balok kecil dari kayu, ukuran sekitar 2,5 cm x 2,5 cm"
+    ],
+    "tujuan": "Melatih anak menyusun balok",
+    "keselamatan": [
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-masuk-keluar",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraHalus",
+    "judul": "Melatih anak memasukkan dan mengeluarkan benda",
+    "langkah": [
+      "Ajari anak cara memasukkan benda-benda ke dalam wadah seperti kotak, pot bunga, botol, dan lain-lain.",
+      "Tunjukkan bagaimana mengeluarkannya dari wadah.",
+      "Ajak anak bermain memasukkan dan mengeluarkan benda-benda tersebut."
+    ],
+    "bahan": [
+      "wadah seperti kotak, pot bunga, atau botol",
+      "benda-benda yang dapat dimasukkan ke wadah"
+    ],
+    "tujuan": "Melatih anak memasukkan dan mengeluarkan benda",
+    "keselamatan": [
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      64
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-mangkok",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraHalus",
+    "judul": "Melatih anak memasukkan benda yang satu ke benda lainnya",
+    "langkah": [
+      "Sediakan mangkok atau kotak plastik dari berbagai ukuran.",
+      "Tunjukkan kepada anak cara meletakkan mangkok yang ukurannya lebih kecil ke mangkuk lebih besar.",
+      "Buat agar anak mau melakukannya sendiri.",
+      "Pilih benda-benda yang tidak mudah pecah."
+    ],
+    "bahan": [
+      "mangkok atau kotak plastik dari berbagai ukuran"
+    ],
+    "tujuan": "Melatih anak memasukkan benda yang satu ke benda lainnya",
+    "keselamatan": [
+      "Pilih benda-benda yang tidak mudah pecah."
+    ],
+    "keselamatanDariSumber": "aktivitas",
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-gambar",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraHalus",
+    "judul": "Melatih anak menggambar",
+    "langkah": [
+      "Berikan anak krayon dan kertas, lalu biarkan ia menggambar dengan bebas.",
+      "Tunjukkan pada anak cara menggambar garis ke atas, ke bawah, dan melintasi halaman.",
+      "Puji anak saat ia mencoba menyalinnya."
+    ],
+    "bahan": [
+      "krayon",
+      "kertas"
+    ],
+    "tujuan": "Melatih anak menggambar",
+    "keselamatan": [
+      "Anak bergerak dan mencoret-coret dalam pengawasan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 34,
+        "kutipan": "mencoret-coret di kertas, menyebut bagian tubuhnya, dan bergerak bebas dalam pengawasan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-suara-benda",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "geraHalus",
+    "judul": "Mengajak anak membuat suara dari benda atau instrumen musik",
+    "langkah": [
+      "Berikan anak panci dan wajan atau instrumen musik berukuran kecil seperti drum atau simbal.",
+      "Dorong anak untuk membuat suara dari benda-benda tersebut."
+    ],
+    "bahan": [
+      "panci dan wajan, atau instrumen musik berukuran kecil seperti drum atau simbal"
+    ],
+    "tujuan": "Mengajak anak membuat suara dari benda atau instrumen musik",
+    "keselamatan": [
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-bagian-tubuh",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "bicaraBahasa",
+    "judul": "Melatih anak mengenal bagian tubuh",
+    "langkah": [
+      "Dimulai dari bagian tubuh yang mudah, anak diajarkan nama-nama bagian tubuh.",
+      "Anak diminta untuk menunjuk bagian-bagian tubuh.",
+      "Ajarkan anak untuk mengikuti kata penyebutan bagian-bagian tubuh tersebut."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak mengenal bagian tubuh",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-nama-benda",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "bicaraBahasa",
+    "judul": "Melatih anak mengenal nama-nama benda di sekitar",
+    "langkah": [
+      "Selain anggota tubuh, Anda dapat meminta anak untuk menyebut nama benda-benda yang Anda lihat ketika sedang berkendara.",
+      "Kembangkan apa yang anak coba untuk katakan atau apa yang ia tunjuk.",
+      "Jika ia menunjuk truk dan mengatakan \"T\" atau \"Truk\", katakan \"Ya, itu adalah truk berwarna biru yang besar\"."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak mengenal nama-nama benda di sekitar",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-buku",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "bicaraBahasa",
+    "judul": "Membacakan buku cerita",
+    "langkah": [
+      "Bacakan buku cerita setiap hari.",
+      "Biarkan ia yang membalik halamannya dan bergantianlah dengan anak untuk menyebutkan nama gambar."
+    ],
+    "bahan": [
+      "buku cerita"
+    ],
+    "tujuan": "Membacakan buku cerita",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      65
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-rumah-tangga",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Melatih anak menirukan pekerjaan rumah tangga",
+    "langkah": [
+      "Ketika Anda membersihkan rumah, menyapu, dan melakukan pekerjaan rumah tangga lainnya, ajak anak untuk menirukannya.",
+      "Berikan kepadanya lap pembersih debu, sapu, dan lain-lain."
+    ],
+    "bahan": [
+      "lap pembersih debu",
+      "sapu"
+    ],
+    "tujuan": "Melatih anak menirukan pekerjaan rumah tangga",
+    "keselamatan": [
+      "Simpan produk pembersih dan perawatan rumah lainnya di tempat yang aman."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 63,
+        "kutipan": "Simpan produk pembersih dan perawatan rumah lainnya di tempat yang aman"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      66
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-lepas-baju",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Melatih anak melepas pakaian",
+    "langkah": [
+      "Tunjukkan kepada anak cara melepas pakaiannya.",
+      "Mula-mula bantu anak dengan cara membukakan kancing bajunya, melepas sepatunya, atau menarik kaos atau blus melewati kepala anak."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak melepas pakaian",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      66
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-makan",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Melatih anak makan sendiri",
+    "langkah": [
+      "Tunjukkan kepada anak cara memegang sendok.",
+      "Biarkan anak makan sendiri dan bantu jika anak mengalami kesulitan.",
+      "Ajak anak untuk makan bersama anggota keluarga yang lain."
+    ],
+    "bahan": [
+      "sendok"
+    ],
+    "tujuan": "Melatih anak makan sendiri",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      66
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-12-17-boneka",
+    "umurMinBulan": 12,
+    "umurMaxBulan": 17,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Mengajari anak merawat boneka",
+    "langkah": [
+      "Beri anak boneka plastik atau karet yang dapat dicuci.",
+      "Ajari anak cara menggendong, memberi makan, menyayangi, meninabobokan, dan memandikan boneka itu."
+    ],
+    "bahan": [
+      "boneka plastik atau karet yang dapat dicuci"
+    ],
+    "tujuan": "Mengajari anak merawat boneka",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      66
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-seimbang",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "geraKasar",
+    "judul": "Melatih keseimbangan tubuh",
+    "langkah": [
+      "Ajari anak cara berdiri dengan 1 kaki secara bergantian.",
+      "Ia mungkin perlu berpegangan kepada Anda atau kursi ketika ia melakukan untuk pertama kalinya.",
+      "Usahakan agar anak menjadi terbiasa dan dapat berdiri dengan seimbang dalam waktu yang lebih lama setiap kali ia mengulangi permainan ini."
+    ],
+    "bahan": [
+      "kursi untuk berpegangan"
+    ],
+    "tujuan": "Melatih keseimbangan tubuh",
+    "keselamatan": [
+      "Anak mungkin perlu berpegangan kepada Anda atau kursi ketika melakukannya untuk pertama kalinya."
+    ],
+    "keselamatanDariSumber": "aktivitas",
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      69
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-bentuk-ukuran",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "geraHalus",
+    "judul": "Melatih anak mengenal berbagai ukuran dan bentuk",
+    "langkah": [
+      "Buat lubang-lubang dengan ukuran dan bentuk yang berbeda pada sebuah tutup kotak atau kardus.",
+      "Beri anak mainan atau benda-benda yang bisa dimasukkan lewat lubang-lubang itu.",
+      "Selain itu, Anda dapat memberi anak adonan kue (apabila Anda membuat kue) atau lilin yang bisa dibentuk.",
+      "Ajari bagaimana cara membuat berbagai bentuk."
+    ],
+    "bahan": [
+      "tutup kotak atau kardus berlubang",
+      "mainan atau benda yang bisa dimasukkan lewat lubang",
+      "adonan kue atau lilin yang bisa dibentuk"
+    ],
+    "tujuan": "Melatih anak mengenal berbagai ukuran dan bentuk",
+    "keselamatan": [
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      69
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-gambar-bentuk",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "geraHalus",
+    "judul": "Melatih anak menggambar wajah atau bentuk",
+    "langkah": [
+      "Tunjukkan kepada anak cara menggambar bentuk-bentuk seperti garis, bulatan, dan lain-lainnya menggunakan spidol, krayon, dan lain-lain.",
+      "Ajarkan juga cara menggambar wajah."
+    ],
+    "bahan": [
+      "spidol atau krayon",
+      "kertas"
+    ],
+    "tujuan": "Melatih anak menggambar wajah atau bentuk",
+    "keselamatan": [
+      "Anak bergerak dan mencoret-coret dalam pengawasan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 34,
+        "kutipan": "mencoret-coret di kertas, menyebut bagian tubuhnya, dan bergerak bebas dalam pengawasan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-kancing",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "geraHalus",
+    "judul": "Melatih anak mengancingkan baju",
+    "langkah": [
+      "Beri anak pakaian atau mainan yang mempunyai kancing.",
+      "Ajari anak cara mengancingkan kancing tersebut."
+    ],
+    "bahan": [
+      "pakaian atau mainan yang mempunyai kancing"
+    ],
+    "tujuan": "Melatih anak mengancingkan baju",
+    "keselamatan": [
+      "Anak harus selalu dalam pengawasan, terutama saat bermain dengan benda-benda berukuran kecil."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 183,
+        "kutipan": "harus selalu dalam pengawasan terutama saat bermain dengan benda-benda berukuran kecil"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-rumah-rumahan",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Mengajak anak membuat rumah-rumahan",
+    "langkah": [
+      "Ajak anak membuat rumah-rumahan dari kotak besar atau kardus.",
+      "Potong kardus itu untuk membuat jendela dan pintu rumah."
+    ],
+    "bahan": [
+      "kotak besar atau kardus"
+    ],
+    "tujuan": "Mengajak anak membuat rumah-rumahan",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-bercerita",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "bicaraBahasa",
+    "judul": "Melatih anak bercerita tentang apa yang dilihatnya",
+    "langkah": [
+      "Perlihatkan sering-sering buku dan majalah bergambar kepada anak.",
+      "Bacakan dan ceritakan gambar yang ada dengan kata-kata sederhana.",
+      "Usahakan agar anak mau menceritakan apa yang dilihatnya."
+    ],
+    "bahan": [
+      "buku dan majalah bergambar"
+    ],
+    "tujuan": "Melatih anak bercerita tentang apa yang dilihatnya",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-perintah",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "bicaraBahasa",
+    "judul": "Melatih anak mengerjakan perintah sederhana",
+    "langkah": [
+      "Mulai memberi perintah kepada anak dengan menggunakan kata-kata yang sederhana, misalnya \"Tolong bawakan kaos kaki merah\" atau \"Letakkan cangkirmu di meja\".",
+      "Tunjukkan kepada anak cara mengerjakan perintah tadi."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak mengerjakan perintah sederhana",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-berpakaian",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Melatih anak berpakaian",
+    "langkah": [
+      "Biarkan anak memakai dan melepas pakaiannya sendiri sejauh yang dapat dilakukannya.",
+      "Setelah belajar lebih banyak mengenal hal ini, berangsur-angsur ia akan mau melakukan sendiri tanpa dibantu."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak berpakaian",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-makan-minum",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Melatih anak makan dan minum sendiri",
+    "langkah": [
+      "Ajari ia makan sendiri dengan memakai sendok dan garpu serta minum dari cangkir, tidak peduli seberapapun berantakannya.",
+      "Ajak ia makan bersama keluarga."
+    ],
+    "bahan": [
+      "sendok dan garpu",
+      "cangkir"
+    ],
+    "tujuan": "Melatih anak makan dan minum sendiri",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      70
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-teman",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "sosialisasiKemandirian",
+    "judul": "Mengajak anak bermain permainan yang memerlukan interaksi dengan teman bermain",
+    "langkah": [
+      "Usahakan agar anak bermain dengan teman sebaya misalnya bermain petak umpet.",
+      "Dengan bermain seperti ini, anak akan belajar bagaimana mengikuti aturan permainan dan giliran bermain dengan teman-temannya."
+    ],
+    "bahan": [],
+    "tujuan": "Mengajak anak bermain permainan yang memerlukan interaksi dengan teman bermain",
+    "keselamatan": [
+      "Berikan ruang yang cukup luas dan aman untuk eksplorasi."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Pedoman SDIDTK 2022 (Kemenkes)",
+        "halamanPdf": 63,
+        "kutipan": "Berikan ruang yang cukup luas dan aman untuk eksplorasi"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      71
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
+  },
+  {
+    "id": "stim-18-23-jenis-kelamin",
+    "umurMinBulan": 18,
+    "umurMaxBulan": 23,
+    "domain": "bicaraBahasa",
+    "judul": "Melatih anak mengenal jenis kelamin",
+    "langkah": [
+      "Perkenalkan jenis kelamin anak, baik saat memandikan anak atau memakaikan pakaian.",
+      "Gunakan kata sederhana dan dengan intonasi datar."
+    ],
+    "bahan": [],
+    "tujuan": "Melatih anak mengenal jenis kelamin",
+    "keselamatan": [
+      "Selalu lakukan stimulasi dalam suasana aman, nyaman dan menyenangkan."
+    ],
+    "keselamatanDariSumber": "umum",
+    "keselamatanSumber": [
+      {
+        "dokumen": "Buku KIA 2024",
+        "halamanPdf": 33,
+        "kutipan": "melakukan stimulasi dalam suasana aman, nyaman dan menyenangkan"
+      }
+    ],
+    "sumber": "Pedoman SDIDTK 2022 (Kemenkes), Tabel 3.7",
+    "halamanPdf": [
+      71
+    ],
+    "versi": "S2-2022-08",
+    "perluReview": true
   }
 ]

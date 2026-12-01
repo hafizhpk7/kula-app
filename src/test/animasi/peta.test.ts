@@ -76,6 +76,7 @@ describe("berkas turunan sama dengan sumbernya", () => {
     const b = Object.values(peta.butir).filter(dipetakan).length;
     const a = Object.values(peta.aktivitas).filter(dipetakan).length;
     expect(md).toContain(`| Butir milestone | 160 | ${b} | ${160 - b} |`);
-    expect(md).toContain(`| Aktivitas stimulasi | 12 | ${a} | ${12 - a} |`);
+    const nA = Object.keys(peta.aktivitas).length;
+    expect(md).toContain(`| Aktivitas stimulasi | ${nA} | ${a} | ${nA - a} |`);
   });
 });

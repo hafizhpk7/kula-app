@@ -163,7 +163,7 @@ describe("ilustrasi aktivitas (C1)", () => {
 describe("pemandu Kura (B1)", () => {
   it("kartu stimulasi memakai pemandu, dan keadaan kosong tetap memuat informasinya sendiri", () => {
     render(
-      <KartuStimulasi profile={profil({ tanggalLahir: "2025-05-01" })} peran={{ mode: "guest", isAdmin: false }} onSimpan={() => true} onHapus={() => {}} sekarang={new Date(2026, 6, 13)} penyimpanan={null} />
+      <KartuStimulasi profile={profil({ tanggalLahir: "2024-05-01" })} peran={{ mode: "guest", isAdmin: false }} onSimpan={() => true} onHapus={() => {}} sekarang={new Date(2026, 6, 13)} penyimpanan={null} />
     );
     expect(screen.getByText("Aktivitas untuk umur ini belum tersedia.")).toBeInTheDocument();
     expect(screen.getByText("Tidak ada yang perlu dikejar.")).toBeInTheDocument();
