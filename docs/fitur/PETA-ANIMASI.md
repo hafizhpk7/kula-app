@@ -19,21 +19,21 @@ Semua gerakan bertanda `perluReview`: dicek tenaga kesehatan sebelum dipakai ke 
 | | Total | Punya gerakan | Tanpa animasi |
 |---|---|---|---|
 | Butir milestone | 160 | 19 | 141 |
-| Aktivitas stimulasi | 39 | 7 | 32 |
+| Aktivitas stimulasi | 58 | 7 | 51 |
 
 ## Alasan tanpa animasi
 
 | Kode | Jumlah | Arti |
 |---|---|---|
-| `wajah-suara` | 16 | Butuh ekspresi wajah, arah tatapan, atau suara. Karakter tidak punya wajah detail (D6) dan animasi tidak bersuara. |
-| `bahasa-konsep` | 13 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
-| `kegiatan-harian` | 12 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
-| `menggambar` | 5 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
+| `wajah-suara` | 17 | Butuh ekspresi wajah, arah tatapan, atau suara. Karakter tidak punya wajah detail (D6) dan animasi tidak bersuara. |
+| `bahasa-konsep` | 19 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
+| `kegiatan-harian` | 16 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
+| `menggambar` | 7 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
 | `sejauh-sudut` | 5 | Yang dinilai adalah seberapa jauh atau berapa derajat (sudut kepala, sejauh mana kepala menoleh). Animasi menunjukkan satu ukuran tetap yang bisa disangka patokan; patokannya ada di teks dan gambar Pedoman. |
-| `benda-kecil` | 4 | Memakai benda kecil (kismis, kacang, biskuit) yang bisa tertelan. Ilustrasi tidak menampilkannya. |
+| `benda-kecil` | 7 | Memakai benda kecil (kismis, kacang, biskuit) yang bisa tertelan. Ilustrasi tidak menampilkannya. |
 | `butuh-orang` | 4 | Butuh orang dewasa lebih dari satu tangan (dua tangan, mengangkat lewat ketiak, orang di belakang atau yang bersembunyi). |
 | `butuh-perabot` | 6 | Butuh perabot atau benda besar (meja, kain penutup, pegangan) yang belum ada propertinya. |
-| `belum-dibuat` | 23 | Gerakan dasarnya belum dibuat (bangkit ke berdiri, berdiri dari duduk, berlari, menendang, naik tangga, membungkuk memungut, menyusun balok, merangkak). Kandidat tahap berikutnya. |
+| `belum-dibuat` | 26 | Gerakan dasarnya belum dibuat (bangkit ke berdiri, berdiri dari duduk, berlari, menendang, naik tangga, membungkuk memungut, menyusun balok, merangkak). Kandidat tahap berikutnya. |
 | `emosi-sosial` | 5 | Perilaku sosial atau emosi tanpa gerakan tubuh yang khas (membedakan orang, menunjukkan keinginan). |
 | `di-luar-karakter` | 80 | Umur 30 bulan ke atas: karakter dibuat sebagai bayi (D6); sosok anak prasekolah belum ada. |
 
@@ -105,6 +105,25 @@ Dari 20 gerakan yang diusulkan di R0 (SKEMA-REVISI.md bagian 4), 13 dibuat (`gen
 | `stim-18-23-makan-minum` Melatih anak makan dan minum sendiri | 18-23 | tanpa animasi: `kegiatan-harian` |  |
 | `stim-18-23-teman` Mengajak anak bermain permainan yang memerlukan interaksi dengan teman bermain | 18-23 | tanpa animasi: `emosi-sosial` |  |
 | `stim-18-23-jenis-kelamin` Melatih anak mengenal jenis kelamin | 18-23 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-melompat` Melatih anak melompat | 24-35 | tanpa animasi: `belum-dibuat` |  |
+| `stim-24-35-lempar-tangkap` Melatih anak melempar dan menangkap | 24-35 | tanpa animasi: `belum-dibuat` |  |
+| `stim-24-35-puzzle` Dorong agar anak mau bermain puzzle | 24-35 | tanpa animasi: `benda-kecil` |  |
+| `stim-24-35-gambar-tempel` Mengajak anak membuat gambar tempelan | 24-35 | tanpa animasi: `menggambar` |  |
+| `stim-24-35-proyek-seni` Mengajak anak membuat proyek seni | 24-35 | tanpa animasi: `menggambar` |  |
+| `stim-24-35-kelompok-benda` Mengajak anak memilih dan mengelompokkan benda-benda menurut jenisnya | 24-35 | tanpa animasi: `benda-kecil` |  |
+| `stim-24-35-cocok-gambar` Melatih anak mencocokkan gambar dan benda | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-jumlah` Memperkenalkan konsep jumlah | 24-35 | tanpa animasi: `benda-kecil` |  |
+| `stim-24-35-balok` Melatih anak menyusun balok | 24-35 | tanpa animasi: `belum-dibuat` |  |
+| `stim-24-35-buku-cerita` Membacakan buku cerita | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-tv-gadget` Memberikan pendampingan saat menonton TV atau bermain gadget | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-cerita-diri` Menceritakan diri anak | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-nama-sifat-guna` Melatih anak menyebutkan nama, sifat, guna, serta keadaan suatu benda | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-nama-pakaian` Melatih anak mengenal nama berbagai jenis pakaian | 24-35 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-24-35-ucap-kata` Dorong anak untuk mengucapkan kata dibanding menunjuk | 24-35 | tanpa animasi: `wajah-suara` |  |
+| `stim-24-35-bak-bab` Melatih buang air kecil dan buang air besar di kamar mandi atau WC | 24-35 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-24-35-berpakaian` Melatih anak berpakaian | 24-35 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-24-35-bersih-diri` Ajak anak membersihkan tubuhnya ketika kotor kemudian mengelapnya dengan bantuan Anda sesedikit mungkin | 24-35 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-24-35-berdandan` Mengajak anak berdandan | 24-35 | tanpa animasi: `kegiatan-harian` |  |
 
 ## Milestone (butir KPSP)
 
