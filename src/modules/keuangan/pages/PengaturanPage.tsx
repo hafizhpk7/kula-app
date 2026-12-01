@@ -16,6 +16,7 @@ import { RecurringSection } from "../components/RecurringSection";
 import { AturanKategoriSection } from "../components/AturanKategoriSection";
 import { TemplatSection } from "../components/TemplatSection";
 import { FEATURES } from "../../../config/features";
+import { adalahAppPendamping } from "../android/plugin";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -167,6 +168,18 @@ export const PengaturanPage: React.FC = () => {
           <span className="space-y-0.5">
             <span className="block font-display text-[16px] text-text">Tempel teks</span>
             <span className="block text-[12px] text-text-2">Dari notifikasi atau pesan transaksi, masuk ke Perlu dicek dulu</span>
+          </span>
+          <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
+        </Link>
+      )}
+      {FEATURES.androidPendamping && FEATURES.drafTransaksi && adalahAppPendamping() && (
+        <Link
+          to="/keuangan-keluarga/android"
+          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+        >
+          <span className="space-y-0.5">
+            <span className="block font-display text-[16px] text-text">Pendamping Android</span>
+            <span className="block text-[12px] text-text-2">Baca notifikasi transaksi dari aplikasi yang Anda pilih, masuk ke Perlu dicek dulu</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>

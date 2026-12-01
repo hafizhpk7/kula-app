@@ -170,3 +170,12 @@ describe("flag fotoStruk mati", () => {
     expect(JSON.parse(localStorage.getItem(LOCAL_FINANCE_STORAGE_KEY)!).transactions[0].fotoStrukId).toBe("foto-1");
   });
 });
+
+describe("flag androidPendamping mati", () => {
+  it("rute /android dialihkan ke Ringkasan dan tidak ada tautan Pendamping Android", async () => {
+    window.location.hash = "#/keuangan-keluarga/android";
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Ringkasan" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Pendamping Android/ })).not.toBeInTheDocument();
+  });
+});

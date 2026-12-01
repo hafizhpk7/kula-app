@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { adalahAppPendamping, salurkanAntrean } from "../../modules/keuangan/android";
+import { adalahAppPendamping, putuskanPindah, salurkanAntrean } from "../../modules/keuangan/android";
 import type { ButirAntrean } from "../../modules/keuangan/android";
 import { alasanMasukanTidakSah, MasukanDraf } from "../../modules/keuangan/draf/bangun";
 import { idAturan } from "../../modules/keuangan/draf/aturan";
@@ -92,13 +92,39 @@ describe("salurkanAntrean: seluruh fixture", () => {
     expect(p.antrean).toEqual([]);
   });
 
-  it("top up (kemungkinan pindah dana) tidak menjadi draf otomatis: dihitung 'butuhArah'", async () => {
+  it("top up (kemungkinan pindah dana) tidak menjadi draf otomatis dan TETAP di antrean sampai pengguna memutuskan", async () => {
     const p = new PluginTiruan();
-    p.antrean = [butir("t1", "Top up berhasil", "Top up Rp 200.000 dari Bank Contoh berhasil.")];
+    p.antrean = [butir("t1", "Top up berhasil", "Top up Rp 200.000 dari Bank Contoh berhasil."), butir("t2", "Pembayaran berhasil", "Kamu bayar Rp50.000 ke Toko Contoh.")];
     const t = tambahDrafTiruan();
     const r = await salurkanAntrean({ plugin: p, tambahDraf: t.fn, sekarang: SEKARANG });
-    expect(r).toMatchObject({ butuhArah: 1, draf: 0 });
-    expect(t.fn).not.toHaveBeenCalled();
+    expect(r).toMatchObject({ butuhArah: 1, draf: 1 });
+    expect(r.pindah).toHaveLength(1);
+    expect(r.pindah[0]).toMatchObject({ id: "t1", label: "Dompet Uji", draf: { nominal: 200000, arah: "pindah", tanda: "mungkin-pindah-dana" } });
+    expect(p.antrean.map((b) => b.id)).toEqual(["t1"]); // hanya yang diputuskan yang dihapus
+    expect(t.simpan).toHaveLength(1);
+  });
+
+  it("keputusan pindah dana: catat sebagai pengeluaran atau pemasukan menjadi draf lalu butir dihapus; abaikan hanya menghapus", async () => {
+    const p = new PluginTiruan();
+    p.antrean = [butir("t1", "Top up berhasil", "Top up Rp 200.000 dari Bank Contoh berhasil."), butir("t3", "Transfer Berhasil", "Transfer ke GOPAY TOPUP Rp200.000 berhasil.")];
+    const t = tambahDrafTiruan();
+    const r = await salurkanAntrean({ plugin: p, tambahDraf: t.fn, sekarang: SEKARANG });
+    expect(r.pindah).toHaveLength(2);
+    await putuskanPindah(r.pindah[0], "masuk", { plugin: p, tambahDraf: t.fn, sekarang: SEKARANG });
+    expect(t.simpan).toHaveLength(1);
+    expect(t.simpan[0]).toMatchObject({ jenis: "masuk", nominal: 200000, sumber: "android", penyedia: "Dompet Uji" });
+    expect(alasanMasukanTidakSah(t.simpan[0])).toBeNull();
+    await putuskanPindah(r.pindah[1], null, { plugin: p, tambahDraf: t.fn, sekarang: SEKARANG });
+    expect(t.simpan).toHaveLength(1);
+    expect(p.antrean).toEqual([]);
+  });
+
+  it("keputusan pindah dana: penyimpanan gagal = butir tidak dihapus", async () => {
+    const p = new PluginTiruan();
+    p.antrean = [butir("t1", "Top up berhasil", "Top up Rp 200.000 dari Bank Contoh berhasil.")];
+    const r = await salurkanAntrean({ plugin: p, tambahDraf: async () => ({ baru: 0, duplikat: 0, tidakSah: 0 }), sekarang: SEKARANG });
+    await expect(putuskanPindah(r.pindah[0], "keluar", { plugin: p, tambahDraf: async () => { throw new Error("offline"); }, sekarang: SEKARANG })).rejects.toThrow("offline");
+    expect(p.antrean).toHaveLength(1);
   });
 
   it("struk kedua untuk pembayaran yang sama (dalam 10 menit) dihitung duplikat, bukan draf kedua", async () => {

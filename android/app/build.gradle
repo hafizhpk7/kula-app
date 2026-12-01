@@ -7,6 +7,13 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Penandatanganan APK rilis lokal: dibaca dari android/keystore.properties (TIDAK di repo; lihat docs/keuangan/ANDROID-BUILD.md).
+def keystoreFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
     namespace = "app.kula.pendamping"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -26,8 +33,20 @@ android {
         // Fixture sintetis bersama (docs/keuangan/contoh-notif) dipakai tes JVM supaya penyaring Kotlin/Java dan pengurai TypeScript diuji pada data yang sama
         test.resources.srcDirs += ['../../docs/keuangan/contoh-notif']
     }
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
+            // Tanpa keystore.properties, APK rilis tidak ditandatangani (tidak bisa dipasang); pakai debug atau buat keystore dulu
+            if (keystoreFile.exists()) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
