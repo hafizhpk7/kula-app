@@ -11,3 +11,8 @@ coverage/
 docs/sumber/*.pdf
 docs/sumber/*.xlsx
 docs/sumber/who/
+
+# App pendamping Android (NA1): keystore dan rahasia penandatanganan tidak boleh masuk repo
+*.keystore
+*.jks
+android/keystore.properties
