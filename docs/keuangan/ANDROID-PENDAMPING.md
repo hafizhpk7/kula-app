@@ -1,6 +1,6 @@
 # App pendamping Android: membaca notifikasi transaksi (NA0)
 
-Status: **rancangan, menunggu "ok"** (dokumen saja, tanpa kode). Jawaban E1: **campur**. Jalur ini hanya untuk pengguna Android; di iPhone membaca notifikasi aplikasi lain tidak mungkin, jadi pengguna iPhone tetap memakai **Tempel teks** dan **Bagikan ke Kula** (K4a). Semua hasil, di jalur mana pun, masuk **Perlu dicek** dan tidak pernah langsung jadi transaksi.
+Status: **disetujui (D1 sampai D6 ikut rekomendasi; ID aplikasi `app.kula.pendamping`)**. NA1 dikerjakan di branch `feat/na1-android-plugin`; Kotlin ditulis tanpa toolchain Android di komputer ini, jadi **belum dikompilasi** sampai dibangun di Android Studio (lihat `ANDROID-BUILD.md`). Kode native ditulis **Java**, bukan Kotlin, mengikuti template Capacitor (alasan di `ANDROID-BUILD.md`). Jawaban E1: **campur**. Jalur ini hanya untuk pengguna Android; di iPhone membaca notifikasi aplikasi lain tidak mungkin, jadi pengguna iPhone tetap memakai **Tempel teks** dan **Bagikan ke Kula** (K4a). Semua hasil, di jalur mana pun, masuk **Perlu dicek** dan tidak pernah langsung jadi transaksi.
 
 Label: **[dokumen]** dibaca dari halaman resmi pada 2026-12-01. **[verifikasi]** belum terbaca dari sumber resmi atau perlu dicoba di HP; jangan dijadikan dasar keputusan sebelum dicek. **[kode]** dari repo.
 
@@ -109,4 +109,4 @@ Dua sesi itu butuh Android Studio di komputer lu dan persetujuan terpisah sebelu
 | D5 | Notifikasi lokal "N draf menunggu" dibuat bawaan mati? | **Ya** |
 | D6 | ID aplikasi (nama paket APK Kula, tidak bisa diganti tanpa memasang sebagai app baru). Usul: `app.kula.pendamping` (tidak memakai domain `growbang.app`). Setuju atau lu punya nama lain? | **Setuju, atau sebut nama lain** |
 
-**STOP.** Menunggu "ok" sebelum NA1.
+NA1 dimulai setelah persetujuan ini dan persetujuan dependency Capacitor (diberikan).
