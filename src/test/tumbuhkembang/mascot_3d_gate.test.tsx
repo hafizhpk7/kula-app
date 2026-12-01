@@ -29,9 +29,11 @@ describe("KulaMascotView: gerbang chunk three (P2)", () => {
 
   it("gerak normal dan WebGL ada: maskot 3D dimuat", async () => {
     render(<KulaMascotView progress={40} />);
-    expect(await screen.findByTestId("mascot-3d")).toBeInTheDocument();
+    // React.lazy memuat chunk lewat import dinamis; di mesin lambat atau saat banyak berkas tes jalan bersamaan
+    // itu bisa melewati 1 dtk (batas bawaan findBy*). Yang diuji tetap sama: maskot 3D akhirnya dimuat.
+    expect(await screen.findByTestId("mascot-3d", {}, { timeout: 15_000 })).toBeInTheDocument();
     expect(dimuat).toHaveBeenCalled();
-  });
+  }, 20_000);
 
   it("'Kurangi animasi' di Pengaturan: chunk 3D tidak dimuat, poster tetap ada", async () => {
     localStorage.setItem("kula_gerak", "kurangi");

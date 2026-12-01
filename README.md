@@ -1,63 +1,115 @@
-# Kula · Tumbuh sekeluarga 🌿🐢
+# Kula · Tumbuh sekeluarga
 
-Kula adalah aplikasi keluarga yang dirancang untuk dipakai bersama, tenang, dan tanpa gangguan. Berawal dari kebutuhan memantau tumbuh kembang anak, Kula kini menjadi rumah digital untuk berbagai urusan keluarga: jadwal imunisasi sesuai panduan IDAI dan Kemenkes, simulasi biaya dengan BPJS atau asuransi pribadi, hingga pencatatan pemasukan dan anggaran rumah tangga. Setiap modul dibuat agar mudah dipakai orang tua yang sibuk, dan akan terus bertambah seiring kebutuhan keluarga.
+Kula adalah aplikasi web (PWA) untuk keluarga: merawat anak yang bertumbuh dan mengatur keuangan rumah tangga di satu tempat yang tenang. Bahasa antarmuka Indonesia.
 
----
+## Isi aplikasi saat ini
 
-## ✨ Key Features
+Modul didaftarkan di `src/modules/registry.ts` dan dibuka dari Beranda Kula (Launcher).
 
-*   📅 **Smart Immunization Tracker:** 
-    *   Chronological **Timeline** and detailed **Table** views for children aged 0–5 years, aligned with official IDAI & Indonesian Ministry of Health guidelines.
-    *   Categorization into mandatory program vaccines (*Imunisasi program*) and optional vaccines (*Vaksin pilihan*).
-    *   Real-time status tracking (*Selesai*, *Terjadwal*, *Terlambat*).
-*   💰 **Dynamic Cost Simulation:**
-    *   Switch instantly between three realistic financial scenarios:
-        1. **Full Private / Insurance** (*Full Dana Pribadi/Asuransi*)
-        2. **Full BPJS** (*Puskesmas / National Health Coverage*)
-        3. **Hybrid Mode** (Combining BPJS for mandatory shots and private options for elective vaccines)
-    *   Watch financial estimates across the dashboard update in real-time.
-*   👥 **Multi-Child Profile Management:**
-    *   Seamless profile switching and child management integrated directly into the header navigation.
-*   🎨 **Modern & Warm UI/UX:**
-    *   Built to look cozy yet professional, avoiding cold, generic AI-generated aesthetics. Features soft card elevations, pure white container surfaces against warm off-white backgrounds, and crystal-clear typographic hierarchies.
-*   📱 **Fully Responsive:**
-    *   Optimized for all viewports, ensuring a fluid mobile experience (320px–430px) with touch-friendly controls, horizontal-scrolling filter chips, and stacked adaptive table/card layouts.
+**Bayi** (`src/modules/bayi`)
+- Jadwal dan catatan imunisasi 0–5 tahun menurut panduan IDAI dan Kemenkes, status (selesai, terjadwal, terlambat), biaya vaksin dengan tiga skenario (pribadi/asuransi, BPJS, campuran).
+- Banyak profil anak. Mode pribadi (data di akun sendiri) dan mode keluarga (data dibagi dengan anggota keluarga).
+- Di balik flag: Tumbuh kembang (KPSP, milestone, pertumbuhan), Jurnal momen dan foto, MPASI dan resep, Asisten Tahap 1 tanpa LLM, ilustrasi gerakan 3D.
 
----
+**Keuangan Keluarga** (`src/modules/keuangan`)
+- Catat pemasukan dan pengeluaran, anggaran per kategori, dompet, tujuan tabungan, transaksi berulang, ekspor Excel. Pribadi, keluarga, atau mode tamu.
 
-## 🧭 Struktur UX
+Konten kesehatan bersumber dari dokumen di `docs/sumber/` dan ditandai "menunggu tinjauan tenaga kesehatan" selama `perluReview: true`. Aplikasi ini bukan pengganti tenaga kesehatan.
 
-Semua modul memakai satu kerangka (`AppShell`): bar atas dengan "Beranda Kula" dan menu akun, nav bawah melayang di HP, sidebar di layar lebar, satu aksi utama per layar, dan lembar bawah (`BottomSheet`) untuk form. Pengaturan adalah hub di `/pengaturan`; pengaturan tiap modul tetap di rutenya sendiri. Spesifikasi dan keputusan ada di [`docs/ux/UX-REDESIGN.md`](docs/ux/UX-REDESIGN.md); penyimpangan dari spec dicatat di [`docs/ux/DEVIATIONS.md`](docs/ux/DEVIATIONS.md).
+## Flag fitur
 
----
+Semua fitur baru mati secara bawaan, termasuk di build produksi. Flag dibaca dari variabel `VITE_FEATURE_*` saat build (`src/config/features.ts`). Nilai harus persis `true`.
 
-## 🔒 Akses Privat (Private Access Mode)
+| Flag | Variabel | Isi |
+|---|---|---|
+| `revisiBayi` | `VITE_FEATURE_REVISI_BAYI` | Navigasi 4 slot, Beranda baru, halaman Lainnya |
+| `tumbuhKembang` | `VITE_FEATURE_TUMBUH_KEMBANG` | Kunjungan, Tumbuh kembang, Jurnal momen, Ringkasan dokter |
+| `mpasi` | `VITE_FEATURE_MPASI` | Tahap makan, catatan makan, makanan yang sudah dicoba |
+| `resep` | `VITE_FEATURE_RESEP` | Katalog resep MPASI dari Buku KIA (saran dari catatan makan butuh `mpasi`) |
+| `asisten` | `VITE_FEATURE_ASISTEN` | Asisten Tahap 1: cari konten bersumber, masak dari bahan, untuk dokter |
+| `animasiTumbuh` | `VITE_FEATURE_ANIMASI_TUMBUH` | Ilustrasi gerakan 3D (halaman pratinjau) |
+| `fotoMomen` | `VITE_FEATURE_FOTO_MOMEN` | Foto di Momen. Butuh rules dan indeks sudah di-deploy dan database yang kuota gratisnya jelas |
 
-Aplikasi ini dikonfigurasi untuk penggunaan privat keluarga dengan akun bersama. 
+Menyalakan di mesin lokal: buat `.env.local` (diabaikan git), mis.
 
-### Konfigurasi & Feature Flags (`src/config/app.ts`)
-- `AUTH_ENABLE_SIGNUP`: Mengontrol visibilitas tab pendaftaran dan pembuatan akun (default: `false`).
-- `AUTH_ENABLE_GOOGLE`: Mengontrol visibilitas tombol masuk dengan Google (default: `false`).
-- `AUTH_ENABLE_GUEST`: Mengontrol visibilitas mode tamu / demo offline (default: `false`).
-- `LOGIN_EMAIL_DOMAIN`: Domain internal untuk pemetaan username (default: `growbang.app`).
+```bash
+VITE_FEATURE_REVISI_BAYI=true
+VITE_FEATURE_TUMBUH_KEMBANG=true
+```
 
-### Checklist Mode Privat
-1. Pengguna masuk menggunakan username (yang dipetakan secara internal ke `username@growbang.app`) dan kata sandi.
-2. Pendaftaran publik, tombol Google, dan mode tamu disembunyikan di antarmuka.
-3. Aturan keamanan Firestore (`firestore.rules`) membatasi akses baca/tulis hanya untuk akun yang terdaftar dalam allow-list privat.
+Lalu mulai ulang `npm run dev`. Contoh lengkap ada di `.env.example`. Urutan menyalakan di produksi dan cara build produksi menerima flag akan ditulis di `docs/rilis/` (sesi R0.4).
 
-### Membuka ke Publik
-Untuk membuka kembali aplikasi ini ke publik di masa mendatang:
-1. Ubah flag `AUTH_ENABLE_SIGNUP`, `AUTH_ENABLE_GOOGLE`, dan/atau `AUTH_ENABLE_GUEST` di `src/config/app.ts` menjadi `true`.
-2. Di `firestore.rules`, set `isPrivateMode()` mengembalikan `false` (atau perbarui allow-list `isAllowedAccount()`) lalu publish aturan keamanan ke Firestore.
-3. Di Firebase Console > Authentication: aktifkan kembali penyedia Google dan aktifkan kembali "Enable create (sign-up)".
-4. Jalankan ulang test suite untuk memverifikasi.
+## Setup di macOS
 
----
+Prasyarat: Node.js 22 atau lebih baru (dan `npm`), atau [Bun](https://bun.sh). Lockfile resmi repo adalah `bun.lock`.
 
-## 🛠️ Tech Stack
+```bash
+git clone <url-repo> kula-app
+cd kula-app
+npm install        # atau: bun install
+npm run dev        # http://localhost:3000
+```
 
-*   **Frontend:** React, TypeScript / JavaScript
-*   **Styling:** Tailwind CSS (with custom warm color pallets and soft box-shadows)
-*   **Icons:** Lucide Icons
-*   **Build Tool:** Vite
+Catatan: Bun tidak wajib untuk menjalankan aplikasi, tes, atau build. `npm install` tidak membuat lockfile yang dicatat repo (`package-lock.json` tidak dipakai). Setelah mengubah dependency, perbarui `bun.lock` dengan `bun install`.
+
+### Emulator Firebase (data lokal, tidak menyentuh produksi)
+
+Emulator butuh **Java (JDK 21 atau lebih baru)**. Cek dengan `java -version`. Kalau belum ada, mis. lewat Homebrew:
+
+```bash
+brew install --cask temurin
+```
+
+Kalau Java dipasang manual di folder sendiri, atur `JAVA_HOME` dan `PATH` sebelum menjalankan emulator dan tes rules, mis.:
+
+```bash
+export JAVA_HOME=~/Tools/jdk/<nama-folder-jdk>/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+Tiga terminal:
+
+```bash
+npm run emulators        # 1) Auth :9099 dan Firestore :8080 (proyek demo-growbang)
+npm run seed:emulator    # 2) buat akun uji dan keluarganya (kata sandi acak di .env.emulator.local)
+npm run dev:emulator     # 3) http://127.0.0.1:3100
+```
+
+Data emulator hilang tiap emulator dimatikan; jalankan `seed:emulator` lagi setelah menyalakannya. Detail ada di komentar `scripts/seed-emulator.mjs`.
+
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server pengembangan di port 3000 |
+| `npm run dev:emulator` | Server pengembangan terhubung ke emulator, port 3100 |
+| `npm test` | Seluruh tes unit dan komponen (Vitest, jsdom) |
+| `npm run test:rules` | Tes Firestore rules di emulator (butuh Java) |
+| `npm run lint` | Pemeriksaan tipe (`tsc --noEmit`) |
+| `npm run build` | Validasi konten lalu build produksi ke `dist/` |
+| `npm run preview` | Menyajikan hasil build |
+| `npm run validasi:konten` | Validasi berkas konten kesehatan (jalan otomatis sebelum build) |
+
+Sebelum menyerahkan perubahan: `npm run lint`, `npm test`, `npm run build` harus hijau; kalau menyentuh `firestore.rules`, jalankan juga `npm run test:rules`.
+
+## Firebase produksi
+
+- Proyek dan konfigurasi klien: `firebase-applet-config.json`. Produksi memakai database **bernama** (lihat `firestoreDatabaseId`); emulator memakai `(default)`.
+- Rules dan indeks: `firestore.rules`, `firestore.indexes.json`. Deploy ke produksi selalu dengan `--config firebase.produksi.json` (menunjuk database bernama). Langkah lengkap, pencadangan, dan cara mundur: [`docs/rilis/RILIS-0.md`](docs/rilis/RILIS-0.md).
+- Jangan menaruh rahasia di variabel `VITE_*`: nilainya masuk ke bundel yang dikirim ke peramban.
+
+## Peta dokumen
+
+| Folder | Isi |
+|---|---|
+| `docs/rilis/` | Langkah rilis dan deploy (RILIS-0) |
+| `docs/fitur/` | Skema, usulan, arsitektur, peta animasi, rancangan fitur |
+| `docs/ux/` | Spesifikasi UX, audit, kontras, glosarium, penyimpangan dari spesifikasi |
+| `docs/prompts/` | Prompt kerja per sesi dan roadmap |
+| `docs/sumber/` | Dokumen sumber kesehatan (PDF besar tidak masuk git; lihat `MANIFEST.md`) |
+
+Struktur UX: semua modul memakai satu kerangka (`AppShell`): bar atas, nav bawah di HP, sidebar di layar lebar, satu aksi utama per layar, lembar bawah (`BottomSheet`) untuk form. Spesifikasi di [`docs/ux/UX-REDESIGN.md`](docs/ux/UX-REDESIGN.md), penyimpangan di [`docs/ux/DEVIATIONS.md`](docs/ux/DEVIATIONS.md).
+
+## Analitik
+
+Hitungan kunjungan halaman memakai Vercel Web Analytics (`src/analytics.tsx`), tanpa data anak.
