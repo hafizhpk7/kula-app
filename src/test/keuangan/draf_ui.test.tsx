@@ -40,7 +40,7 @@ const BULAN_INI = new Date().toISOString().slice(0, 7);
 const tgl = (hari: string) => `${BULAN_INI}-${hari}`;
 
 const draf = (over: Partial<DrafTransaksi> & { id: string }): DrafTransaksi => ({
-  sumber: "tempel", tanggal: tgl("10"), jam: "09:15", nominal: 43500, jenis: "keluar", penyedia: "GoPay", merchant: "GoFood Bakmi GM",
+  sumber: "tempel", tanggal: tgl("01"), jam: "09:15", nominal: 43500, jenis: "keluar", penyedia: "GoPay", merchant: "GoFood Bakmi GM",
   kategoriUsulan: "makan-minum", status: "baru", createdAt: NOW, updatedAt: NOW, createdBy: "tamu", updatedBy: "tamu", ...over
 });
 const aturan = (kataKunci: string, kategoriId: string): AturanKategori => ({
@@ -152,7 +152,7 @@ describe("layar Perlu dicek", () => {
   it("tanda 'Kemungkinan duplikat' bila ada transaksi manual yang mirip, dengan ikon dan teks; draf tetap bisa dicatat", async () => {
     isi({
       draf: [draf({ id: "d1" })],
-      transaksi: [{ id: "t1", type: "expense", amount: 43500, categoryId: "makan-minum", walletId: "default", date: tgl("10"), note: "GoFood Bakmi", createdAt: NOW, updatedAt: NOW }]
+      transaksi: [{ id: "t1", type: "expense", amount: 43500, categoryId: "makan-minum", walletId: "default", date: tgl("01"), note: "GoFood Bakmi", createdAt: NOW, updatedAt: NOW }]
     });
     buka("perlu-dicek");
     expect(await screen.findByText("Kemungkinan duplikat")).toBeInTheDocument();
@@ -168,7 +168,7 @@ describe("konfirmasi satu ketuk", () => {
     await waitFor(() => expect(screen.getByText("Tidak ada yang perlu dicek")).toBeInTheDocument());
     const b = blob();
     expect(b.transactions).toHaveLength(1);
-    expect(b.transactions[0]).toMatchObject({ id: "tx-d1", type: "expense", amount: 43500, categoryId: "makan-minum", date: tgl("10"), note: "GoFood Bakmi GM", walletId: "gopay" }); // dompet = penyedia
+    expect(b.transactions[0]).toMatchObject({ id: "tx-d1", type: "expense", amount: 43500, categoryId: "makan-minum", date: tgl("01"), note: "GoFood Bakmi GM", walletId: "gopay" }); // dompet = penyedia
     expect(b.drafTransaksi[0]).toMatchObject({ status: "dikonfirmasi", transaksiId: "tx-d1" });
     expect(b.aturanKategori).toHaveLength(1);
     expect(b.aturanKategori[0]).toMatchObject({ id: "keluar:gofood_bakmi_gm", kategoriId: "makan-minum", jumlah: 1 });
@@ -208,7 +208,7 @@ describe("konfirmasi banyak sekaligus", () => {
     isi({
       draf: tiga(),
       // Warung D mirip transaksi manual: jenis, nominal, tanggal sama dan merchant ada di catatan
-      transaksi: [{ id: "t1", type: "expense", amount: 40000, categoryId: "makan-minum", walletId: "default", date: tgl("10"), note: "Warung D", createdAt: NOW, updatedAt: NOW }]
+      transaksi: [{ id: "t1", type: "expense", amount: 40000, categoryId: "makan-minum", walletId: "default", date: tgl("01"), note: "Warung D", createdAt: NOW, updatedAt: NOW }]
     });
     buka("perlu-dicek");
     fireEvent.click(await screen.findByRole("button", { name: "Pilih yang siap (2)" }));
@@ -299,7 +299,7 @@ describe("tambahDraf (pintu untuk CSV, teks, dan Android)", () => {
     ctx = useFinance();
     return null;
   };
-  const masuk = (over: Record<string, unknown> = {}) => ({ sumber: "tempel" as const, tanggal: tgl("10"), jam: "09:15", nominal: 43500, jenis: "keluar" as const, penyedia: "GoPay", merchant: "GoFood Bakmi GM", ...over });
+  const masuk = (over: Record<string, unknown> = {}) => ({ sumber: "tempel" as const, tanggal: tgl("01"), jam: "09:15", nominal: 43500, jenis: "keluar" as const, penyedia: "GoPay", merchant: "GoFood Bakmi GM", ...over });
   const pasang = () =>
     render(
       <BayiProvider>

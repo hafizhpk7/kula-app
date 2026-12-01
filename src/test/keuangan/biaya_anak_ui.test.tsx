@@ -42,7 +42,7 @@ const ini = currentMonthKey();
 const lalu = addMonths(ini, -1);
 const NOW = new Date().toISOString();
 const tx = (id: string, bulan: string, amount: number, categoryId: string, anakId?: string) => ({
-  id, type: "expense", amount, categoryId, walletId: "default", date: `${bulan}-10`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu", note: "Popok", ...(anakId ? { anakId } : {})
+  id, type: "expense", amount, categoryId, walletId: "default", date: `${bulan}-01`, createdAt: NOW, updatedAt: NOW, createdBy: "tamu", note: "Popok", ...(anakId ? { anakId } : {})
 });
 function seed(transactions: object[], drafTransaksi: object[] = []) {
   localStorage.setItem(
@@ -120,7 +120,7 @@ describe("label anak di form transaksi", () => {
 });
 
 describe("label anak di Perlu dicek", () => {
-  const draf = (id: string, nominal: number) => ({ id, sumber: "tempel", tanggal: `${ini}-05`, nominal, jenis: "keluar", penyedia: "GoPay", merchant: "Toko Bayi Contoh", kategoriUsulan: "keperluan-anak", status: "baru", createdAt: NOW, updatedAt: NOW, createdBy: "tamu", updatedBy: "tamu" });
+  const draf = (id: string, nominal: number) => ({ id, sumber: "tempel", tanggal: `${ini}-01`, nominal, jenis: "keluar", penyedia: "GoPay", merchant: "Toko Bayi Contoh", kategoriUsulan: "keperluan-anak", status: "baru", createdAt: NOW, updatedAt: NOW, createdBy: "tamu", updatedBy: "tamu" });
   it("konfirmasi satu draf dengan anak: transaksi mendapat anakId", async () => {
     vi.resetModules();
     seed([], [draf("d1", 120000)]);
