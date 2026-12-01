@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   // Bagikan ke Kula (K4a): share_target hanya ada di manifest bila flag tangkapTeks menyala saat build
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const tangkapTeks = env.VITE_FEATURE_TANGKAP_TEKS === 'true';
+  // Push notifikasi (PN2): handler push ditambahkan ke service worker hanya bila flag pushNotif menyala saat build
+  const pushNotif = env.VITE_FEATURE_PUSH_NOTIF === 'true';
   return {
     plugins: [
       react(),
@@ -65,6 +67,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+          ...(pushNotif ? { importScripts: ['push-sw.js'] } : {}),
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           // Chunk three bersama (±910 kB) dan pemakainya (maskot 3D, ilustrasi gerakan) hanya diunduh saat dipakai.
           // Jangan diunduh paksa oleh setiap HP yang memasang PWA; di-cache saat dipakai (runtime caching di bawah).

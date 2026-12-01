@@ -1,0 +1,34 @@
+import { EntriPengingat } from "./sumber";
+
+/** IndexedDB kecil yang dibaca service worker saat push datang. Hanya {jenis, tanggal}; tanpa nama atau nominal. */
+export const NAMA_DB = "kula-push";
+const STORE = "ringkasan";
+const KUNCI = "daftar";
+
+function buka(): Promise<IDBDatabase> {
+  return new Promise((ok, gagal) => {
+    const r = indexedDB.open(NAMA_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => gagal(r.error);
+  });
+}
+
+async function tulis(nilai: EntriPengingat[] | null): Promise<void> {
+  try {
+    const db = await buka();
+    await new Promise<void>((ok, gagal) => {
+      const t = db.transaction(STORE, "readwrite");
+      if (nilai === null) t.objectStore(STORE).delete(KUNCI);
+      else t.objectStore(STORE).put(nilai, KUNCI);
+      t.oncomplete = () => ok();
+      t.onerror = () => gagal(t.error);
+    });
+    db.close();
+  } catch {
+    // Tanpa IndexedDB: service worker memakai teks umum
+  }
+}
+
+export const tulisRingkasanLokal = (e: EntriPengingat[]) => tulis(e);
+export const hapusRingkasanLokal = () => tulis(null);

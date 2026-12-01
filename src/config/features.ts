@@ -20,7 +20,8 @@
  *   dan rules `drafTransaksi` di-deploy.
  * - `tangkapTeks`: Keuangan v2, "Tempel teks" notifikasi dan "Bagikan ke Kula" (Web Share Target) ke "Perlu dicek" (K4a). Diproses di perangkat.
  *   Butuh flag `drafTransaksi` dan rules `drafTransaksi` di-deploy. Flag ini juga menambah `share_target` ke manifest PWA saat build.
- * - `laporanKeuangan`: Keuangan v2, layar Laporan: bulanan dan tahunan, tren per kategori, perbandingan anggaran, ekspor Excel (K6).
+ * - `pushNotif`: push notifikasi gratis untuk pengingat imunisasi, KPSP, dan tagihan (PN2, docs/fitur/PUSH-OPSI.md). Butuh Worker Cloudflare yang
+ *   sudah di-deploy (docs/fitur/PUSH-DEPLOY.md) serta `VITE_PUSH_WORKER_URL` dan `VITE_VAPID_PUBLIC_KEY` saat build. Flag ini juga menambah handler push ke service worker.
  * - `laporanKeuangan`: Keuangan v2, layar Laporan: bulanan dan tahunan, tren per kategori, perbandingan anggaran, ekspor Excel (K6).
  * - `biayaAnak`: Keuangan v2, label anak pada transaksi dan laporan "Biaya per anak" (K7, docs/keuangan/USULAN-K7.md). Butuh rules `anakId` di-deploy
  *   untuk mode pribadi dan keluarga.
@@ -40,6 +41,7 @@ export const FEATURES = {
   tagihan: import.meta.env.VITE_FEATURE_TAGIHAN === "true",
   imporCsv: import.meta.env.VITE_FEATURE_IMPOR_CSV === "true",
   tangkapTeks: import.meta.env.VITE_FEATURE_TANGKAP_TEKS === "true",
+  pushNotif: import.meta.env.VITE_FEATURE_PUSH_NOTIF === "true",
   laporanKeuangan: import.meta.env.VITE_FEATURE_LAPORAN_KEUANGAN === "true",
   biayaAnak: import.meta.env.VITE_FEATURE_BIAYA_ANAK === "true",
   fotoStruk: import.meta.env.VITE_FEATURE_FOTO_STRUK === "true"

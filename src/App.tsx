@@ -41,6 +41,7 @@ import { RutePecahan } from "./modules/bayi/pages/RutePecahan";
 import { FamilyPage } from "./shell/family/pages/FamilyPage";
 import { JoinPage as JoinFamilyPage } from "./shell/family/pages/JoinPage";
 import { PerayaanLayer } from "./components/common/Perayaan";
+import { PushSync } from "./modules/push/PushSync";
 
 function AppRoutes() {
   const { user, loading: authLoading, isGuest } = useAuth();
@@ -63,6 +64,8 @@ function AppRoutes() {
   }
 
   return (
+    <>
+    {FEATURES.pushNotif && user && <PushSync />}
     <Routes>
       <Route path="/" element={<LauncherPage />} />
       <Route path="/pengaturan" element={<GlobalSettingsPage />} />
@@ -124,6 +127,7 @@ function AppRoutes() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }
 

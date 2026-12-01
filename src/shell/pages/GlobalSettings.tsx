@@ -12,6 +12,9 @@ import { LEBAR_DUA_KOLOM, READING_MAX } from "../../config/layout";
 import { LOGIN_EMAIL_DOMAIN } from "../../config/app";
 import { gerakDikurangi, setGerakDikurangi } from "../../utils/gerak";
 import { getAccountName, emailToUsername } from "../../utils/loginIdentity";
+import { PengaturanNotifikasi } from "../../modules/push/PengaturanNotifikasi";
+import { lepasSaatKeluar } from "../../modules/push/klien";
+import { FEATURES } from "../../config/features";
 
 const kartu = "bg-surface rounded-card border border-border shadow-[var(--shadow-card)] overflow-hidden";
 const baris =
@@ -29,6 +32,8 @@ export const GlobalSettingsPage: React.FC = () => {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
+      // Perangkat tidak boleh terus menerima pengingat akun ini sesudah keluar (best effort)
+      if (FEATURES.pushNotif) await lepasSaatKeluar();
       await signOut();
     } catch (err) {
       console.error("Gagal keluar:", err);
@@ -93,6 +98,8 @@ export const GlobalSettingsPage: React.FC = () => {
               </div>
             </div>
           </section>
+
+          {FEATURES.pushNotif && <PengaturanNotifikasi />}
 
           {/* Keluarga + tampilan */}
           <section className={`${kartu} divide-y divide-border`} aria-label="Keluarga dan tampilan">

@@ -1,0 +1,28 @@
+# Worker push notifikasi Kula (PN2). Paket gratis Cloudflare. Rancangan: docs/fitur/PUSH-OPSI.md
+# Langkah membuat akun, D1, secret, dan deploy: docs/fitur/PUSH-DEPLOY.md. Tidak ada rahasia di berkas ini.
+name = "kula-push"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Id proyek Firebase (bukan rahasia): dipakai memeriksa aud/iss token
+FIREBASE_PROJECT_ID = "enhanced-airline-rghtt"
+# Asal app yang boleh memanggil Worker, dipisah koma, mis. "https://kula.example.com". Kosong = semua panggilan lintas-asal ditolak.
+ALLOWED_ORIGINS = ""
+# Kontak VAPID (mailto: atau https:). Ganti dengan alamat yang sengaja dibuat untuk ini, bukan alamat pribadi.
+VAPID_SUBJECT = "mailto:ganti-saya@example.invalid"
+
+# Satu Cron Trigger per jam (UTC). Lihat PUSH-OPSI.md bagian 3.
+[triggers]
+crons = ["0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kula-push"
+# Isi setelah `wrangler d1 create kula-push` (bukan rahasia)
+database_id = "GANTI-DENGAN-ID-D1"
+migrations_dir = "migrations"
+
+# Secret (diisi lewat `wrangler secret put`, tidak pernah di berkas ini):
+#   VAPID_PRIVATE_JWK  kunci privat VAPID (JWK ES256, hasil worker/buat-vapid.mjs)
+#   HMAC_SECRET        rahasia acak untuk menyamarkan uid
