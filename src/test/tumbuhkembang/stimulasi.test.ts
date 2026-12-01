@@ -30,16 +30,17 @@ const cat = (id: string, aktivitasId: string, jenis: "dicoba" | "sembunyi", tang
 });
 
 describe("konten stimulasi", () => {
-  it("ada 58 aktivitas untuk 0-35 bulan (12 untuk 0-11, 27 untuk 12-23, dan 19 untuk 24-35, L2), id unik, urut id", () => {
-    expect(AKTIVITAS_STIMULASI).toHaveLength(58);
+  it("ada 98 aktivitas untuk 0-72 bulan (12 untuk 0-11, 27 untuk 12-23, 19 untuk 24-35, dan 40 untuk 36-72, L2), id unik, urut id", () => {
+    expect(AKTIVITAS_STIMULASI).toHaveLength(98);
     expect(AKTIVITAS_STIMULASI.filter((a) => a.umurMaxBulan <= 11)).toHaveLength(12);
     expect(AKTIVITAS_STIMULASI.filter((a) => a.umurMinBulan >= 12 && a.umurMaxBulan <= 23)).toHaveLength(27);
-    expect(AKTIVITAS_STIMULASI.filter((a) => a.umurMinBulan >= 24)).toHaveLength(19);
-    expect(new Set(AKTIVITAS_STIMULASI.map((a) => a.id)).size).toBe(58);
+    expect(AKTIVITAS_STIMULASI.filter((a) => a.umurMinBulan >= 24 && a.umurMaxBulan <= 35)).toHaveLength(19);
+    expect(AKTIVITAS_STIMULASI.filter((a) => a.umurMinBulan >= 36)).toHaveLength(40);
+    expect(new Set(AKTIVITAS_STIMULASI.map((a) => a.id)).size).toBe(98);
     const ids = AKTIVITAS_STIMULASI.map((a) => a.id);
     expect([...ids].sort()).toEqual(ids);
     expect(Math.min(...AKTIVITAS_STIMULASI.map((a) => a.umurMinBulan))).toBe(0);
-    expect(Math.max(...AKTIVITAS_STIMULASI.map((a) => a.umurMaxBulan))).toBe(35);
+    expect(Math.max(...AKTIVITAS_STIMULASI.map((a) => a.umurMaxBulan))).toBe(72);
   });
   it("tiap aktivitas: keselamatan wajib, sumber, versi, perluReview, 2-4 langkah, domain dikenal, tanpa durasi", () => {
     for (const a of AKTIVITAS_STIMULASI as readonly (AktivitasStimulasi & Record<string, unknown>)[]) {
@@ -54,10 +55,10 @@ describe("konten stimulasi", () => {
       if (a.keselamatanDariSumber === "umum") expect((a.keselamatanSumber ?? []).length, a.id).toBeGreaterThan(0);
     }
   });
-  it("11 aktivitas keselamatan dari aktivitas, 47 umum (tiap yang umum menyebut dokumen, halaman, dan kutipan)", () => {
-    expect(AKTIVITAS_STIMULASI.filter((a) => a.keselamatanDariSumber === "aktivitas")).toHaveLength(11);
+  it("13 aktivitas keselamatan dari aktivitas, 85 umum (tiap yang umum menyebut dokumen, halaman, dan kutipan)", () => {
+    expect(AKTIVITAS_STIMULASI.filter((a) => a.keselamatanDariSumber === "aktivitas")).toHaveLength(13);
     const umum = AKTIVITAS_STIMULASI.filter((a) => a.keselamatanDariSumber === "umum");
-    expect(umum).toHaveLength(47);
+    expect(umum).toHaveLength(85);
     for (const a of umum) for (const s of a.keselamatanSumber ?? []) {
       expect(s.dokumen.length, a.id).toBeGreaterThan(0);
       expect(Number.isInteger(s.halamanPdf), a.id).toBe(true);
@@ -80,11 +81,11 @@ describe("konten stimulasi", () => {
     const semua = JSON.stringify(AKTIVITAS_STIMULASI).toLowerCase();
     for (const k of ["meningkatkan iq", "dijamin", "terbukti", "cepat pintar", "http", "www."]) expect(semua).not.toContain(k);
   });
-  it("setiap umur 0-35 bulan punya paling sedikit satu aktivitas", () => {
-    for (let b = 0; b <= 35; b++) expect(kandidatUntukUmur(b).length, `umur ${b}`).toBeGreaterThan(0);
+  it("setiap umur 0-72 bulan punya paling sedikit satu aktivitas", () => {
+    for (let b = 0; b <= 72; b++) expect(kandidatUntukUmur(b).length, `umur ${b}`).toBeGreaterThan(0);
   });
   it("aktivitas 24-35 bulan: satu rentang 24-35, halaman PDF 72-75 atau 183, sumber dengan versi, perluReview, tanpa label diagnosis", () => {
-    const baru = AKTIVITAS_STIMULASI.filter((x) => x.umurMinBulan >= 24);
+    const baru = AKTIVITAS_STIMULASI.filter((x) => x.umurMinBulan >= 24 && x.umurMaxBulan <= 35);
     for (const a of baru) {
       expect([a.umurMinBulan, a.umurMaxBulan], a.id).toEqual([24, 35]);
       for (const h of a.halamanPdf) expect(h, a.id).toBeGreaterThanOrEqual(72);
@@ -97,10 +98,24 @@ describe("konten stimulasi", () => {
     const teks = JSON.stringify(baru).toLowerCase();
     for (const k of ["terlambat", "abnormal", "gagal", "diagnosis", "autis", "gangguan"]) expect(teks, k).not.toContain(k);
   });
-  it("umur 36 bulan ke atas belum ada kandidat (36 bulan ke atas belum ditranskripsi)", () => {
-    expect(kandidatUntukUmur(35).length).toBeGreaterThan(0);
-    expect(kandidatUntukUmur(36)).toEqual([]);
-    expect(kandidatUntukUmur(40)).toEqual([]);
+  it("aktivitas 36-72 bulan: rentang 36-47, 48-59, atau 60-72; halaman PDF 77-87 atau 183; sumber dengan versi; perluReview; tanpa label diagnosis", () => {
+    const baru = AKTIVITAS_STIMULASI.filter((x) => x.umurMinBulan >= 36);
+    expect(new Set(baru.map((a) => `${a.umurMinBulan}-${a.umurMaxBulan}`))).toEqual(new Set(["36-47", "48-59", "60-72"]));
+    for (const a of baru) {
+      for (const h of a.halamanPdf) expect(h, a.id).toBeGreaterThanOrEqual(77);
+      for (const h of a.halamanPdf) expect(h, a.id).toBeLessThanOrEqual(87);
+      expect(a.versi, a.id).toBe("S2-2022-08");
+      expect(a.perluReview, a.id).toBe(true);
+      expect(a.keselamatan.length, a.id).toBeGreaterThan(0);
+      for (const s of a.keselamatanSumber ?? []) expect([63, 33, 183], a.id).toContain(s.halamanPdf);
+    }
+    const teks = JSON.stringify(baru).toLowerCase();
+    for (const k of ["terlambat", "abnormal", "gagal", "diagnosis", "autis", "gangguan", "meningkatkan iq", "dijamin", "terbukti", "cepat pintar"]) expect(teks, k).not.toContain(k);
+  });
+  it("umur 73 bulan ke atas belum ada kandidat (konten berhenti di 72 bulan)", () => {
+    expect(kandidatUntukUmur(72).length).toBeGreaterThan(0);
+    expect(kandidatUntukUmur(73)).toEqual([]);
+    expect(kandidatUntukUmur(80)).toEqual([]);
   });
 });
 
@@ -134,7 +149,7 @@ describe("pilihAktivitas", () => {
   it("null bila semua disembunyikan atau umur di luar rentang", () => {
     const catatan = kandidatUntukUmur(7).map((a) => cat(idSembunyi(a.id), a.id, "sembunyi", "2026-07-01"));
     expect(pilihAktivitas({ ...dasar, catatan })).toBeNull();
-    expect(pilihAktivitas({ ...dasar, umurBulan: 36 })).toBeNull();
+    expect(pilihAktivitas({ ...dasar, umurBulan: 73 })).toBeNull();
   });
   it("offsetGanti mengubah pilihan dan berputar", () => {
     const kand = kandidatUntukUmur(7);
