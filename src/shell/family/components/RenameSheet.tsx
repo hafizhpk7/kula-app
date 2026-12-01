@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
-import { useToast } from "../../../components/common/Toast";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 
 interface Props {
   isOpen: boolean;
@@ -14,17 +14,22 @@ interface Props {
 
 /** Sheet satu kolom untuk "Ubah nama keluarga" dan "Ubah nama tampilan". */
 export const RenameSheet: React.FC<Props> = ({ isOpen, onClose, title, initialValue, validate, onSave }) => {
-  const { showToast } = useToast();
   const [value, setValue] = useState(initialValue);
+  const [error, setError] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isOpen) setValue(initialValue);
+    if (isOpen) {
+      setValue(initialValue);
+      setError("");
+    }
   }, [isOpen, initialValue]);
 
   const simpan = async () => {
     const err = validate(value);
     if (err) {
-      showToast(err);
+      setError(err);
+      inputRef.current?.focus();
       return;
     }
     await onSave(value);
@@ -56,14 +61,23 @@ export const RenameSheet: React.FC<Props> = ({ isOpen, onClose, title, initialVa
         </div>
       }
     >
-      <input
-        type="text"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        maxLength={80}
-        aria-label={title}
-        className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-[15px] focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]"
-      />
+      <div className="space-y-1.5">
+        <input
+          id="rename-input"
+          ref={inputRef}
+          type="text"
+          value={value}
+          onChange={(e) => {
+            setValue(e.target.value);
+            if (error) setError("");
+          }}
+          maxLength={80}
+          aria-label={title}
+          {...ariaField("rename-input", error)}
+          className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-[15px] focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]"
+        />
+        <FieldError id="rename-input">{error}</FieldError>
+      </div>
     </BottomSheet>
   );
 };

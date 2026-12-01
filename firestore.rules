@@ -60,7 +60,7 @@ service cloud.firestore {
 
     function isValidFinanceTx(data) {
       return data.keys().hasAll(['id', 'ownerId', 'type', 'amount', 'categoryId', 'date', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['id', 'ownerId', 'type', 'amount', 'categoryId', 'date', 'note', 'createdAt', 'updatedAt', 'walletId', 'createdBy'])
+        && data.keys().hasOnly(['id', 'ownerId', 'type', 'amount', 'categoryId', 'date', 'note', 'createdAt', 'updatedAt', 'walletId', 'createdBy', 'anakId', 'fotoStrukId'])
         && data.id is string && data.id.size() > 0 && data.id.size() <= 128
         && data.ownerId == request.auth.uid
         && data.type in ['income', 'expense']
@@ -68,6 +68,8 @@ service cloud.firestore {
         && data.categoryId is string && data.categoryId.size() > 0 && data.categoryId.size() <= 64
         && (!('walletId' in data) || (data.walletId is string && data.walletId.size() <= 64))
         && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128))
+        && (!('anakId' in data) || isValidId(data.anakId))
+        && (!('fotoStrukId' in data) || isValidId(data.fotoStrukId))
         && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && (!('note' in data) || (data.note is string && data.note.size() <= 500))
         && data.createdAt is string && data.createdAt.size() <= 64
@@ -210,6 +212,24 @@ service cloud.firestore {
         allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(aturanId)
           && isValidAturanKategori(incoming(), aturanId);
         allow delete: if isOwner(userId) && isValidId(userId) && isValidId(aturanId);
+      }
+
+      // Foto struk mode pribadi: hanya pemilik. Tidak pernah diubah, hanya dibuat dan dihapus.
+      match /strukFoto/{fotoId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(fotoId)
+          && isValidStrukFoto(incoming(), fotoId);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(fotoId);
+
+        match /penuh/{docId} {
+          allow get: if isOwner(userId) && isValidId(userId) && docId == 'data';
+          allow list: if false;
+          allow create: if isOwner(userId) && isValidId(userId) && docId == 'data'
+            && isValidStrukFotoPenuh(incoming());
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(userId) && docId == 'data';
+        }
       }
 
       match /templatPenyedia/{templatId} {
@@ -367,13 +387,15 @@ service cloud.firestore {
 
     function isValidFamilyFinanceTx(data, fid) {
       return data.keys().hasAll(['id', 'familyId', 'type', 'amount', 'categoryId', 'date', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
-        && data.keys().hasOnly(['id', 'familyId', 'type', 'amount', 'categoryId', 'date', 'note', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy', 'walletId'])
+        && data.keys().hasOnly(['id', 'familyId', 'type', 'amount', 'categoryId', 'date', 'note', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy', 'walletId', 'anakId', 'fotoStrukId'])
         && data.familyId == fid
         && data.id is string && data.id.size() > 0 && data.id.size() <= 128
         && data.type in ['income', 'expense']
         && data.amount is int && data.amount > 0 && data.amount <= 1000000000000
         && data.categoryId is string && data.categoryId.size() > 0 && data.categoryId.size() <= 64
         && (!('walletId' in data) || (data.walletId is string && data.walletId.size() > 0 && data.walletId.size() <= 64))
+        && (!('anakId' in data) || isValidId(data.anakId))
+        && (!('fotoStrukId' in data) || isValidId(data.fotoStrukId))
         && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && (!('note' in data) || (data.note is string && data.note.size() <= 500))
         && data.createdAt is string && data.createdAt.size() <= 64
@@ -610,7 +632,7 @@ service cloud.firestore {
     function isValidDraf(data, kunci) {
       return data.keys().hasAll(['id', 'sumber', 'tanggal', 'nominal', 'jenis', 'penyedia', 'status', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
         && data.keys().hasOnly(['id', 'sumber', 'tanggal', 'jam', 'nominal', 'jenis', 'penyedia', 'merchant', 'kategoriUsulan', 'keyakinan',
-                                'batchId', 'status', 'transaksiId', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+                                'batchId', 'fotoStrukId', 'status', 'transaksiId', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
         && data.id == kunci
         && data.sumber in ['csv', 'tempel', 'bagikan', 'android']
         && data.tanggal is string && data.tanggal.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
@@ -622,6 +644,7 @@ service cloud.firestore {
         && (!('kategoriUsulan' in data) || (data.kategoriUsulan is string && data.kategoriUsulan.size() > 0 && data.kategoriUsulan.size() <= 64))
         && (!('keyakinan' in data) || data.keyakinan in ['tinggi', 'sedang', 'rendah'])
         && (!('batchId' in data) || (data.batchId is string && data.batchId.size() > 0 && data.batchId.size() <= 64))
+        && (!('fotoStrukId' in data) || isValidId(data.fotoStrukId))
         && data.status in ['baru', 'dikonfirmasi', 'dibuang']
         && (data.status != 'dikonfirmasi' || ('transaksiId' in data && data.transaksiId is string && data.transaksiId.size() > 0 && data.transaksiId.size() <= 128))
         && data.createdAt is string && data.createdAt.size() <= 64
@@ -633,7 +656,7 @@ service cloud.firestore {
     // Update: hanya kategori usulan, status, transaksiId. Alur: baru -> dikonfirmasi | dibuang; dibuang -> baru (urungkan).
     // "dikonfirmasi" final. Isi uraian, createdAt, dan createdBy tidak boleh berubah.
     function isDrafUpdateSah() {
-      return keyDiff().hasOnly(['kategoriUsulan', 'status', 'transaksiId', 'updatedAt', 'updatedBy'])
+      return keyDiff().hasOnly(['kategoriUsulan', 'status', 'transaksiId', 'fotoStrukId', 'updatedAt', 'updatedBy'])
         && (incoming().status == existing().status
             || (existing().status == 'baru' && incoming().status in ['dikonfirmasi', 'dibuang'])
             || (existing().status == 'dibuang' && incoming().status == 'baru'))
@@ -655,6 +678,27 @@ service cloud.firestore {
         && data.updatedAt is string && data.updatedAt.size() <= 64
         && data.createdBy is string && isValidId(data.createdBy)
         && data.updatedBy == request.auth.uid;
+    }
+
+    // Foto struk (L1): thumbnail di strukFoto/{id}, foto penuh di strukFoto/{id}/penuh/data. Hanya dibuat dan dihapus.
+    function isValidStrukFoto(data, fotoId) {
+      return data.keys().hasAll(['id', 'thumb', 'mime', 'lebar', 'tinggi', 'ukuran', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['id', 'thumb', 'mime', 'lebar', 'tinggi', 'ukuran', 'createdBy', 'createdAt'])
+        && data.id == fotoId
+        && data.thumb is bytes && data.thumb.size() > 0 && data.thumb.size() <= 15360
+        && data.mime in ['image/webp', 'image/jpeg']
+        && data.lebar is int && data.lebar > 0 && data.lebar <= 2048
+        && data.tinggi is int && data.tinggi > 0 && data.tinggi <= 2048
+        && data.ukuran is int && data.ukuran > 0 && data.ukuran <= 160000
+        && data.createdBy == request.auth.uid
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+    function isValidStrukFotoPenuh(data) {
+      return data.keys().hasAll(['foto', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['foto', 'createdBy', 'createdAt'])
+        && data.foto is bytes && data.foto.size() > 0 && data.foto.size() <= 160000
+        && data.createdBy == request.auth.uid
+        && data.createdAt is string && data.createdAt.size() <= 64;
     }
 
     function isValidAturanKategori(data, aturanId) {
@@ -783,6 +827,24 @@ service cloud.firestore {
         allow create, update: if isFamilyAdmin(familyId) && isValidId(aturanId)
           && isValidAturanKategori(incoming(), aturanId);
         allow delete: if isFamilyAdmin(familyId) && isValidId(aturanId);
+      }
+
+      // Foto struk keluarga: anggota membaca; admin membuat dan menghapus (sama dengan transaksi). Tidak ada update.
+      match /strukFoto/{fotoId} {
+        allow get, list: if isFamilyMember(familyId);
+        allow create: if isFamilyAdmin(familyId) && isValidId(fotoId)
+          && isValidStrukFoto(incoming(), fotoId);
+        allow update: if false;
+        allow delete: if isFamilyAdmin(familyId) && isValidId(fotoId);
+
+        match /penuh/{docId} {
+          allow get: if isFamilyMember(familyId) && docId == 'data';
+          allow list: if false;
+          allow create: if isFamilyAdmin(familyId) && docId == 'data'
+            && isValidStrukFotoPenuh(incoming());
+          allow update: if false;
+          allow delete: if isFamilyAdmin(familyId) && docId == 'data';
+        }
       }
 
       match /templatPenyedia/{templatId} {

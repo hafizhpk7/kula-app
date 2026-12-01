@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Baby } from "lucide-react";
 import { createNewProfile } from "../../../data/seed";
 import { Profile } from "../../../types";
+import { todayLocal } from "../../../utils/dates";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 
 interface Props {
   isOpen: boolean;
@@ -11,9 +13,10 @@ interface Props {
 export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
   const [panggilan, setPanggilan] = useState("");
   const [tanggalLahir, setTanggalLahir] = useState(
-    new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
+    todayLocal(new Date(Date.now() - 180 * 24 * 60 * 60 * 1000))
   );
   const [errorMsg, setErrorMsg] = useState("");
+  const namaRef = useRef<HTMLInputElement>(null);
 
   if (!isOpen) return null;
 
@@ -21,6 +24,7 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
     e.preventDefault();
     if (!panggilan.trim()) {
       setErrorMsg("Isi nama panggilan anak dulu.");
+      namaRef.current?.focus();
       return;
     }
     const newId = "child-" + Date.now();
@@ -48,35 +52,37 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {errorMsg && (
-            <div className="p-3 bg-danger-tint text-danger-text rounded-control text-[13px]">
-              {errorMsg}
-            </div>
-          )}
-
           <div className="space-y-1">
-            <label className="text-[13px] font-medium text-text">
+            <label htmlFor="onb-nama" className="text-[13px] font-medium text-text">
               Nama panggilan anak
             </label>
             <input
+              id="onb-nama"
+              ref={namaRef}
               type="text"
               required
               value={panggilan}
               maxLength={40}
-              onChange={(e) => setPanggilan(e.target.value)}
+              {...ariaField("onb-nama", errorMsg)}
+              onChange={(e) => {
+                setPanggilan(e.target.value);
+                if (errorMsg) setErrorMsg("");
+              }}
               placeholder="Contoh: Kayla / Danis"
               className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
+            <FieldError id="onb-nama">{errorMsg}</FieldError>
             <p className="text-[12px] text-text-2">
               Cukup nama panggilan sehari-hari.
             </p>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[13px] font-medium text-text">
+            <label htmlFor="onb-lahir" className="text-[13px] font-medium text-text">
               Tanggal lahir
             </label>
             <input
+              id="onb-lahir"
               type="date"
               required
               value={tanggalLahir}

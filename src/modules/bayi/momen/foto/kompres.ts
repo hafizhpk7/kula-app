@@ -10,6 +10,14 @@ export const BATAS_FOTO = {
   sisiMaksRules: 2048
 } as const;
 
+/** Batas pemampatan: momen memakai BATAS_FOTO; struk (L1) memakai batas lebih kecil. */
+export interface BatasUkuran {
+  fotoByte: number;
+  thumbByte: number;
+  sisiFoto: number;
+  sisiThumb: number;
+}
+
 const KUALITAS_FOTO = [0.82, 0.74, 0.66, 0.58, 0.5, 0.42] as const;
 const KUALITAS_THUMB = [0.72, 0.62, 0.52, 0.42, 0.34] as const;
 /** Bila kualitas terendah masih terlalu besar, sisi dikecilkan dengan faktor ini, paling banyak beberapa kali. */
@@ -141,14 +149,14 @@ function pengodeCanvas(sumber: Sumber, mime: MimeFoto): Pengode {
  * Kecilkan foto dari kamera atau galeri: sisi terpanjang sekitar 1280px (≤ 250 KB) dan thumbnail sekitar 320px (≤ 25 KB).
  * Re-encode lewat canvas membuang EXIF termasuk lokasi GPS; hasilnya diperiksa lagi dengan `bersihkan`.
  */
-export async function siapkanFoto(berkas: Blob, id: string): Promise<FotoSiap> {
+export async function siapkanFoto(berkas: Blob, id: string, batas: BatasUkuran = BATAS_FOTO): Promise<FotoSiap> {
   const sumber = await bukaGambar(berkas);
   try {
     if (!sumber.lebar || !sumber.tinggi) throw new GalatFoto("tidakTerbaca");
     const mime = await pilihMime();
     const kode = pengodeCanvas(sumber, mime);
-    const besar = await kodeSampaiMuat(kode, ukuranSkala(sumber.lebar, sumber.tinggi, BATAS_FOTO.sisiFoto), BATAS_FOTO.fotoByte, KUALITAS_FOTO);
-    const kecil = await kodeSampaiMuat(kode, ukuranSkala(sumber.lebar, sumber.tinggi, BATAS_FOTO.sisiThumb), BATAS_FOTO.thumbByte, KUALITAS_THUMB);
+    const besar = await kodeSampaiMuat(kode, ukuranSkala(sumber.lebar, sumber.tinggi, batas.sisiFoto), batas.fotoByte, KUALITAS_FOTO);
+    const kecil = await kodeSampaiMuat(kode, ukuranSkala(sumber.lebar, sumber.tinggi, batas.sisiThumb), batas.thumbByte, KUALITAS_THUMB);
     return { id, mime, foto: bersihkan(besar.data), thumb: bersihkan(kecil.data), lebar: besar.lebar, tinggi: besar.tinggi };
   } finally {
     sumber.tutup();

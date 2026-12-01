@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { FacilityType, Gratis, ScheduleRow, Status } from "../../../types";
 
 interface Props {
@@ -29,11 +30,13 @@ export const CustomRowModal: React.FC<Props> = ({
   const [max, setMax] = useState<number | string>(rowToEdit?.max ?? 500000);
   const [catatan, setCatatan] = useState(rowToEdit?.catatan || "");
   const [errorMsg, setErrorMsg] = useState("");
+  const vaksinRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!vaksin.trim()) {
       setErrorMsg("Isi nama vaksin dulu.");
+      vaksinRef.current?.focus();
       return;
     }
 
@@ -59,22 +62,23 @@ export const CustomRowModal: React.FC<Props> = ({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title={judulFormulir(Boolean(rowToEdit), "jadwal kustom")} titleId="custom-title">
         <form onSubmit={handleSubmit} className="space-y-3.5 text-[14px]">
-          {errorMsg && (
-            <div className="p-3 bg-danger-tint text-danger-text rounded-control text-[13px]">
-              {errorMsg}
-            </div>
-          )}
-
           <div className="space-y-1">
-            <label className="text-[13px] font-medium text-text">Nama vaksin</label>
+            <label htmlFor="custom-vaksin" className="text-[13px] font-medium text-text">Nama vaksin</label>
             <input
+              id="custom-vaksin"
+              ref={vaksinRef}
               type="text"
               required
               value={vaksin}
-              onChange={(e) => setVaksin(e.target.value)}
+              {...ariaField("custom-vaksin", errorMsg)}
+              onChange={(e) => {
+                setVaksin(e.target.value);
+                if (errorMsg) setErrorMsg("");
+              }}
               placeholder="Contoh: Tifoid Dosis 2 / Dengue Booster"
               className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
+            <FieldError id="custom-vaksin">{errorMsg}</FieldError>
           </div>
 
           <div className="grid grid-cols-2 gap-3">

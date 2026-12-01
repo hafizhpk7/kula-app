@@ -2,7 +2,7 @@ import { DEFAULT_FINANCE_CONFIG } from "../constants/categories";
 import { AturanKategori, DrafTransaksi, FinanceConfig, RecurringRule, SavingsGoal, TemplatPenyedia, Transaction } from "../types";
 import { normalizeConfig } from "../utils/normalization";
 import { applyConfigPatch, ConfigPatch } from "../utils/configPatch";
-import { FinanceRepository } from "./types";
+import { FinanceRepository, PatchDraf } from "./types";
 
 export const LOCAL_FINANCE_STORAGE_KEY = "keuangan-keluarga-v1";
 
@@ -506,7 +506,7 @@ export class LocalRepository implements FinanceRepository {
     return { baru, duplikat: draf.length - baru };
   }
 
-  async ubahDraf(id: string, patch: Partial<Pick<DrafTransaksi, "kategoriUsulan" | "status">>): Promise<void> {
+  async ubahDraf(id: string, patch: PatchDraf): Promise<void> {
     const data = this.loadData();
     const i = data.drafTransaksi.findIndex((d) => d.id === id);
     if (i < 0) throw new Error("Draf tidak ditemukan.");
@@ -517,7 +517,11 @@ export class LocalRepository implements FinanceRepository {
       const sah = (lama.status === "baru" && patch.status === "dibuang") || (lama.status === "dibuang" && patch.status === "baru");
       if (!sah) throw new Error("Perubahan status draf tidak diizinkan.");
     }
-    data.drafTransaksi[i] = { ...lama, ...patch, updatedAt: new Date().toISOString(), updatedBy: PENGGUNA_TAMU };
+    const { fotoStrukId, ...lain } = patch;
+    const baru: DrafTransaksi = { ...lama, ...lain, updatedAt: new Date().toISOString(), updatedBy: PENGGUNA_TAMU };
+    if (fotoStrukId === null) delete baru.fotoStrukId;
+    else if (fotoStrukId !== undefined) baru.fotoStrukId = fotoStrukId;
+    data.drafTransaksi[i] = baru;
     this.saveData(data);
     this.notifyDrafListeners();
   }

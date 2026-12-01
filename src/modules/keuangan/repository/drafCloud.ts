@@ -1,6 +1,7 @@
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -13,6 +14,7 @@ import {
   writeBatch
 } from "firebase/firestore";
 import { db, handleFirestoreError, OperationType } from "../../../services/firebase";
+import type { PatchDraf } from "./types";
 import { AturanKategori, DrafTransaksi, StatusDraf, TemplatPenyedia } from "../types";
 
 const KOLEKSI_DRAF = "drafTransaksi";
@@ -95,9 +97,12 @@ export class DrafCloudStore {
     }
   }
 
-  async ubahDraf(id: string, patch: Partial<Pick<DrafTransaksi, "kategoriUsulan" | "status">>): Promise<void> {
+  async ubahDraf(id: string, patch: PatchDraf): Promise<void> {
     try {
-      await updateDoc(doc(db, this.basePath, KOLEKSI_DRAF, id), { ...patch, updatedAt: new Date().toISOString(), updatedBy: this.uid });
+      const { fotoStrukId, ...lain } = patch;
+      const isi: Record<string, unknown> = { ...lain, updatedAt: new Date().toISOString(), updatedBy: this.uid };
+      if (fotoStrukId !== undefined) isi.fotoStrukId = fotoStrukId === null ? deleteField() : fotoStrukId;
+      await updateDoc(doc(db, this.basePath, KOLEKSI_DRAF, id), isi);
     } catch (e) {
       handleFirestoreError(e, OperationType.UPDATE, `${this.basePath}/${KOLEKSI_DRAF}/${id}`);
     }

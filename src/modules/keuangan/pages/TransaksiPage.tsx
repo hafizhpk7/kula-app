@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { useRadioGroup } from "../../../hooks/useRadioGroup";
 import { Link } from "react-router-dom";
-import { ExternalLink, Search, SlidersHorizontal } from "lucide-react";
+import { Camera, ExternalLink, Search, SlidersHorizontal } from "lucide-react";
+import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
 import { READING_MAX } from "../../../config/layout";
 import { PageHeader } from "../../../components/common/PageHeader";
@@ -226,6 +227,12 @@ export const TransaksiPage: React.FC = () => {
                             <div className="space-y-0.5 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-[14px] font-medium text-text truncate">{catName}</span>
+                                {FEATURES.fotoStruk && entry.fotoStrukId && (
+                                  <span className="text-[12px] px-2 py-0.5 rounded-full bg-surface-sunken text-text-2 font-medium border border-border inline-flex items-center gap-1">
+                                    <Camera className="w-3 h-3" aria-hidden="true" />
+                                    <span>Ada foto struk</span>
+                                  </span>
+                                )}
                                 {entry.source === "vaccine" && (
                                   <span className="text-[12px] px-2 py-0.5 rounded-full bg-info-tint text-info font-medium border border-info/20 flex items-center gap-1">
                                     <span>Dari jadwal vaksin</span>

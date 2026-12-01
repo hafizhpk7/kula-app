@@ -19,7 +19,7 @@ import { AturanKategori, DrafTransaksi, FinanceConfig, RecurringFrequency, Recur
 import { DrafCloudStore } from "./drafCloud";
 import { normalizeConfig } from "../utils/normalization";
 import { applyConfigPatch, ConfigPatch } from "../utils/configPatch";
-import { FinanceRepository } from "./types";
+import { FinanceRepository, PatchDraf } from "./types";
 
 export class CloudRepository implements FinanceRepository {
   private basePath: string;
@@ -40,7 +40,7 @@ export class CloudRepository implements FinanceRepository {
   tambahDraf(draf: DrafTransaksi[]): Promise<{ baru: number; duplikat: number }> {
     return this.draf.tambahDraf(draf);
   }
-  ubahDraf(id: string, patch: Partial<Pick<DrafTransaksi, "kategoriUsulan" | "status">>): Promise<void> {
+  ubahDraf(id: string, patch: PatchDraf): Promise<void> {
     return this.draf.ubahDraf(id, patch);
   }
   async konfirmasiDraf(id: string, tx: Transaction): Promise<void> {
@@ -57,6 +57,8 @@ export class CloudRepository implements FinanceRepository {
       createdBy: tx.createdBy || this.uid
     };
     if (tx.note && tx.note.trim()) payload.note = tx.note.trim();
+    if (tx.anakId) payload.anakId = tx.anakId;
+    if (tx.fotoStrukId) payload.fotoStrukId = tx.fotoStrukId;
     await this.draf.konfirmasi(id, tx.id, payload);
   }
   subscribeAturanKategori(onData: (a: AturanKategori[]) => void, onError: (e: Error) => void): () => void {
@@ -118,6 +120,12 @@ export class CloudRepository implements FinanceRepository {
             };
             if (data.note && typeof data.note === "string") {
               tx.note = data.note;
+            }
+            if (typeof data.anakId === "string" && data.anakId) {
+              tx.anakId = data.anakId;
+            }
+            if (typeof data.fotoStrukId === "string" && data.fotoStrukId) {
+              tx.fotoStrukId = data.fotoStrukId;
             }
             result.push(tx);
           }
@@ -259,6 +267,12 @@ export class CloudRepository implements FinanceRepository {
       if (tx.note && tx.note.trim()) {
         payload.note = tx.note.trim();
       }
+      if (tx.anakId) {
+        payload.anakId = tx.anakId;
+      }
+      if (tx.fotoStrukId) {
+        payload.fotoStrukId = tx.fotoStrukId;
+      }
 
       await setDoc(txRef, payload);
     } catch (e: any) {
@@ -365,6 +379,11 @@ export class CloudRepository implements FinanceRepository {
           updatedAt: now,
           createdBy: current.createdBy || this.uid
         };
+
+        const anak = "anakId" in input ? input.anakId : current.anakId;
+        if (anak) updated.anakId = anak;
+        const fotoStruk = "fotoStrukId" in input ? input.fotoStrukId : current.fotoStrukId;
+        if (fotoStruk) updated.fotoStrukId = fotoStruk;
 
         const note = input.note !== undefined ? input.note : current.note;
         if (note && String(note).trim()) {
@@ -520,6 +539,11 @@ export class CloudRepository implements FinanceRepository {
             walletId: tx.walletId || "default",
             date: tx.date,
             note: tx.note || null,
+          ...(tx.anakId ? { anakId: tx.anakId } : {}),
+          ...(tx.fotoStrukId ? { fotoStrukId: tx.fotoStrukId } : {}),
+            ...(tx.anakId ? { anakId: tx.anakId } : {}),
+          ...(tx.fotoStrukId ? { fotoStrukId: tx.fotoStrukId } : {}),
+            ...(tx.fotoStrukId ? { fotoStrukId: tx.fotoStrukId } : {}),
             createdAt: tx.createdAt,
             updatedAt: tx.updatedAt,
             createdBy: tx.createdBy || this.uid
@@ -598,6 +622,8 @@ export class CloudRepository implements FinanceRepository {
           walletId: tx.walletId || "default",
           date: tx.date,
           note: tx.note || null,
+          ...(tx.anakId ? { anakId: tx.anakId } : {}),
+          ...(tx.fotoStrukId ? { fotoStrukId: tx.fotoStrukId } : {}),
           createdAt: tx.createdAt,
           updatedAt: tx.updatedAt,
           createdBy: tx.createdBy || this.uid

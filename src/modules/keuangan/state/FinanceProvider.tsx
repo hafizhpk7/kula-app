@@ -13,6 +13,11 @@ import { alasanMasukanTidakSah, bangunDraf, dompetBawaan, MasukanDraf, transaksi
 import { kunciKandidat } from "../draf/kunci";
 import { terbitkanPengingat } from "../../push/sumber";
 import { pengingatMendatang, untukPush } from "../../pengingat/pengingatMendatang";
+import { anakIdSah } from "../utils/biayaAnak";
+import type { FotoSiap } from "../../bayi/public";
+import { bolehTambahStruk, PESAN_STRUK } from "../struk/batas";
+import { kuotaHabis } from "../../bayi/public";
+import { lupakanStruk } from "../struk/useFotoStruk";
 import { buatTemplat, idTemplat, MAKS_TEMPLAT, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { jenisKeTipe } from "../draf/normalisasi";
 import { buildRecurringTransaction } from "../utils/recurring";
@@ -28,7 +33,7 @@ import { buildVaccineEntries, summarizePendingClaims } from "../utils/vaccineEnt
 import { FinanceContext } from "./FinanceContext";
 
 export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { repository, userId } = useFinanceRepository();
+  const { repository, userId, layananStruk } = useFinanceRepository();
   const { showToast } = useToast();
   const vaxSources = useVaccineCostSources();
 
@@ -321,6 +326,20 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return [...manualLedger, ...filteredVax];
   }, [manualTransactions, vaxEntries, config.includeVaccineCosts, windowRange]);
 
+  // Laporan (K6): rentang bulan yang lebih lebar daripada jendela Ringkasan, dibaca hanya saat layar Laporan terbuka
+  const laporanSumber = useMemo(
+    () => ({
+      berlangganan: (range: { from: string; to: string }, onData: (txs: Transaction[]) => void, onError: (e: Error) => void) =>
+        repository.subscribeTransactions(range, onData, onError),
+      gabungVaksin: (txs: Transaction[], range: { from: string; to: string }): LedgerEntry[] => {
+        const manual: LedgerEntry[] = txs.map((tx) => ({ ...tx, source: "manual" as const, readOnly: false }));
+        if (!config.includeVaccineCosts) return manual;
+        return [...manual, ...vaxEntries.filter((ve) => ve.date >= range.from && ve.date <= range.to)];
+      }
+    }),
+    [repository, vaxEntries, config.includeVaccineCosts]
+  );
+
   // Transaction Handlers
   const addTransaction = useCallback(
     async (input: {
@@ -330,6 +349,8 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       walletId?: string;
       date: string;
       note?: string;
+      anakId?: string;
+      fotoStrukId?: string;
     }) => {
       const val = validateTransactionInput(input, config);
       if (!val.ok) {
@@ -355,6 +376,8 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (input.note && input.note.trim()) {
         tx.note = input.note.trim();
       }
+      if (anakIdSah(input.anakId)) tx.anakId = input.anakId;
+      if (anakIdSah(input.fotoStrukId)) tx.fotoStrukId = input.fotoStrukId;
 
       try {
         await repository.upsertTransaction(tx);
@@ -378,6 +401,8 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
         walletId?: string;
         date: string;
         note?: string;
+        anakId?: string;
+        fotoStrukId?: string;
       }
     ) => {
       const existing = manualTransactions.find((t) => t.id === id);
@@ -407,6 +432,12 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (input.note && input.note.trim()) {
         tx.note = input.note.trim();
       }
+      // Tanpa kunci anakId di masukan (pemanggil yang tidak tahu fitur ini), label yang ada dipertahankan; kunci ada tetapi kosong = label dihapus
+      const anak = "anakId" in input ? input.anakId : existing?.anakId;
+      if (anakIdSah(anak)) tx.anakId = anak;
+      // Sama seperti anakId: kunci tidak ada = pertahankan foto; kunci ada tetapi kosong = lepas
+      const fotoStruk = "fotoStrukId" in input ? input.fotoStrukId : existing?.fotoStrukId;
+      if (anakIdSah(fotoStruk)) tx.fotoStrukId = fotoStruk;
 
       try {
         await repository.upsertTransaction(tx);
@@ -426,7 +457,18 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       try {
         await repository.deleteTransaction(id);
         if (existing) {
+          // Foto struk ikut dihapus setelah jendela "Urungkan" lewat; urungkan memulihkan transaksi beserta fotonya
+          let batalHapusFoto = false;
+          const fotoId = existing.fotoStrukId;
+          if (fotoId && layananStruk) {
+            setTimeout(() => {
+              if (batalHapusFoto) return;
+              layananStruk.hapus(fotoId).catch(() => console.warn("[keuangan] foto struk belum terhapus"));
+              lupakanStruk(fotoId);
+            }, 10_000);
+          }
           showToast("Transaksi dihapus.", "Urungkan", () => {
+            batalHapusFoto = true;
             repository.upsertTransaction(existing).catch((e) => {
               showToast(pesanGagal("urungkanHapus", e));
             });
@@ -438,7 +480,36 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
         showToast(pesanGagal("hapusTransaksi", e));
       }
     },
-    [manualTransactions, repository, showToast]
+    [manualTransactions, repository, showToast, layananStruk]
+  );
+
+  // Foto struk (L1)
+  const simpanFotoStruk = useCallback(
+    async (f: FotoSiap): Promise<{ ok: boolean; pesan?: string }> => {
+      if (!layananStruk) return { ok: false, pesan: PESAN_STRUK.gagal };
+      try {
+        if (!bolehTambahStruk(await layananStruk.jumlah())) return { ok: false, pesan: PESAN_STRUK.penuh };
+        await layananStruk.simpan(f);
+        return { ok: true };
+      } catch (e) {
+        console.warn("[keuangan] foto struk belum tersimpan", (e as { code?: string })?.code);
+        return { ok: false, pesan: kuotaHabis(e) ? PESAN_STRUK.kuota : PESAN_STRUK.gagal };
+      }
+    },
+    [layananStruk]
+  );
+
+  const hapusFotoStruk = useCallback(
+    async (id: string) => {
+      if (!layananStruk) return;
+      try {
+        await layananStruk.hapus(id);
+      } catch {
+        console.warn("[keuangan] foto struk belum terhapus");
+      }
+      lupakanStruk(id);
+    },
+    [layananStruk]
   );
 
   // Budget and Category Handlers
@@ -735,12 +806,14 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   /** Tulis transaksi + tandai draf, lalu pelajari aturan kategori (gagal belajar tidak menggagalkan pencatatan). */
   const prosesKonfirmasi = useCallback(
-    async (d: DrafTransaksi, categoryId: string, walletId: string | undefined, aturanKerja: AturanKategori[]) => {
+    async (d: DrafTransaksi, categoryId: string, walletId: string | undefined, aturanKerja: AturanKategori[], anakId?: string) => {
       if (!kategoriValid(categoryId, d.jenis)) return { ok: false as const, error: "Pilih kategori." };
       const nowIso = new Date().toISOString();
       const uid = userId || "tamu";
       const dompet = walletId || dompetBawaan(config, d.penyedia, dompetTerakhir());
       const tx = transaksiDariDraf(d, categoryId, dompet, nowIso, uid);
+      if (anakIdSah(anakId) && tx.type === "expense") tx.anakId = anakId;
+      if (anakIdSah(d.fotoStrukId)) tx.fotoStrukId = d.fotoStrukId;
       const val = validateTransactionInput({ type: tx.type, amount: tx.amount, categoryId, walletId: dompet, date: tx.date, note: tx.note }, config);
       if (!val.ok) return { ok: false as const, error: Object.values(val.errors || {})[0] as string | undefined };
       try {
@@ -774,10 +847,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const konfirmasiDraf = useCallback(
-    async (id: string, categoryId: string, walletId?: string) => {
+    async (id: string, categoryId: string, walletId?: string, anakId?: string) => {
       const d = draf.find((x) => x.id === id);
       if (!d) return { ok: false, error: "Draf tidak ditemukan." };
-      const hasil = await prosesKonfirmasi(d, categoryId, walletId, [...aturanKategori]);
+      const hasil = await prosesKonfirmasi(d, categoryId, walletId, [...aturanKategori], anakId);
       if (hasil.ok) showToast("Transaksi dicatat.");
       return hasil;
     },
@@ -785,17 +858,17 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const konfirmasiBanyak = useCallback(
-    async (item: { id: string; categoryId: string }[]) => {
+    async (item: { id: string; categoryId: string; anakId?: string }[]) => {
       const aturanKerja = [...aturanKategori];
       let berhasil = 0;
       let gagal = 0;
-      for (const { id, categoryId } of item) {
+      for (const { id, categoryId, anakId } of item) {
         const d = draf.find((x) => x.id === id);
         if (!d) {
           gagal++;
           continue;
         }
-        const hasil = await prosesKonfirmasi(d, categoryId, undefined, aturanKerja);
+        const hasil = await prosesKonfirmasi(d, categoryId, undefined, aturanKerja, anakId);
         if (hasil.ok) berhasil++;
         else gagal++;
       }
@@ -803,6 +876,21 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       return { berhasil, gagal };
     },
     [draf, aturanKategori, prosesKonfirmasi, showToast]
+  );
+
+  /** Lampirkan (id) atau lepas (null) foto struk pada draf. Foto yang dilepas atau diganti dihapus dari penyimpanan. */
+  const ubahFotoDraf = useCallback(
+    async (drafId: string, fotoId: string | null, lama?: string): Promise<boolean> => {
+      try {
+        await repository.ubahDraf(drafId, { fotoStrukId: fotoId });
+        if (lama && lama !== fotoId) await hapusFotoStruk(lama);
+        return true;
+      } catch (e) {
+        showToast(pesanGagal("ubahDraf", e));
+        return false;
+      }
+    },
+    [repository, showToast, hapusFotoStruk]
   );
 
   const buangDraf = useCallback(
@@ -945,6 +1033,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const deleteAllFinanceData = useCallback(async () => {
     try {
       await repository.deleteAllData();
+      await layananStruk?.hapusSemua().catch(() => console.warn("[keuangan] foto struk belum terhapus semua"));
       setDraf([]);
       setAturanKategori([]);
       setTemplatPenyedia([]);
@@ -956,7 +1045,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     } catch (e) {
       showToast(pesanGagal("hapusSemua", e));
     }
-  }, [repository, showToast]);
+  }, [repository, showToast, layananStruk]);
 
   const value = useMemo(
     () => ({
@@ -988,6 +1077,11 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
+      layananStruk,
+      simpanFotoStruk,
+      hapusFotoStruk,
+      ubahFotoDraf,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,
@@ -1037,6 +1131,11 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
+      layananStruk,
+      simpanFotoStruk,
+      hapusFotoStruk,
+      ubahFotoDraf,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,

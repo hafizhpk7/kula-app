@@ -14,3 +14,7 @@ docs/sumber/who/
 
 # Worker push (PN2): state lokal wrangler
 worker/.wrangler/
+
+# Artefak build dan snapshot yang dibuat otomatis
+dev-dist/
+hashes.txt

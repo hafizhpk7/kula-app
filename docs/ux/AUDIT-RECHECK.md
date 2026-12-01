@@ -36,7 +36,7 @@ Branch `fix/audit-ui-ux`. Label bukti: [lihat] diukur/dilihat di browser, [kode]
 | DATA-1 | Selesai | Urungkan hanya memulihkan catatan; tes `quickmark_undo` |
 | A11Y-1 | Selesai | [lihat] sheet |
 | A11Y-2 | Selesai | `border-field` |
-| A11Y-3 | Sebagian | Form Keuangan dan Auth sudah `aria-invalid`/`FieldError`. Form Bayi, Keluarga, Gabung belum |
+| A11Y-3 | Selesai (R0.3) | Form Keuangan, Auth, Bayi (Onboarding, Profil, Jadwal kustom), Keluarga (Buat, Ubah nama), dan Gabung memakai `FieldError` + `aria-invalid` + `aria-describedby`; tes `r03_a11y_form.test.tsx` |
 | A11Y-4, A11Y-5 | Selesai | `text-danger-text`, `text-warning-text` |
 | A11Y-6 + UI-1 | Selesai | 0 target kecil setelah perbaikan saklar |
 | A11Y-7 | Sebagian | `role="img"` dan label teks, kontur batang. Seri grafik masih berbeda terutama oleh hue |
@@ -61,7 +61,7 @@ Branch `fix/audit-ui-ux`. Label bukti: [lihat] diukur/dilihat di browser, [kode]
 
 - Warna isi bar warning perlu token yang lebih gelap (satu pasangan gagal).
 - Batch C (opsional): UI-9, COPY-14/15, MOB-12..14, skip link, momen "fun" untuk keberhasilan.
-- Temuan data yang butuh izin sebelum disentuh (tidak dikerjakan): `firestore.rules` belum punya match untuk `families/{fid}/babies/**`; `FamilyBayiRepository.savePreferences` memakai `setDoc` tanpa merge dengan `profiles: []`; bug "hari ini" berbasis UTC; dependensi tak terpakai; `tests/rules/family.test.ts` kosong; pesan Inggris di `PersonalCloudBayiRepository.ts:59`.
+- Temuan data (R0.3): `savePreferences` mode keluarga tidak lagi menimpa `profiles` (transaksi: update bila dokumen ada); "hari ini" memakai `todayLocal()` (WIB). Rules `babies/**`, `family.test.ts`, dan dependensi tak terpakai sudah beres di R0.1 dan R0.2. Pesan Inggris di `PersonalCloudBayiRepository.ts:59` sengaja dibiarkan: sudah dilokalkan oleh `lokalkanPesan` dan terkunci tes.
 - Dua tes gagal lama (C3, T-ARCH-1) tidak terkait. `handlers.test.tsx` dan `firestore_retry_storm.test.ts` crash worker (exit 134, memori); `handlers` crash juga tanpa perubahan sesi ini. `phase_p` T-AUTH-UI-1 gagal hanya selama `AUTH_ENABLE_GUEST` menyala di working tree lokal.
 
 ## Perlu dites di HP

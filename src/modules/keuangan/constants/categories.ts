@@ -41,7 +41,9 @@ export const FIRESTORE_TX_KEYS = [
   "createdAt",
   "updatedAt",
   "walletId",
-  "createdBy"
+  "createdBy",
+  "anakId",
+  "fotoStrukId"
 ] as const;
 
 export const FIRESTORE_CONFIG_KEYS = [

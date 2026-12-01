@@ -653,13 +653,16 @@ export class FamilyBayiRepository implements BayiRepository {
 
     const userAppDoc = doc(db, "users", this.uid, "appData", "current");
     try {
-      await setDoc(userAppDoc, {
-        ownerId: this.uid,
-        schemaVersion: 1,
-        profiles: [], // Per-user preference in family mode keeps profiles empty
-        activeProfileId,
-        paymentMode,
-        updatedAt: new Date().toISOString()
+      // Dokumen ini sama dengan penyimpanan mode pribadi (`profiles` berisi data anak pribadi pengguna).
+      // Jangan pernah menimpanya: bila sudah ada, ubah hanya preferensi; `profiles: []` hanya saat dibuat.
+      await runTransaction(db, async (txn) => {
+        const snap = await txn.get(userAppDoc);
+        const updatedAt = new Date().toISOString();
+        if (snap.exists()) {
+          txn.update(userAppDoc, { activeProfileId, paymentMode, updatedAt });
+        } else {
+          txn.set(userAppDoc, { ownerId: this.uid, schemaVersion: 1, profiles: [], activeProfileId, paymentMode, updatedAt });
+        }
       });
     } catch (e) {
       handleFirestoreError(e, OperationType.WRITE, `users/${this.uid}/appData/current`);
