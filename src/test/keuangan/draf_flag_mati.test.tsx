@@ -129,7 +129,7 @@ describe("flag biayaAnak mati", () => {
       LOCAL_FINANCE_STORAGE_KEY,
       JSON.stringify({
         schemaVersion: 2, config: { schemaVersion: 1, customCategories: [], budgets: {}, includeVaccineCosts: false }, savingsGoals: [], recurringRules: [], drafTransaksi: [], aturanKategori: [],
-        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "keperluan-anak", walletId: "default", date: `${bulan}-02`, note: "Popok", createdAt: NOW3, updatedAt: NOW3, createdBy: "tamu", anakId: "anak-1" }]
+        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "keperluan-anak", walletId: "default", date: `${bulan}-01`, note: "Popok", createdAt: NOW3, updatedAt: NOW3, createdBy: "tamu", anakId: "anak-1" }]
       })
     );
     window.location.hash = "#/keuangan-keluarga/biaya-anak";
@@ -156,7 +156,7 @@ describe("flag fotoStruk mati", () => {
       LOCAL_FINANCE_STORAGE_KEY,
       JSON.stringify({
         schemaVersion: 2, config: { schemaVersion: 1, customCategories: [], budgets: {}, includeVaccineCosts: false }, savingsGoals: [], recurringRules: [], drafTransaksi: [], aturanKategori: [],
-        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "makan-minum", walletId: "default", date: `${bulan}-02`, note: "Warung", createdAt: NOW4, updatedAt: NOW4, createdBy: "tamu", fotoStrukId: "foto-1" }]
+        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "makan-minum", walletId: "default", date: `${bulan}-01`, note: "Warung", createdAt: NOW4, updatedAt: NOW4, createdBy: "tamu", fotoStrukId: "foto-1" }]
       })
     );
     window.location.hash = "#/keuangan-keluarga/transaksi";
