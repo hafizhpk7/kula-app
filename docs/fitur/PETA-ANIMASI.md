@@ -19,22 +19,22 @@ Semua gerakan bertanda `perluReview`: dicek tenaga kesehatan sebelum dipakai ke 
 | | Total | Punya gerakan | Tanpa animasi |
 |---|---|---|---|
 | Butir milestone | 160 | 19 | 141 |
-| Aktivitas stimulasi | 12 | 6 | 6 |
+| Aktivitas stimulasi | 39 | 7 | 32 |
 
 ## Alasan tanpa animasi
 
 | Kode | Jumlah | Arti |
 |---|---|---|
 | `wajah-suara` | 16 | Butuh ekspresi wajah, arah tatapan, atau suara. Karakter tidak punya wajah detail (D6) dan animasi tidak bersuara. |
-| `bahasa-konsep` | 7 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
-| `kegiatan-harian` | 6 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
-| `menggambar` | 3 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
+| `bahasa-konsep` | 13 | Menilai pemahaman bahasa atau konsep (gambar, bagian tubuh, warna, angka, perintah). Bukan gerakan tubuh. |
+| `kegiatan-harian` | 12 | Kemandirian sehari-hari (makan, minum, berpakaian, menyikat gigi, meniru pekerjaan rumah). Bukan gerakan dasar. |
+| `menggambar` | 5 | Menggambar atau mencoret dengan pensil dan kertas. Bukan gerakan dasar. |
 | `sejauh-sudut` | 5 | Yang dinilai adalah seberapa jauh atau berapa derajat (sudut kepala, sejauh mana kepala menoleh). Animasi menunjukkan satu ukuran tetap yang bisa disangka patokan; patokannya ada di teks dan gambar Pedoman. |
 | `benda-kecil` | 4 | Memakai benda kecil (kismis, kacang, biskuit) yang bisa tertelan. Ilustrasi tidak menampilkannya. |
 | `butuh-orang` | 4 | Butuh orang dewasa lebih dari satu tangan (dua tangan, mengangkat lewat ketiak, orang di belakang atau yang bersembunyi). |
-| `butuh-perabot` | 4 | Butuh perabot atau benda besar (meja, kain penutup, pegangan) yang belum ada propertinya. |
-| `belum-dibuat` | 15 | Gerakan dasarnya belum dibuat (bangkit ke berdiri, berdiri dari duduk, berlari, menendang, naik tangga, membungkuk memungut, menyusun balok, merangkak). Kandidat tahap berikutnya. |
-| `emosi-sosial` | 3 | Perilaku sosial atau emosi tanpa gerakan tubuh yang khas (membedakan orang, menunjukkan keinginan). |
+| `butuh-perabot` | 6 | Butuh perabot atau benda besar (meja, kain penutup, pegangan) yang belum ada propertinya. |
+| `belum-dibuat` | 23 | Gerakan dasarnya belum dibuat (bangkit ke berdiri, berdiri dari duduk, berlari, menendang, naik tangga, membungkuk memungut, menyusun balok, merangkak). Kandidat tahap berikutnya. |
+| `emosi-sosial` | 5 | Perilaku sosial atau emosi tanpa gerakan tubuh yang khas (membedakan orang, menunjukkan keinginan). |
 | `di-luar-karakter` | 80 | Umur 30 bulan ke atas: karakter dibuat sebagai bayi (D6); sosok anak prasekolah belum ada. |
 
 ## Gerakan dasar
@@ -52,7 +52,7 @@ Semua gerakan bertanda `perluReview`: dicek tenaga kesehatan sebelum dipakai ke 
 | `raih-depan` | Duduk, meraih bola | bola | 3 |
 | `pertemukan-balok` | Mempertemukan dua balok | balokA, balokB | 4 |
 | `pindah-tangan` | Memindahkan balok dari tangan ke tangan | balokA | 1 |
-| `masukkan-wadah` | Memasukkan balok ke dalam cangkir | wadah, balokA | 2 |
+| `masukkan-wadah` | Memasukkan balok ke dalam cangkir | wadah, balokA | 3 |
 | `berdiri-sendiri` | Berdiri sendiri | - | 1 |
 | `melangkah` | Berjalan beberapa langkah | - | 2 |
 | `lambai-tepuk` | Bertepuk tangan | - | 1 |
@@ -78,6 +78,33 @@ Dari 20 gerakan yang diusulkan di R0 (SKEMA-REVISI.md bagian 4), 13 dibuat (`gen
 | `stim-6-8-merangkak` Melatih bayi merangkak | 6-8 | tanpa animasi: `belum-dibuat` |  |
 | `stim-6-8-cari-mainan` Melatih bayi mencari dan menemukan mainan | 6-8 | tanpa animasi: `butuh-perabot` |  |
 | `stim-6-8-buku` Membacakan buku cerita | 6-8 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-12-17-mundur` Melatih anak berjalan mundur 5 langkah | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-tangga` Melatih anak berjalan naik dan turun tangga | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-jinjit` Melatih anak berjalan sambil berjinjit | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-bola` Melatih anak menangkap, melempar, dan menendang bola | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-balok` Melatih anak menyusun balok | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-masuk-keluar` Melatih anak memasukkan dan mengeluarkan benda | 12-17 | `masukkan-wadah` | Digambar dengan balok dan cangkir (gerakan yang sama dengan stim-6-8-wadah); wadah lain seperti kotak, pot bunga, atau botol tidak digambar. |
+| `stim-12-17-mangkok` Melatih anak memasukkan benda yang satu ke benda lainnya | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-gambar` Melatih anak menggambar | 12-17 | tanpa animasi: `menggambar` |  |
+| `stim-12-17-suara-benda` Mengajak anak membuat suara dari benda atau instrumen musik | 12-17 | tanpa animasi: `belum-dibuat` |  |
+| `stim-12-17-bagian-tubuh` Melatih anak mengenal bagian tubuh | 12-17 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-12-17-nama-benda` Melatih anak mengenal nama-nama benda di sekitar | 12-17 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-12-17-buku` Membacakan buku cerita | 12-17 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-12-17-rumah-tangga` Melatih anak menirukan pekerjaan rumah tangga | 12-17 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-12-17-lepas-baju` Melatih anak melepas pakaian | 12-17 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-12-17-makan` Melatih anak makan sendiri | 12-17 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-12-17-boneka` Mengajari anak merawat boneka | 12-17 | tanpa animasi: `emosi-sosial` |  |
+| `stim-18-23-seimbang` Melatih keseimbangan tubuh | 18-23 | tanpa animasi: `belum-dibuat` |  |
+| `stim-18-23-bentuk-ukuran` Melatih anak mengenal berbagai ukuran dan bentuk | 18-23 | tanpa animasi: `butuh-perabot` |  |
+| `stim-18-23-gambar-bentuk` Melatih anak menggambar wajah atau bentuk | 18-23 | tanpa animasi: `menggambar` |  |
+| `stim-18-23-kancing` Melatih anak mengancingkan baju | 18-23 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-18-23-rumah-rumahan` Mengajak anak membuat rumah-rumahan | 18-23 | tanpa animasi: `butuh-perabot` |  |
+| `stim-18-23-bercerita` Melatih anak bercerita tentang apa yang dilihatnya | 18-23 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-18-23-perintah` Melatih anak mengerjakan perintah sederhana | 18-23 | tanpa animasi: `bahasa-konsep` |  |
+| `stim-18-23-berpakaian` Melatih anak berpakaian | 18-23 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-18-23-makan-minum` Melatih anak makan dan minum sendiri | 18-23 | tanpa animasi: `kegiatan-harian` |  |
+| `stim-18-23-teman` Mengajak anak bermain permainan yang memerlukan interaksi dengan teman bermain | 18-23 | tanpa animasi: `emosi-sosial` |  |
+| `stim-18-23-jenis-kelamin` Melatih anak mengenal jenis kelamin | 18-23 | tanpa animasi: `bahasa-konsep` |  |
 
 ## Milestone (butir KPSP)
 
