@@ -16,6 +16,12 @@ export interface VaccineCostSource {
   }[];
 }
 
+/** Daftar anak untuk pilihan "Untuk anak" di Keuangan (K7): hanya id dan nama panggilan, tanpa data kesehatan. */
+export function useDaftarAnak(): { id: string; nama: string }[] {
+  const { appState } = useBayi();
+  return useMemo(() => (appState?.profiles || []).map((p) => ({ id: p.id, nama: p.panggilan })), [appState?.profiles]);
+}
+
 export function useVaccineCostSources(): VaccineCostSource[] {
   const { appState } = useBayi();
 

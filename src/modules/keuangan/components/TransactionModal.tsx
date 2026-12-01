@@ -3,6 +3,9 @@ import { useRadioGroup } from "../../../hooks/useRadioGroup";
 import { Link } from "react-router-dom";
 import { Trash2, ChevronDown } from "lucide-react";
 import { useFinance } from "../state/FinanceContext";
+import { FEATURES } from "../../../config/features";
+import { useDaftarAnak } from "../../bayi/public";
+import { NAMA_ANAK_HILANG } from "../utils/biayaAnak";
 import { LedgerEntry, TxType } from "../types";
 import { getActiveCategories } from "../utils/categories";
 import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
@@ -43,6 +46,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const [walletId, setWalletId] = useState<string>("default");
   const [date, setDate] = useState<string>(todayLocal());
   const [note, setNote] = useState<string>("");
+  const [anakId, setAnakId] = useState<string>("");
+  const daftarAnak = useDaftarAnak();
   const [detailOpen, setDetailOpen] = useState(false);
 
   const [errors, setErrors] = useState<{
@@ -70,9 +75,11 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         setWalletId(initialEntry.walletId || "default");
         setDate(initialEntry.date);
         setNote(initialEntry.note || "");
+        setAnakId(initialEntry.anakId || "");
         setDetailOpen(Boolean(initialEntry.note));
       } else {
         setType("expense");
+        setAnakId("");
         setAmountStr("");
         // Tanpa pra-pilih: lupa memilih tidak boleh diam-diam tersimpan di kategori yang salah
         setCategoryId("");
@@ -115,7 +122,9 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
     if (submitting) return;
 
     const numAmount = parseRupiahInput(amountStr) || 0;
-    const payload = { type, amount: numAmount, categoryId, walletId, date, note };
+    const payload: { type: TxType; amount: number; categoryId: string; walletId: string; date: string; note: string; anakId?: string } = { type, amount: numAmount, categoryId, walletId, date, note };
+    // Kunci anakId hanya dikirim bila pilihan anak tampil; tanpa itu label yang sudah ada dipertahankan
+    if (tampilAnak) payload.anakId = type === "expense" ? anakId : "";
 
     setSubmitting(true);
     const res =
@@ -148,6 +157,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const idsTerakhir = isEdit ? [] : kategoriTerakhirDaftar(type);
   const idTerakhir = idsTerakhir[0];
   const activeCategories = urutkanTerakhirDulu(getActiveCategories(config, type), idsTerakhir);
+  const tampilAnak = FEATURES.biayaAnak && (daftarAnak.length > 0 || Boolean(anakId));
   const wallets = Object.values(config.wallets || {}).filter((w) => !w.archived || w.id === walletId);
   const walletName = config.wallets?.[walletId]?.name ?? "Dompet";
   const tanggalLabel = date === todayLocal() ? "Hari ini" : formatDayHeader(date);
@@ -275,6 +285,24 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
           </div>
           <FieldError id="tx-category">{errors.categoryId}</FieldError>
         </div>
+
+        {/* Untuk anak (K7), opsional */}
+        {tampilAnak && type === "expense" && (
+          <div className="space-y-1">
+            <label htmlFor="tx-anak" className="text-[13px] font-medium text-text">
+              Untuk anak
+            </label>
+            <select id="tx-anak" value={anakId} onChange={(e) => setAnakId(e.target.value)} className={inputCls(undefined)}>
+              <option value="">Biaya bersama (tanpa label)</option>
+              {daftarAnak.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nama}
+                </option>
+              ))}
+              {anakId && !daftarAnak.some((a) => a.id === anakId) && <option value={anakId}>{NAMA_ANAK_HILANG}</option>}
+            </select>
+          </div>
+        )}
 
         {/* Detail lain: tanggal, dompet, catatan */}
         <div className="rounded-control border border-border">

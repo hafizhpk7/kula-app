@@ -26,6 +26,8 @@ export interface Transaction {
   walletId?: string;     // walletId (defaults to "default" / "Kas Utama")
   date: string;          // "YYYY-MM-DD", a REAL calendar date
   note?: string;         // trimmed, max 500 chars; omitted when empty
+  /** K7: id anak (Profile.id) tujuan biaya ini. Kosong = biaya bersama atau tidak dilabeli. Hanya id; nama diambil dari profil saat tampil. */
+  anakId?: string;
   createdAt: string;     // ISO timestamp
   updatedAt: string;     // ISO timestamp
   createdBy?: string;    // uid

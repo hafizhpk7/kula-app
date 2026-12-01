@@ -11,6 +11,7 @@ import { AturanKategori, Category, DrafTransaksi, FinanceConfig, TemplatPenyedia
 import { usulkanKategori, pelajariAturan } from "../draf/aturan";
 import { alasanMasukanTidakSah, bangunDraf, dompetBawaan, MasukanDraf, transaksiDariDraf } from "../draf/bangun";
 import { kunciKandidat } from "../draf/kunci";
+import { anakIdSah } from "../utils/biayaAnak";
 import { buatTemplat, idTemplat, MAKS_TEMPLAT, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { jenisKeTipe } from "../draf/normalisasi";
 import { buildRecurringTransaction } from "../utils/recurring";
@@ -313,6 +314,20 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return [...manualLedger, ...filteredVax];
   }, [manualTransactions, vaxEntries, config.includeVaccineCosts, windowRange]);
 
+  // Laporan (K6): rentang bulan yang lebih lebar daripada jendela Ringkasan, dibaca hanya saat layar Laporan terbuka
+  const laporanSumber = useMemo(
+    () => ({
+      berlangganan: (range: { from: string; to: string }, onData: (txs: Transaction[]) => void, onError: (e: Error) => void) =>
+        repository.subscribeTransactions(range, onData, onError),
+      gabungVaksin: (txs: Transaction[], range: { from: string; to: string }): LedgerEntry[] => {
+        const manual: LedgerEntry[] = txs.map((tx) => ({ ...tx, source: "manual" as const, readOnly: false }));
+        if (!config.includeVaccineCosts) return manual;
+        return [...manual, ...vaxEntries.filter((ve) => ve.date >= range.from && ve.date <= range.to)];
+      }
+    }),
+    [repository, vaxEntries, config.includeVaccineCosts]
+  );
+
   // Transaction Handlers
   const addTransaction = useCallback(
     async (input: {
@@ -322,6 +337,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       walletId?: string;
       date: string;
       note?: string;
+      anakId?: string;
     }) => {
       const val = validateTransactionInput(input, config);
       if (!val.ok) {
@@ -347,6 +363,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (input.note && input.note.trim()) {
         tx.note = input.note.trim();
       }
+      if (anakIdSah(input.anakId)) tx.anakId = input.anakId;
 
       try {
         await repository.upsertTransaction(tx);
@@ -370,6 +387,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
         walletId?: string;
         date: string;
         note?: string;
+        anakId?: string;
       }
     ) => {
       const existing = manualTransactions.find((t) => t.id === id);
@@ -399,6 +417,9 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (input.note && input.note.trim()) {
         tx.note = input.note.trim();
       }
+      // Tanpa kunci anakId di masukan (pemanggil yang tidak tahu fitur ini), label yang ada dipertahankan; kunci ada tetapi kosong = label dihapus
+      const anak = "anakId" in input ? input.anakId : existing?.anakId;
+      if (anakIdSah(anak)) tx.anakId = anak;
 
       try {
         await repository.upsertTransaction(tx);
@@ -727,12 +748,13 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   /** Tulis transaksi + tandai draf, lalu pelajari aturan kategori (gagal belajar tidak menggagalkan pencatatan). */
   const prosesKonfirmasi = useCallback(
-    async (d: DrafTransaksi, categoryId: string, walletId: string | undefined, aturanKerja: AturanKategori[]) => {
+    async (d: DrafTransaksi, categoryId: string, walletId: string | undefined, aturanKerja: AturanKategori[], anakId?: string) => {
       if (!kategoriValid(categoryId, d.jenis)) return { ok: false as const, error: "Pilih kategori." };
       const nowIso = new Date().toISOString();
       const uid = userId || "tamu";
       const dompet = walletId || dompetBawaan(config, d.penyedia, dompetTerakhir());
       const tx = transaksiDariDraf(d, categoryId, dompet, nowIso, uid);
+      if (anakIdSah(anakId) && tx.type === "expense") tx.anakId = anakId;
       const val = validateTransactionInput({ type: tx.type, amount: tx.amount, categoryId, walletId: dompet, date: tx.date, note: tx.note }, config);
       if (!val.ok) return { ok: false as const, error: Object.values(val.errors || {})[0] as string | undefined };
       try {
@@ -766,10 +788,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const konfirmasiDraf = useCallback(
-    async (id: string, categoryId: string, walletId?: string) => {
+    async (id: string, categoryId: string, walletId?: string, anakId?: string) => {
       const d = draf.find((x) => x.id === id);
       if (!d) return { ok: false, error: "Draf tidak ditemukan." };
-      const hasil = await prosesKonfirmasi(d, categoryId, walletId, [...aturanKategori]);
+      const hasil = await prosesKonfirmasi(d, categoryId, walletId, [...aturanKategori], anakId);
       if (hasil.ok) showToast("Transaksi dicatat.");
       return hasil;
     },
@@ -777,17 +799,17 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const konfirmasiBanyak = useCallback(
-    async (item: { id: string; categoryId: string }[]) => {
+    async (item: { id: string; categoryId: string; anakId?: string }[]) => {
       const aturanKerja = [...aturanKategori];
       let berhasil = 0;
       let gagal = 0;
-      for (const { id, categoryId } of item) {
+      for (const { id, categoryId, anakId } of item) {
         const d = draf.find((x) => x.id === id);
         if (!d) {
           gagal++;
           continue;
         }
-        const hasil = await prosesKonfirmasi(d, categoryId, undefined, aturanKerja);
+        const hasil = await prosesKonfirmasi(d, categoryId, undefined, aturanKerja, anakId);
         if (hasil.ok) berhasil++;
         else gagal++;
       }
@@ -980,6 +1002,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,
@@ -1029,6 +1052,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       deleteRecurringRule,
       deleteAllFinanceData,
       draf,
+      laporanSumber,
       aturanKategori,
       templatPenyedia,
       simpanTemplat,

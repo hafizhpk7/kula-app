@@ -59,6 +59,7 @@ export class FamilyCloudRepository implements FinanceRepository {
       updatedBy: this.uid
     };
     if (tx.note && tx.note.trim()) payload.note = tx.note.trim();
+    if (tx.anakId) payload.anakId = tx.anakId;
     await this.draf.konfirmasi(id, tx.id, payload);
   }
   subscribeAturanKategori(onData: (a: AturanKategori[]) => void, onError: (e: Error) => void): () => void {
@@ -121,6 +122,9 @@ export class FamilyCloudRepository implements FinanceRepository {
             };
             if (data.note && typeof data.note === "string") {
               tx.note = data.note;
+            }
+            if (typeof data.anakId === "string" && data.anakId) {
+              tx.anakId = data.anakId;
             }
             result.push(tx);
           }
@@ -272,6 +276,9 @@ export class FamilyCloudRepository implements FinanceRepository {
       if (tx.note && tx.note.trim()) {
         payload.note = tx.note.trim();
       }
+      if (tx.anakId) {
+        payload.anakId = tx.anakId;
+      }
 
       await setDoc(txRef, payload);
     } catch (e: any) {
@@ -314,6 +321,9 @@ export class FamilyCloudRepository implements FinanceRepository {
           createdBy: current.createdBy,
           updatedBy: this.uid
         };
+
+        const anak = "anakId" in input ? input.anakId : current.anakId;
+        if (anak) updated.anakId = anak;
 
         const note = input.note !== undefined ? input.note : current.note;
         if (note && String(note).trim()) {
@@ -521,6 +531,7 @@ export class FamilyCloudRepository implements FinanceRepository {
           updatedBy: this.uid
         };
         if (tx.note) payload.note = tx.note.trim();
+        if (tx.anakId) payload.anakId = tx.anakId;
         batch.set(txRef, payload);
         createdCount++;
       }

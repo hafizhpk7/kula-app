@@ -10,6 +10,7 @@ import { EmptyState } from "../../../components/common/EmptyState";
 import { useFinance } from "../state/FinanceContext";
 import { DrafTransaksi, SumberDraf } from "../types";
 import { getActiveCategories } from "../utils/categories";
+import { useDaftarAnak } from "../../bayi/public";
 import { kemungkinanDuplikat } from "../draf/duplikat";
 import { jenisKeTipe } from "../draf/normalisasi";
 
@@ -26,6 +27,9 @@ export const PerluDicekPage: React.FC = () => {
   const { draf, entries, config, loading, bolehUbahDraf, konfirmasiDraf, konfirmasiBanyak, buangDraf, ubahKategoriUsulan } = useFinance();
   const [dipilih, setDipilih] = useState<Set<string>>(new Set());
   const [sibuk, setSibuk] = useState(false);
+  const daftarAnak = useDaftarAnak();
+  const [anakPilih, setAnakPilih] = useState<Record<string, string>>({});
+  const tampilAnak = FEATURES.biayaAnak && daftarAnak.length > 0;
 
   const daftar = useMemo(() => [...draf].sort(urutTerbaru), [draf]);
   const transaksiManual = useMemo(() => entries.filter((e) => e.source === "manual"), [entries]);
@@ -55,7 +59,7 @@ export const PerluDicekPage: React.FC = () => {
     const kategori = kategoriDari(d);
     if (!kategori || sibuk) return;
     setSibuk(true);
-    await konfirmasiDraf(d.id, kategori);
+    await konfirmasiDraf(d.id, kategori, undefined, anakPilih[d.id] || undefined);
     setSibuk(false);
     setDipilih((prev) => {
       const n = new Set(prev);
@@ -67,7 +71,7 @@ export const PerluDicekPage: React.FC = () => {
   const catatBanyak = async () => {
     if (sibuk || terpilihSiap.length === 0) return;
     setSibuk(true);
-    await konfirmasiBanyak(terpilihSiap.map((d) => ({ id: d.id, categoryId: kategoriDari(d) })));
+    await konfirmasiBanyak(terpilihSiap.map((d) => ({ id: d.id, categoryId: kategoriDari(d), anakId: anakPilih[d.id] || undefined })));
     setSibuk(false);
     setDipilih(new Set());
   };
@@ -263,6 +267,29 @@ export const PerluDicekPage: React.FC = () => {
                       ))}
                     </select>
                   </div>
+
+                  {tampilAnak && d.jenis === "keluar" && (
+                    <div className="space-y-1">
+                      <label htmlFor={`anak-${d.id}`} className="text-[12px] font-medium text-text-2">
+                        Untuk anak
+                      </label>
+                      <select
+                        id={`anak-${d.id}`}
+                        aria-label={`Untuk anak: ${judul}`}
+                        value={anakPilih[d.id] ?? ""}
+                        disabled={!bolehUbahDraf}
+                        onChange={(e) => setAnakPilih((p) => ({ ...p, [d.id]: e.target.value }))}
+                        className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                      >
+                        <option value="">Biaya bersama (tanpa label)</option>
+                        {daftarAnak.map((a) => (
+                          <option key={a.id} value={a.id}>
+                            {a.nama}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
 
                   {bolehUbahDraf && (
                     <div className="flex items-center gap-2">
