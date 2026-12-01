@@ -21,7 +21,7 @@ Tidak dipakai dari halaman KIA 47: daftar tanda-tanda kekerasan (memar, gangguan
 
 ## Rentang umur dan metadata
 
-36-72 bulan: gabungan stimulasi 36-47 bulan (halaman 79) dan 60-72 bulan (halaman 87). Sumber tidak menulis butir sejenis untuk 48-59 bulan, tetapi catatan tetap tampil di rentang itu karena sumber KIA berlaku umum dan catatan berbentuk kutipan, bukan aktivitas. `perluReview: true`, versi `S2-2022-08; KIA-2024`; kartu menampilkan "Isi ini menunggu tinjauan tenaga kesehatan".
+36-72 bulan: gabungan stimulasi 36-47 bulan (halaman 79) dan 60-72 bulan (halaman 87). Sumber tidak menulis butir sejenis untuk 48-59 bulan, tetapi catatan tetap tampil di rentang itu karena sumber KIA berlaku umum dan catatan berbentuk kutipan, bukan aktivitas. `perluReview: true`, versi `S2-2022-08; KIA-2024`. Label "menunggu tinjauan tenaga kesehatan" di kartu stimulasi dan catatan ini dihapus atas keputusan pemilik; penanda `perluReview` di data tetap ada.
 
 ## Yang perlu ditinjau tenaga kesehatan
 

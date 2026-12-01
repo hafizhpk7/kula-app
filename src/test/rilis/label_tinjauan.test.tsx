@@ -87,7 +87,7 @@ describe("label tinjauan tampil di layar yang memakai konten itu", () => {
     }
   });
 
-  it("Stimulasi: kartu aktivitas menyatakan menunggu tinjauan selama aktivitasnya perluReview", () => {
+  it("Stimulasi: kartu aktivitas tidak menampilkan label tinjauan (dihapus atas keputusan pemilik; data tetap perluReview)", () => {
     const store = new Map<string, string>();
     const penyimpanan = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } as unknown as Storage;
     render(
@@ -100,6 +100,6 @@ describe("label tinjauan tampil di layar yang memakai konten itu", () => {
         penyimpanan={penyimpanan}
       />
     );
-    expect(screen.getAllByText(LABEL).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(LABEL)).toHaveLength(0);
   });
 });

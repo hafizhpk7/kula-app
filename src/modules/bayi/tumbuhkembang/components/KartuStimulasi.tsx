@@ -134,7 +134,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
             <div className="space-y-1.5">
               <AnimasiTumbuhLazy pose={PETA_AKTIVITAS[aktivitas.id]} cadangan={<IlustrasiAktivitas aktivitasId={aktivitas.id} />} />
               <p className="text-[12px] text-text-2 leading-relaxed">
-                Ilustrasi pendamping; ikuti langkah di bawah. Gambar gerakan ini menunggu tinjauan tenaga kesehatan.
+                Ilustrasi pendamping; ikuti langkah di bawah.
                 {CATATAN_PETA[aktivitas.id] ? ` ${CATATAN_PETA[aktivitas.id]}` : ""}
               </p>
             </div>
@@ -175,7 +175,6 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
 
           <p className="text-[12px] text-text-2">
             Sumber: {aktivitas.sumber}, hlm PDF {aktivitas.halamanPdf.join("-")}.
-            {aktivitas.perluReview && " Isi ini menunggu tinjauan tenaga kesehatan."}
           </p>
 
           {/* Sudah dicoba */}

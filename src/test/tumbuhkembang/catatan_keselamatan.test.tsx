@@ -55,7 +55,7 @@ describe("catatan keselamatan: konten", () => {
 });
 
 describe("catatan keselamatan: kartu", () => {
-  it("umur 38 bulan: catatan tampil tertutup, terbuka menampilkan kutipan, sumber, dan label tinjauan", () => {
+  it("umur 38 bulan: catatan tampil tertutup, terbuka menampilkan kutipan, sumber, tanpa label tinjauan", () => {
     tampil("2023-05-01");
     const kotak = screen.getByTestId("catatan-keselamatan") as HTMLDetailsElement;
     expect(kotak.open).toBe(false);
@@ -63,7 +63,7 @@ describe("catatan keselamatan: kartu", () => {
     fireEvent.click(screen.getByText(/Catatan keselamatan:/));
     for (const b of CATATAN_KESELAMATAN[0].butir) expect(screen.getByText(b.teks)).toBeInTheDocument();
     expect(screen.getAllByText(/Buku KIA 2024, halaman PDF 47/).length).toBeGreaterThan(0);
-    expect(within(kotak).getByText(/menunggu tinjauan tenaga kesehatan/)).toBeInTheDocument();
+    expect(within(kotak).queryByText(/tinjauan tenaga kesehatan/)).not.toBeInTheDocument();
     expect(within(kotak).getByText(/bukan aktivitas dan bukan penilaian/)).toBeInTheDocument();
   });
 

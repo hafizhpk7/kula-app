@@ -16,7 +16,6 @@ export const CatatanKeselamatanKartu: React.FC<Props> = ({ catatan }) => (
     <div className="space-y-3 mt-2">
       <p className="text-[12px] text-text-2 leading-relaxed">
         Kutipan dari {catatan.sumber}. Ini catatan, bukan aktivitas dan bukan penilaian.
-        {catatan.perluReview && " Isi ini menunggu tinjauan tenaga kesehatan."}
       </p>
       <ul className="space-y-2">
         {catatan.butir.map((b) => (
