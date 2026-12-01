@@ -25,7 +25,7 @@ Nomor halaman mengikuti nomor **halaman PDF** (indeks berkas), seperti di `MANIF
 
 ## Yang tidak dipakai
 
-Butir stimulasi di sumber yang **hanya berupa judul** atau **satu kalimat** tidak dijadikan aktivitas, karena skema meminta 2-4 langkah dan langkah tidak boleh dikarang: "Latih anak membungkuk memungut mainan", "Ajak anak bermain menyusun puzzle dan merangkai manik besar", "Melatih anak menemukan benda", "Ajak anak bernyanyi lagu yang membutuhkan gerakan tubuh", "Ajak anak bermain petak umpet", "Melatih anak mendorong mainan dengan kaki", "Mengajak anak bermain puzzle", dan butir-butir umum pengasuhan (rutinitas, pujian, respons terhadap perilaku). Itu bisa jadi tambahan setelah ada keputusan cara mengisi langkahnya. **24-35 bulan belum dikerjakan** (aplikasi sekarang berhenti di 23 bulan; umur 24 bulan ke atas menampilkan "belum tersedia").
+Butir stimulasi di sumber yang **hanya berupa judul** atau **satu kalimat** tidak dijadikan aktivitas, karena skema meminta 2-4 langkah dan langkah tidak boleh dikarang: "Latih anak membungkuk memungut mainan", "Ajak anak bermain menyusun puzzle dan merangkai manik besar", "Melatih anak menemukan benda", "Ajak anak bernyanyi lagu yang membutuhkan gerakan tubuh", "Ajak anak bermain petak umpet", "Melatih anak mendorong mainan dengan kaki", "Mengajak anak bermain puzzle", dan butir-butir umum pengasuhan (rutinitas, pujian, respons terhadap perilaku). Itu bisa jadi tambahan setelah ada keputusan cara mengisi langkahnya. 24-35 bulan dikerjakan terpisah, lihat `STIMULASI-24-35.md`.
 
 ## Pemetaan animasi (PETA-ANIMASI.md)
 
