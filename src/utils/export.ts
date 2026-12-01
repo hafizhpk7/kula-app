@@ -2,7 +2,7 @@ import * as XLSX from "xlsx";
 import { ASSUMPTIONS_AND_NOTES, SEED_VACCINE_INFO } from "../data/seed";
 import { Profile } from "../types";
 import { calculateCostSummary, formatRupiah, YEAR_LABELS } from "./calc";
-import { calculateDueDate, formatIndonesianDate } from "./dates";
+import { calculateDueDate, formatIndonesianDate, todayLocal } from "./dates";
 
 export function exportToExcel(profile: Profile): void {
   const wb = XLSX.utils.book_new();
@@ -139,7 +139,7 @@ export function exportToIcs(profile: Profile): void {
 }
 
 export function downloadJsonBackup(data: any): void {
-  const dateStr = new Date().toISOString().split("T")[0];
+  const dateStr = todayLocal();
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
