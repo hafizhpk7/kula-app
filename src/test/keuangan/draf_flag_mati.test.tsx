@@ -111,3 +111,39 @@ describe("flag tangkapTeks mati", () => {
     expect(ambilBagikan()).toBeNull();
   });
 });
+
+describe("flag laporanKeuangan mati", () => {
+  it("rute /laporan dialihkan ke Ringkasan dan tidak ada tautan Laporan", async () => {
+    window.location.hash = "#/keuangan-keluarga/laporan";
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Ringkasan" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Laporan/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("flag biayaAnak mati", () => {
+  it("rute /biaya-anak dialihkan, tanpa tautan, tanpa pilihan anak; label yang sudah ada tidak hilang saat transaksi diubah", async () => {
+    const NOW3 = new Date().toISOString();
+    const bulan = NOW3.slice(0, 7);
+    localStorage.setItem(
+      LOCAL_FINANCE_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 2, config: { schemaVersion: 1, customCategories: [], budgets: {}, includeVaccineCosts: false }, savingsGoals: [], recurringRules: [], drafTransaksi: [], aturanKategori: [],
+        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "keperluan-anak", walletId: "default", date: `${bulan}-02`, note: "Popok", createdAt: NOW3, updatedAt: NOW3, createdBy: "tamu", anakId: "anak-1" }]
+      })
+    );
+    window.location.hash = "#/keuangan-keluarga/biaya-anak";
+    const { unmount } = render(<App />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Ringkasan" })).toBeInTheDocument();
+    unmount();
+
+    window.location.hash = "#/keuangan-keluarga/transaksi";
+    render(<App />);
+    (await screen.findByText("Popok")).click();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Untuk anak")).not.toBeInTheDocument();
+    screen.getByRole("button", { name: "Simpan" }).click();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(JSON.parse(localStorage.getItem(LOCAL_FINANCE_STORAGE_KEY)!).transactions[0].anakId).toBe("anak-1");
+  });
+});
