@@ -1,6 +1,9 @@
 import { AturanKategori, DrafTransaksi, FinanceConfig, RecurringRule, SavingsGoal, TemplatPenyedia, Transaction } from "../types";
 import { ConfigPatch } from "../utils/configPatch";
 
+/** Perubahan draf yang diizinkan. fotoStrukId: id = lampirkan, null = lepas. */
+export type PatchDraf = Partial<Pick<DrafTransaksi, "kategoriUsulan" | "status">> & { fotoStrukId?: string | null };
+
 export interface FinanceRepository {
   subscribeTransactions(
     range: { from: string; to: string },
@@ -41,7 +44,7 @@ export interface FinanceRepository {
   ambilDrafByIds(ids: string[]): Promise<DrafTransaksi[]>;
   /** Buat draf yang belum ada (id = kunci duplikat); yang sudah ada dihitung sebagai duplikat. */
   tambahDraf(draf: DrafTransaksi[]): Promise<{ baru: number; duplikat: number }>;
-  ubahDraf(id: string, patch: Partial<Pick<DrafTransaksi, "kategoriUsulan" | "status">>): Promise<void>;
+  ubahDraf(id: string, patch: PatchDraf): Promise<void>;
   /** Satu langkah atomik: tulis transaksi dan tandai draf "dikonfirmasi". Gagal bila draf bukan "baru". */
   konfirmasiDraf(id: string, tx: Transaction): Promise<void>;
   subscribeAturanKategori(onData: (a: AturanKategori[]) => void, onError: (e: Error) => void): () => void;

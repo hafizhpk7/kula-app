@@ -28,6 +28,8 @@ export interface Transaction {
   note?: string;         // trimmed, max 500 chars; omitted when empty
   /** K7: id anak (Profile.id) tujuan biaya ini. Kosong = biaya bersama atau tidak dilabeli. Hanya id; nama diambil dari profil saat tampil. */
   anakId?: string;
+  /** L1: id dokumen strukFoto (foto struk). Satu foto per transaksi. */
+  fotoStrukId?: string;
   createdAt: string;     // ISO timestamp
   updatedAt: string;     // ISO timestamp
   createdBy?: string;    // uid
@@ -120,6 +122,7 @@ export interface DrafTransaksi {
   kategoriUsulan?: string;     // ≤ 64, id kategori; dari aturanKategori, bisa diganti pengguna
   keyakinan?: KeyakinanDraf;   // dari pengurai (K4)
   batchId?: string;            // ≤ 64, satu impor
+  fotoStrukId?: string;        // L1: foto struk yang dilampirkan sebelum konfirmasi; ikut ke transaksi
   status: StatusDraf;
   transaksiId?: string;        // wajib bila status = "dikonfirmasi"
   createdAt: string;

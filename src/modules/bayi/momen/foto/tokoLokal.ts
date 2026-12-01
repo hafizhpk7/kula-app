@@ -30,6 +30,8 @@ export interface TokoFoto {
   ambil(jenis: "thumb" | "foto", id: string): Promise<RekamanFoto | undefined>;
   simpan(jenis: "thumb" | "foto", r: RekamanFoto): Promise<void>;
   hapus(jenis: "thumb" | "foto", id: string): Promise<void>;
+  /** Jumlah rekaman (dipakai pagar jumlah foto struk mode tamu). */
+  hitung(jenis: "thumb" | "foto"): Promise<number>;
   semuaDraf(): Promise<DrafMomen[]>;
   simpanDraf(d: DrafMomen): Promise<void>;
   hapusDraf(id: string): Promise<void>;
@@ -49,6 +51,9 @@ export class TokoFotoMemori implements TokoFoto {
   }
   async hapus(jenis: "thumb" | "foto", id: string) {
     this.toko[jenis].delete(id);
+  }
+  async hitung(jenis: "thumb" | "foto") {
+    return this.toko[jenis].size;
   }
   async semuaDraf() {
     return [...this.draf.values()];
@@ -79,9 +84,9 @@ function janji<T>(req: IDBRequest<T>): Promise<T> {
 
 class TokoFotoIdb implements TokoFoto {
   private db: Promise<IDBDatabase>;
-  constructor() {
+  constructor(nama: string) {
     this.db = new Promise((res, rej) => {
-      const req = indexedDB.open(NAMA_DB, VERSI);
+      const req = indexedDB.open(nama, VERSI);
       req.onupgradeneeded = () => {
         for (const s of STORE) if (!req.result.objectStoreNames.contains(s)) req.result.createObjectStore(s, { keyPath: "id" });
       };
@@ -101,6 +106,9 @@ class TokoFotoIdb implements TokoFoto {
   async hapus(jenis: "thumb" | "foto", id: string) {
     await janji((await this.store(jenis, "readwrite")).delete(id));
   }
+  async hitung(jenis: "thumb" | "foto") {
+    return janji<number>((await this.store(jenis, "readonly")).count());
+  }
   async semuaDraf() {
     return janji<DrafMomen[]>((await this.store("draf", "readonly")).getAll());
   }
@@ -115,10 +123,14 @@ class TokoFotoIdb implements TokoFoto {
   }
 }
 
-let bersama: TokoFoto | null = null;
+const bersama = new Map<string, TokoFoto>();
 
-/** Satu toko per aplikasi. Jatuh ke memori bila IndexedDB tidak tersedia. */
-export function tokoFotoPerangkat(): TokoFoto {
-  if (!bersama) bersama = typeof indexedDB !== "undefined" ? new TokoFotoIdb() : new TokoFotoMemori();
-  return bersama;
+/** Satu toko per nama basis data per aplikasi (momen: bawaan; struk: "kula-struk-foto"). Jatuh ke memori bila IndexedDB tidak tersedia. */
+export function tokoFotoPerangkat(nama: string = NAMA_DB): TokoFoto {
+  let t = bersama.get(nama);
+  if (!t) {
+    t = typeof indexedDB !== "undefined" ? new TokoFotoIdb(nama) : new TokoFotoMemori();
+    bersama.set(nama, t);
+  }
+  return t;
 }

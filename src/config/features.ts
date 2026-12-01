@@ -24,6 +24,8 @@
  * - `laporanKeuangan`: Keuangan v2, layar Laporan: bulanan dan tahunan, tren per kategori, perbandingan anggaran, ekspor Excel (K6).
  * - `biayaAnak`: Keuangan v2, label anak pada transaksi dan laporan "Biaya per anak" (K7, docs/keuangan/USULAN-K7.md). Butuh rules `anakId` di-deploy
  *   untuk mode pribadi dan keluarga.
+ * - `fotoStruk`: Keuangan v2, foto struk pada transaksi dan draf (L1, docs/keuangan/USULAN-L1.md). Butuh rules `strukFoto` dan `fotoStrukId` di-deploy,
+ *   dan batas kuota database sudah dicek (database produksi memakai AI shared quota). JANGAN dinyalakan di produksi sebelum itu.
  * - `fotoMomen`: foto di Momen (R3b, D4; docs/fitur/USULAN-R3B.md). Butuh rules dan indeks R3b sudah di-deploy.
  */
 export const FEATURES = {
@@ -39,5 +41,6 @@ export const FEATURES = {
   imporCsv: import.meta.env.VITE_FEATURE_IMPOR_CSV === "true",
   tangkapTeks: import.meta.env.VITE_FEATURE_TANGKAP_TEKS === "true",
   laporanKeuangan: import.meta.env.VITE_FEATURE_LAPORAN_KEUANGAN === "true",
-  biayaAnak: import.meta.env.VITE_FEATURE_BIAYA_ANAK === "true"
+  biayaAnak: import.meta.env.VITE_FEATURE_BIAYA_ANAK === "true",
+  fotoStruk: import.meta.env.VITE_FEATURE_FOTO_STRUK === "true"
 } as const;

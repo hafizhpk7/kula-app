@@ -147,3 +147,26 @@ describe("flag biayaAnak mati", () => {
     expect(JSON.parse(localStorage.getItem(LOCAL_FINANCE_STORAGE_KEY)!).transactions[0].anakId).toBe("anak-1");
   });
 });
+
+describe("flag fotoStruk mati", () => {
+  it("form transaksi tanpa kolom foto struk, dan foto yang sudah ada tidak hilang saat transaksi diubah", async () => {
+    const NOW4 = new Date().toISOString();
+    const bulan = NOW4.slice(0, 7);
+    localStorage.setItem(
+      LOCAL_FINANCE_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 2, config: { schemaVersion: 1, customCategories: [], budgets: {}, includeVaccineCosts: false }, savingsGoals: [], recurringRules: [], drafTransaksi: [], aturanKategori: [],
+        transactions: [{ id: "a", type: "expense", amount: 50000, categoryId: "makan-minum", walletId: "default", date: `${bulan}-02`, note: "Warung", createdAt: NOW4, updatedAt: NOW4, createdBy: "tamu", fotoStrukId: "foto-1" }]
+      })
+    );
+    window.location.hash = "#/keuangan-keluarga/transaksi";
+    render(<App />);
+    expect(screen.queryByText("Ada foto struk")).not.toBeInTheDocument();
+    (await screen.findByText("Warung")).click();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByText("Foto struk")).not.toBeInTheDocument();
+    screen.getByRole("button", { name: "Simpan" }).click();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(JSON.parse(localStorage.getItem(LOCAL_FINANCE_STORAGE_KEY)!).transactions[0].fotoStrukId).toBe("foto-1");
+  });
+});

@@ -11,6 +11,8 @@ import { useFinance } from "../state/FinanceContext";
 import { DrafTransaksi, SumberDraf } from "../types";
 import { getActiveCategories } from "../utils/categories";
 import { useDaftarAnak } from "../../bayi/public";
+import { FotoStrukField } from "../components/FotoStrukField";
+import { FEATURES as FITUR } from "../../../config/features";
 import { kemungkinanDuplikat } from "../draf/duplikat";
 import { jenisKeTipe } from "../draf/normalisasi";
 
@@ -24,7 +26,8 @@ const urutTerbaru = (a: DrafTransaksi, b: DrafTransaksi) =>
  * Konfirmasi satu ketuk memakai kategori usulan; kategori bisa diganti; konfirmasi atau buang banyak sekaligus.
  */
 export const PerluDicekPage: React.FC = () => {
-  const { draf, entries, config, loading, bolehUbahDraf, konfirmasiDraf, konfirmasiBanyak, buangDraf, ubahKategoriUsulan } = useFinance();
+  const { draf, entries, config, loading, bolehUbahDraf, konfirmasiDraf, konfirmasiBanyak, buangDraf, ubahKategoriUsulan, layananStruk, simpanFotoStruk, ubahFotoDraf } = useFinance();
+  const [pesanFoto, setPesanFoto] = useState<Record<string, string>>({});
   const [dipilih, setDipilih] = useState<Set<string>>(new Set());
   const [sibuk, setSibuk] = useState(false);
   const daftarAnak = useDaftarAnak();
@@ -288,6 +291,31 @@ export const PerluDicekPage: React.FC = () => {
                           </option>
                         ))}
                       </select>
+                    </div>
+                  )}
+
+                  {FITUR.fotoStruk && layananStruk && d.jenis === "keluar" && (
+                    <div className="space-y-1">
+                      <FotoStrukField
+                        idAwal={`foto-${d.id}`}
+                        layanan={layananStruk}
+                        fotoId={d.fotoStrukId}
+                        disabled={!bolehUbahDraf}
+                        onPilih={async (f) => {
+                          setPesanFoto((p) => ({ ...p, [d.id]: "" }));
+                          const r = await simpanFotoStruk(f);
+                          if (!r.ok) return setPesanFoto((p) => ({ ...p, [d.id]: r.pesan ?? "" }));
+                          await ubahFotoDraf(d.id, f.id, d.fotoStrukId);
+                        }}
+                        onLepas={async () => {
+                          await ubahFotoDraf(d.id, null, d.fotoStrukId);
+                        }}
+                      />
+                      {pesanFoto[d.id] && (
+                        <p role="alert" className="text-[13px] text-danger-text font-medium">
+                          {pesanFoto[d.id]}
+                        </p>
+                      )}
                     </div>
                   )}
 

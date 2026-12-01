@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { Trash2, ChevronDown } from "lucide-react";
 import { useFinance } from "../state/FinanceContext";
 import { FEATURES } from "../../../config/features";
+import { useToast } from "../../../components/common/Toast";
+import type { FotoSiap } from "../../bayi/public";
+import { FotoStrukField } from "./FotoStrukField";
 import { useDaftarAnak } from "../../bayi/public";
 import { NAMA_ANAK_HILANG } from "../utils/biayaAnak";
 import { LedgerEntry, TxType } from "../types";
@@ -37,7 +40,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 }) => {
   const grup1 = useRadioGroup();
   const grup2 = useRadioGroup();
-  const { config, addTransaction, updateTransaction, deleteTransaction } = useFinance();
+  const { config, addTransaction, updateTransaction, deleteTransaction, layananStruk, simpanFotoStruk, hapusFotoStruk } = useFinance();
+  const toast = useToast();
 
   const isEdit = !!initialEntry;
   const [type, setType] = useState<TxType>("expense");
@@ -47,6 +51,10 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const [date, setDate] = useState<string>(todayLocal());
   const [note, setNote] = useState<string>("");
   const [anakId, setAnakId] = useState<string>("");
+  // Foto struk (L1): foto baru menunggu Simpan; fotoLepas = foto yang sudah tersimpan dilepas saat Simpan
+  const [fotoBaru, setFotoBaru] = useState<FotoSiap | null>(null);
+  const [fotoLepas, setFotoLepas] = useState(false);
+  const [fotoSibuk, setFotoSibuk] = useState(false);
   const daftarAnak = useDaftarAnak();
   const [detailOpen, setDetailOpen] = useState(false);
 
@@ -76,10 +84,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         setDate(initialEntry.date);
         setNote(initialEntry.note || "");
         setAnakId(initialEntry.anakId || "");
+        setFotoBaru(null);
+        setFotoLepas(false);
         setDetailOpen(Boolean(initialEntry.note));
       } else {
         setType("expense");
         setAnakId("");
+        setFotoBaru(null);
+        setFotoLepas(false);
         setAmountStr("");
         // Tanpa pra-pilih: lupa memilih tidak boleh diam-diam tersimpan di kategori yang salah
         setCategoryId("");
@@ -122,16 +134,33 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
     if (submitting) return;
 
     const numAmount = parseRupiahInput(amountStr) || 0;
-    const payload: { type: TxType; amount: number; categoryId: string; walletId: string; date: string; note: string; anakId?: string } = { type, amount: numAmount, categoryId, walletId, date, note };
+    const payload: { type: TxType; amount: number; categoryId: string; walletId: string; date: string; note: string; anakId?: string; fotoStrukId?: string } = { type, amount: numAmount, categoryId, walletId, date, note };
     // Kunci anakId hanya dikirim bila pilihan anak tampil; tanpa itu label yang sudah ada dipertahankan
     if (tampilAnak) payload.anakId = type === "expense" ? anakId : "";
 
     setSubmitting(true);
+    // Foto struk (L1): foto baru disimpan dulu; kalau gagal, transaksi tetap disimpan tanpa foto (dengan pesan)
+    const fotoLama = initialEntry?.fotoStrukId;
+    let fotoTersimpan: string | undefined;
+    if (tampilFoto) {
+      if (fotoBaru) {
+        const r = await simpanFotoStruk(fotoBaru);
+        if (r.ok) fotoTersimpan = fotoBaru.id;
+        else if (r.pesan) toast?.showToast(r.pesan);
+      }
+      payload.fotoStrukId = fotoTersimpan ?? (fotoLepas || type !== "expense" ? "" : fotoLama ?? "");
+    }
     const res =
       isEdit && initialEntry
         ? await updateTransaction(initialEntry.id, payload)
         : await addTransaction(payload);
     setSubmitting(false);
+
+    if (tampilFoto) {
+      // Foto yang tidak lagi dipakai dihapus: yang baru bila transaksi gagal, yang lama bila diganti atau dilepas
+      if (!res.ok && fotoTersimpan) void hapusFotoStruk(fotoTersimpan);
+      if (res.ok && fotoLama && payload.fotoStrukId !== fotoLama) void hapusFotoStruk(fotoLama);
+    }
 
     if (res.ok) {
       simpanKategoriTerakhir(type, categoryId);
@@ -157,6 +186,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const idsTerakhir = isEdit ? [] : kategoriTerakhirDaftar(type);
   const idTerakhir = idsTerakhir[0];
   const activeCategories = urutkanTerakhirDulu(getActiveCategories(config, type), idsTerakhir);
+  const tampilFoto = FEATURES.fotoStruk && Boolean(layananStruk);
   const tampilAnak = FEATURES.biayaAnak && (daftarAnak.length > 0 || Boolean(anakId));
   const wallets = Object.values(config.wallets || {}).filter((w) => !w.archived || w.id === walletId);
   const walletName = config.wallets?.[walletId]?.name ?? "Dompet";
@@ -189,7 +219,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
           <button
             type="submit"
             form="tx-form"
-            disabled={submitting}
+            disabled={submitting || fotoSibuk}
             className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg font-semibold text-[15px] transition cursor-pointer min-h-[48px] disabled:opacity-50"
           >
             Simpan
@@ -302,6 +332,25 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               {anakId && !daftarAnak.some((a) => a.id === anakId) && <option value={anakId}>{NAMA_ANAK_HILANG}</option>}
             </select>
           </div>
+        )}
+
+        {/* Foto struk (L1), opsional */}
+        {tampilFoto && type === "expense" && layananStruk && (
+          <FotoStrukField
+            idAwal="tx-foto"
+            onSibuk={setFotoSibuk}
+            layanan={layananStruk}
+            fotoId={fotoLepas ? undefined : initialEntry?.fotoStrukId}
+            baru={fotoBaru}
+            onPilih={(f) => {
+              setFotoBaru(f);
+              setFotoLepas(false);
+            }}
+            onLepas={() => {
+              setFotoBaru(null);
+              setFotoLepas(true);
+            }}
+          />
         )}
 
         {/* Detail lain: tanggal, dompet, catatan */}

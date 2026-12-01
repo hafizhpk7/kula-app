@@ -1,6 +1,8 @@
 import { createContext, useContext } from "react";
 import { AturanKategori, Category, DrafTransaksi, FinanceConfig, LedgerEntry, RecurringRule, SavingsGoal, TemplatPenyedia, Transaction, TxType } from "../types";
 import type { MasukanNotif, PenandaanAjar } from "../tangkap";
+import type { LayananStruk } from "../struk/layanan";
+import type { FotoSiap } from "../../bayi/public";
 import { MasukanDraf } from "../draf/bangun";
 import { TagihanItem } from "../utils/tagihan";
 
@@ -25,6 +27,7 @@ export interface FinanceContextType {
     note?: string;
     /** K7: id anak tujuan biaya (opsional). */
     anakId?: string;
+    fotoStrukId?: string;
   }) => Promise<{ ok: boolean; errors?: any }>;
 
   updateTransaction: (
@@ -38,6 +41,7 @@ export interface FinanceContextType {
       note?: string;
       /** Kunci ada tetapi kosong = hapus label anak; kunci tidak ada = pertahankan. */
       anakId?: string;
+      fotoStrukId?: string;
     }
   ) => Promise<{ ok: boolean; errors?: any }>;
 
@@ -61,6 +65,14 @@ export interface FinanceContextType {
   deleteRecurringRule: (id: string) => Promise<void>;
 
   deleteAllFinanceData: () => Promise<void>;
+
+  // ---- Foto struk (L1). null / tidak dipakai bila flag fotoStruk mati. ----
+  layananStruk: LayananStruk | null;
+  /** Simpan foto yang sudah diperkecil. Gagal (penuh, kuota habis, jaringan) mengembalikan pesan; transaksi tetap boleh disimpan tanpa foto. */
+  simpanFotoStruk: (f: FotoSiap) => Promise<{ ok: boolean; pesan?: string }>;
+  hapusFotoStruk: (id: string) => Promise<void>;
+  /** Lampirkan (id) atau lepas (null) foto pada draf; `lama` = id yang diganti, dihapus bila berbeda. */
+  ubahFotoDraf: (drafId: string, fotoId: string | null, lama?: string) => Promise<boolean>;
 
   // ---- Laporan (K6) ----
   laporanSumber: {
