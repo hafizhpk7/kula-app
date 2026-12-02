@@ -227,7 +227,7 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
             ))}
           </ul>
           <p className="text-[13px] text-text-2 leading-relaxed">
-            Sumber: {KONTEN_MPASI.sumber}, hlm PDF 30-31 (cetak 56-59).{KONTEN_MPASI.perluReview && " Isi ini menunggu tinjauan tenaga kesehatan."} Aplikasi tidak memberi diagnosis, dosis, atau
+            Sumber: {KONTEN_MPASI.sumber}, hlm PDF 30-31 (cetak 56-59). Aplikasi tidak memberi diagnosis, dosis, atau
             target harian; untuk pertanyaan tentang makan dan alergi, tanyakan ke tenaga kesehatan.
           </p>
         </div>

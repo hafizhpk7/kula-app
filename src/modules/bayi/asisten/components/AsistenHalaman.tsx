@@ -66,7 +66,7 @@ const KartuSumber: React.FC<{ p: Potongan; ruteAktif: (r: string) => boolean }> 
     <p className="text-[14px] text-text leading-relaxed break-words">{kutipan(p.teks)}</p>
     <p className="text-[12px] text-text-2">
       Sumber: {p.sumber}
-      {halamanTeks(p.halamanPdf)}.{p.perluReview && " Menunggu tinjauan tenaga kesehatan."}
+      {halamanTeks(p.halamanPdf)}.
     </p>
     {ruteAktif(p.rute) && NAMA_HALAMAN[p.rute] && (
       <Link to={p.rute} className="inline-flex items-center gap-1 min-h-[44px] text-[14px] font-medium text-primary-text">
@@ -416,7 +416,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                       </div>
                       <p className="text-[12px] text-text-2">
                         Sumber: {r.sumber}
-                        {halamanTeks(r.halamanPdf)}.{r.perluReview && " Menunggu tinjauan tenaga kesehatan."}
+                        {halamanTeks(r.halamanPdf)}.
                       </p>
                     </div>
                   </details>
