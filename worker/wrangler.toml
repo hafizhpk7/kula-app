@@ -8,9 +8,9 @@ compatibility_date = "2026-11-01"
 # Id proyek Firebase (bukan rahasia): dipakai memeriksa aud/iss token
 FIREBASE_PROJECT_ID = "enhanced-airline-rghtt"
 # Asal app yang boleh memanggil Worker, dipisah koma, mis. "https://kula.example.com". Kosong = semua panggilan lintas-asal ditolak.
-ALLOWED_ORIGINS = ""
+ALLOWED_ORIGINS = "https://kula-family.vercel.app"
 # Kontak VAPID (mailto: atau https:). Ganti dengan alamat yang sengaja dibuat untuk ini, bukan alamat pribadi.
-VAPID_SUBJECT = "mailto:ganti-saya@example.invalid"
+VAPID_SUBJECT = "mailto:kula.family.app@gmail.com"
 
 # Satu Cron Trigger per jam (UTC). Lihat PUSH-OPSI.md bagian 3.
 [triggers]
@@ -20,7 +20,7 @@ crons = ["0 * * * *"]
 binding = "DB"
 database_name = "kula-push"
 # Isi setelah `wrangler d1 create kula-push` (bukan rahasia)
-database_id = "GANTI-DENGAN-ID-D1"
+database_id = "8963ebde-93e8-4892-abfb-38b0f69ea660"
 migrations_dir = "migrations"
 
 # Secret (diisi lewat `wrangler secret put`, tidak pernah di berkas ini):
