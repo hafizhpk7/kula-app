@@ -11,9 +11,9 @@ import { DisclaimerTumbuhKembang } from "../../modules/bayi/tumbuhkembang/compon
 import { SumberBatasan } from "../../modules/bayi/tumbuhkembang/components/SumberBatasan";
 import { DISCLAIMER } from "../../modules/bayi/tumbuhkembang/logic/istilah";
 import { PanduanReaksi } from "../../modules/bayi/mpasi/components/PanduanReaksi";
-import { KONTEN_MPASI } from "../../modules/bayi/mpasi/logika";
 
-// R0.4: label "menunggu tinjauan tenaga kesehatan" harus tetap tampil selama konten perluReview: true.
+// R0.4: label "menunggu tinjauan tenaga kesehatan" tampil di layar Tumbuh kembang bersama (disclaimer, Sumber dan batasan).
+// Atas keputusan pemilik, label di kartu stimulasi, MPASI, resep, dan asisten dihapus; penanda perluReview di data tetap true.
 
 const AKAR = "src/modules/bayi/tumbuhkembang/content";
 function berkasJson(dir: string): string[] {
@@ -57,7 +57,7 @@ describe("label tinjauan tampil di layar yang memakai konten itu", () => {
     expect(screen.getByText(LABEL)).toBeInTheDocument();
   });
 
-  it("MPASI: kartu sumber menyatakan menunggu tinjauan", () => {
+  it("MPASI: kartu sumber tidak menampilkan label tinjauan (dihapus atas keputusan pemilik; data tetap perluReview)", () => {
     render(
       <MpasiHalaman
         profile={profil("2026-05-01")}
@@ -70,21 +70,14 @@ describe("label tinjauan tampil di layar yang memakai konten itu", () => {
       />
     );
     fireEvent.click(screen.getByRole("button", { name: /Sumber dan anjuran umum/ }));
-    expect(screen.getAllByText(LABEL).length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(LABEL)).toHaveLength(0);
+    expect(screen.getByText(/Sumber: .*hlm PDF 30-31/)).toBeInTheDocument();
   });
 
-  it("MPASI: panduan reaksi tidak biasa menyatakan menunggu tinjauan, dan label itu mengikuti perluReview", () => {
-    const { unmount } = render(<PanduanReaksi />);
-    expect(screen.getByText(LABEL)).toBeInTheDocument();
-    unmount();
-    const asli = KONTEN_MPASI.perluReview;
-    try {
-      KONTEN_MPASI.perluReview = false;
-      render(<PanduanReaksi />);
-      expect(screen.queryByText(LABEL)).not.toBeInTheDocument();
-    } finally {
-      KONTEN_MPASI.perluReview = asli;
-    }
+  it("MPASI: panduan reaksi tidak biasa tidak menampilkan label tinjauan, sumbernya tetap tampil", () => {
+    render(<PanduanReaksi />);
+    expect(screen.queryByText(LABEL)).not.toBeInTheDocument();
+    expect(screen.getByText(/Sumber: .*hlm PDF/)).toBeInTheDocument();
   });
 
   it("Stimulasi: kartu aktivitas tidak menampilkan label tinjauan (dihapus atas keputusan pemilik; data tetap perluReview)", () => {

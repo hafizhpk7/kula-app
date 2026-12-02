@@ -71,7 +71,7 @@ describe("ResepHalaman", () => {
     expect(within(dlg).getByText(/Kacang merah/)).toHaveTextContent("mengandung kacang-kacangan");
     expect(within(dlg).getAllByRole("listitem").length).toBeGreaterThan(15);
     expect(within(dlg).getByText(/Sumber: Buku KIA 2024 \(Kemenkes\), hlm PDF 32/)).toBeInTheDocument();
-    expect(within(dlg).getByText(/Menunggu tinjauan tenaga kesehatan/)).toBeInTheDocument();
+    expect(within(dlg).queryByText(/tinjauan tenaga kesehatan/)).not.toBeInTheDocument();
     // tidak ada waktu yang dikarang, merek, atau tautan
     // (angka 30 menit di catatan keselamatan adalah lama makan dari sumber, bukan waktu memasak)
     expect(dlg.textContent).not.toMatch(/waktu memasak|https?:|beli/i);

@@ -285,7 +285,6 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
         <div className="space-y-3 text-[14px] text-text leading-relaxed">
           <p>
             Resep di sini disalin dari {SUMBER_RESEP.sumber}, hlm PDF 31 dan 32, tanpa tambahan. Waktu memasak tidak ditulis karena sumbernya tidak mencantumkannya.
-            {SUMBER_RESEP.perluReview && " Isinya menunggu tinjauan tenaga kesehatan."}
           </p>
           <p>Aplikasi tidak memberi diagnosis, dosis, atau saran tentang alergi. Untuk pertanyaan tentang makan dan alergi, tanyakan ke bidan, dokter, atau perawat.</p>
         </div>
@@ -393,7 +392,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
               </>
             ) : (
               <p className="text-[12px] text-text-2">
-                Sumber: {terbuka.sumber}, hlm PDF {terbuka.halamanPdf.join(", ")}. {terbuka.perluReview ? "Menunggu tinjauan tenaga kesehatan." : `Ditinjau ${terbuka.peninjau}.`}
+                Sumber: {terbuka.sumber}, hlm PDF {terbuka.halamanPdf.join(", ")}. {!terbuka.perluReview && `Ditinjau ${terbuka.peninjau}.`}
               </p>
             )}
           </div>

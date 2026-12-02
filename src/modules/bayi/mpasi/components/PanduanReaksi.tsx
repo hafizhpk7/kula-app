@@ -38,7 +38,7 @@ export const PanduanReaksi: React.FC<{ ringkas?: boolean; pembuka?: string }> = 
         </div>
       )}
       <p className="text-[12px] text-text-2">
-        Sumber: {sumber}, hlm PDF {tandaBahaya.halamanPdf.join(", ")} dan {gawat.halamanPdf.join(", ")}.{KONTEN_MPASI.perluReview && " Menunggu tinjauan tenaga kesehatan."}
+        Sumber: {sumber}, hlm PDF {tandaBahaya.halamanPdf.join(", ")} dan {gawat.halamanPdf.join(", ")}.
       </p>
     </div>
   );
