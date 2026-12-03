@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export type WarnaUbin = "hijau" | "coral" | "langit" | "kuning" | "ungu" | "toska";
 
 /** Kelas statis per warna supaya Tailwind bisa menemukannya saat build. */
-const WARNA: Record<WarnaUbin, string> = {
+export const WARNA: Record<WarnaUbin, string> = {
   hijau: "bg-ubin-hijau text-ubin-hijau-fg",
   coral: "bg-ubin-coral text-ubin-coral-fg",
   langit: "bg-ubin-langit text-ubin-langit-fg",

@@ -31,6 +31,8 @@ import { LainnyaPage } from "./modules/bayi/pages/LainnyaPage";
 const MpasiPage = React.lazy(() => import("./modules/bayi/pages/MpasiPage"));
 const ResepPage = React.lazy(() => import("./modules/bayi/pages/ResepPage"));
 const AsistenPage = React.lazy(() => import("./modules/bayi/pages/AsistenPage"));
+const BantuanPage = React.lazy(() => import("./modules/bantuan/BantuanPage"));
+const ArtikelPage = React.lazy(() => import("./modules/bantuan/ArtikelPage"));
 const PratinjauGerakanPage = React.lazy(() => import("./modules/bayi/pages/PratinjauGerakanPage"));
 import { MomenPage } from "./modules/bayi/pages/MomenPage";
 import { AlihkanDenganQuery } from "./modules/bayi/pages/AlihkanDenganQuery";
@@ -69,6 +71,8 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<LauncherPage />} />
       <Route path="/pengaturan" element={<GlobalSettingsPage />} />
+      <Route path="/bantuan" element={FEATURES.bantuan ? <React.Suspense fallback={null}><BantuanPage /></React.Suspense> : <Navigate to="/" replace />} />
+      <Route path="/bantuan/:id" element={FEATURES.bantuan ? <React.Suspense fallback={null}><ArtikelPage /></React.Suspense> : <Navigate to="/" replace />} />
       <Route path="/keuangan-keluarga/*" element={<KeuanganModule />} />
 
       {/* Bayi Module Routes */}
