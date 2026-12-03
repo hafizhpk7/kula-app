@@ -1,11 +1,15 @@
-import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { format } from "date-fns";
 import { AlertCircle, CalendarClock, ChevronRight, ClipboardCheck, Puzzle, Ruler, Smile } from "lucide-react";
 import { PaymentMode, Profile, ScheduleRow } from "../../../types";
 import { formatIndonesianDate } from "../../../utils/dates";
 import { calculateCostSummary, formatRupiah } from "../../../utils/calc";
 import { KuraBerenang } from "../../../components/common/LautKura";
+import { PemanduKura } from "../../../components/common/PemanduKura";
+import { Tur } from "../../tur/Tur";
+import { langkahTurBayi } from "../../tur/langkahBayi";
+import { bacaStatusTur, simpanStatusTur } from "../../tur/penanda";
 import { GridFitur, UbinFitur } from "../../../components/common/UbinFitur";
 import { FEATURES } from "../../../config/features";
 import { PWABanner } from "../components/PWABanner";
@@ -41,6 +45,22 @@ const IKON_BUTIR: Record<ButirHariIni["jenis"], React.ElementType> = {
 /** Beranda Bayi (SKEMA-REVISI.md 2.1): kartu anak, Hari ini, grid ubin, dua kartu ringkas. */
 export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKembang, readOnly, onTandaiImunisasi, onBuka, sekarang }) => {
   const now = sekarang ?? new Date();
+  const [params, setParams] = useSearchParams();
+  const [turBuka, setTurBuka] = useState(false);
+  const [statusTur, setStatusTur] = useState(() => (FEATURES.tur ? bacaStatusTur("bayi") : "selesai"));
+  // Ulangi tur dari Bantuan: #/bayi/beranda?tur=1
+  useEffect(() => {
+    if (!FEATURES.tur || params.get("tur") !== "1") return;
+    setTurBuka(true);
+    const next = new URLSearchParams(params);
+    next.delete("tur");
+    setParams(next, { replace: true });
+  }, [params, setParams]);
+  const tutupTur = (alasan: "selesai" | "lewati") => {
+    simpanStatusTur("bayi", alasan);
+    setStatusTur(alasan);
+    setTurBuka(false);
+  };
   const hariKunci = format(now, "yyyy-MM-dd");
 
   const umur = umurKronologis(profile.tanggalLahir, now);
@@ -79,6 +99,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
 
       {/* Kartu anak */}
       <section
+        data-tur="anak"
         className="bg-mod-bayi-tint rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center gap-4"
         aria-labelledby="beranda-anak"
       >
@@ -99,8 +120,30 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
         </div>
       </section>
 
+      {FEATURES.tur && statusTur === null && !turBuka && (
+        <section className={`${kartu} space-y-3`} aria-labelledby="beranda-ajakan-tur">
+          <h2 id="beranda-ajakan-tur" className="sr-only">
+            Tur Bayi
+          </h2>
+          <PemanduKura>Mau saya tunjukkan isi modul Bayi? Lima langkah, sekitar satu menit.</PemanduKura>
+          <div className="flex items-center gap-2">
+            <button type="button" className={`${tombolUtama} flex-1 sm:flex-none`} onClick={() => setTurBuka(true)}>
+              Mulai tur
+            </button>
+            <button
+              type="button"
+              className="min-h-[44px] px-4 rounded-full text-[14px] font-semibold text-text-2 hover:text-text cursor-pointer"
+              onClick={() => tutupTur("lewati")}
+            >
+              Nanti saja
+            </button>
+          </div>
+          {FEATURES.bantuan && <p className="text-[13px] text-text-2">Bisa diulang kapan saja dari Lainnya, lalu Bantuan.</p>}
+        </section>
+      )}
+
       {/* Hari ini */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="beranda-hari-ini">
+      <section data-tur="hari-ini" className={`${kartu} space-y-3`} aria-labelledby="beranda-hari-ini">
         <h2 id="beranda-hari-ini" className="font-display text-[16px] text-text">
           Hari ini
         </h2>
@@ -138,6 +181,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
       </section>
 
       {/* Grid ubin */}
+      <div data-tur="ubin">
       <GridFitur judul="Fitur Bayi">
         {ubinBeranda({ tumbuhKembang, mpasi: FEATURES.mpasi, resep: FEATURES.resep }).map((f) => (
           <UbinFitur
@@ -153,9 +197,10 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
           />
         ))}
       </GridFitur>
+      </div>
 
       {/* Kartu ringkas (RV3) */}
-      <div className="grid grid-cols-2 gap-3">
+      <div data-tur="ringkas" className="grid grid-cols-2 gap-3">
         <Link to={jalurImunisasi} className={`${kartu} !p-4 space-y-2 hover:border-border-strong transition`}>
           <span className="block text-[13px] font-medium text-text-2">Imunisasi</span>
           <span className="block text-[18px] font-semibold text-text font-tabular">
@@ -174,6 +219,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
         </Link>
         {tumbuhKembang ? <KartuMomenTerakhir profile={profile} /> : <KartuBiaya profile={profile} paymentMode={paymentMode} />}
       </div>
+      {turBuka && <Tur langkah={langkahTurBayi({ tumbuhKembang, bantuan: FEATURES.bantuan })} onTutup={tutupTur} />}
     </div>
   );
 };
