@@ -3,6 +3,8 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ChevronRight, Search, X } from "lucide-react";
 import { AppShell } from "../../shell/components/AppShell";
 import { PageHeader } from "../../components/common/PageHeader";
+import { PemanduKura } from "../../components/common/PemanduKura";
+import { FEATURES } from "../../config/features";
 import { EmptyState } from "../../components/common/EmptyState";
 import { WARNA } from "../../components/common/UbinFitur";
 import { NAMA_MODUL, artikelTersedia, cariPanduan, type Artikel, type BenderaBantuan, type ModulBantuan } from "./artikel";
@@ -83,6 +85,21 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
           {mencari ? (hasil.length > 0 ? `${hasil.length} panduan ditemukan` : "Tidak ada panduan yang cocok") : ""}
         </p>
       </div>
+
+      {!mencari && FEATURES.tur && bendera.revisiBayi && (
+        <section aria-labelledby="bantuan-tur" className={`${kartu} p-5 space-y-3`}>
+          <h2 id="bantuan-tur" className="font-display text-[16px] text-text">
+            Tur singkat
+          </h2>
+          <PemanduKura>Lupa letak sesuatu? Saya antar lagi, lima langkah.</PemanduKura>
+          <Link
+            to="/bayi/beranda?tur=1"
+            className="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold hover:brightness-95 transition"
+          >
+            Ulangi tur Bayi
+          </Link>
+        </section>
+      )}
 
       {mencari && hasil.length === 0 ? (
         <>

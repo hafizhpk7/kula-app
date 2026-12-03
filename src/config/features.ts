@@ -30,6 +30,7 @@
  * - `androidPendamping`: Keuangan v2, jalur app pendamping Android yang membaca notifikasi transaksi dari penyedia yang diizinkan (NA1/NA2,
  *   docs/keuangan/ANDROID-PENDAMPING.md). Hanya berpengaruh di app Capacitor Android; di web tidak melakukan apa pun. Butuh `drafTransaksi`.
  * - `bantuan`: pusat Bantuan (`/bantuan`): panduan memakai layar yang ada, dengan pencarian. Panduan untuk fitur yang flag-nya mati tidak ditampilkan.
+ * - `tur`: tur pengguna baru di Beranda Bayi (kartu ajakan Kura dan tur 5 langkah). Hanya tampil bila `revisiBayi` menyala. Penanda selesai disimpan di perangkat.
  * - `fotoMomen`: foto di Momen (R3b, D4; docs/fitur/USULAN-R3B.md). Butuh rules dan indeks R3b sudah di-deploy.
  */
 export const FEATURES = {
@@ -49,5 +50,6 @@ export const FEATURES = {
   biayaAnak: import.meta.env.VITE_FEATURE_BIAYA_ANAK === "true",
   fotoStruk: import.meta.env.VITE_FEATURE_FOTO_STRUK === "true",
   androidPendamping: import.meta.env.VITE_FEATURE_ANDROID_PENDAMPING === "true",
-  bantuan: import.meta.env.VITE_FEATURE_BANTUAN === "true"
+  bantuan: import.meta.env.VITE_FEATURE_BANTUAN === "true",
+  tur: import.meta.env.VITE_FEATURE_TUR === "true"
 } as const;
