@@ -28,6 +28,7 @@ import {
 } from "../utils/calculations";
 import { addMonths, formatDayHeader, monthKeyOf } from "../utils/dates";
 import { PageHeader } from "../../../components/common/PageHeader";
+import { TurKeuangan } from "../../tur/TurKeuangan";
 import { Lipat } from "../../../components/common/Lipat";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
@@ -404,6 +405,7 @@ export const RingkasanPage: React.FC = () => {
   return (
     <div className="space-y-4">
       {header}
+      <TurKeuangan />
 
       {config.includeVaccineCosts && pendingClaims.count > 0 && (
         <div className="p-3.5 bg-info-tint/60 border border-info/30 rounded-card flex items-center justify-between gap-3 text-text">

@@ -5,6 +5,8 @@ import type { LangkahTur } from "./langkahBayi";
 
 interface Props {
   langkah: LangkahTur[];
+  /** Warna modul untuk tombol dan penanda langkah. */
+  aksen?: "bayi" | "uang";
   /** Dipanggil sekali: "selesai" di langkah terakhir, "lewati" lewat Lewati tur atau Esc. */
   onTutup: (alasan: "selesai" | "lewati") => void;
 }
@@ -29,7 +31,8 @@ function cariTarget(selektor?: string): HTMLElement | null {
  * Fokus masuk ke kartu, Tab berputar di dalam kartu, halaman di belakang inert, Esc atau "Lewati tur" menutup,
  * dan fokus kembali ke elemen sebelumnya. Tidak menulis data apa pun; penanda selesai diurus pemanggil.
  */
-export const Tur: React.FC<Props> = ({ langkah, onTutup }) => {
+export const Tur: React.FC<Props> = ({ langkah, onTutup, aksen = "bayi" }) => {
+  const warna = aksen === "uang" ? { titik: "bg-mod-uang", tombol: "bg-mod-uang text-mod-uang-fg" } : { titik: "bg-mod-bayi", tombol: "bg-mod-bayi text-mod-bayi-fg" };
   const [i, setI] = useState(0);
   const [kotak, setKotak] = useState<DOMRect | null>(null);
   const kartuRef = useRef<HTMLDivElement>(null);
@@ -137,7 +140,7 @@ export const Tur: React.FC<Props> = ({ langkah, onTutup }) => {
           </p>
           <span aria-hidden="true" className="flex items-center gap-1.5">
             {langkah.map((l, n) => (
-              <span key={l.id} className={`h-2 rounded-full ${n === i ? "w-5 bg-mod-bayi" : "w-2 bg-border-strong"}`} />
+              <span key={l.id} className={`h-2 rounded-full ${n === i ? `w-5 ${warna.titik}` : "w-2 bg-border-strong"}`} />
             ))}
           </span>
         </div>
@@ -159,7 +162,7 @@ export const Tur: React.FC<Props> = ({ langkah, onTutup }) => {
           <button
             type="button"
             onClick={() => (terakhir ? onTutup("selesai") : setI(i + 1))}
-            className={`${tombol} bg-mod-bayi text-mod-bayi-fg hover:brightness-95`}
+            className={`${tombol} ${warna.tombol} hover:brightness-95`}
           >
             {terakhir ? "Selesai" : "Lanjut"}
           </button>

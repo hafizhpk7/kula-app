@@ -2,7 +2,7 @@
  * Penanda tur per perangkat, di localStorage. Satu-satunya data yang ditulis tur.
  * Semua akses dibungkus try/catch: penyimpanan bisa diblokir (jendela pribadi, data situs dihapus).
  */
-export type IdTur = "bayi";
+export type IdTur = "bayi" | "keuangan";
 export type StatusTur = "selesai" | "lewati";
 
 const kunci = (id: IdTur) => `kula_tur_v1_${id}`;
