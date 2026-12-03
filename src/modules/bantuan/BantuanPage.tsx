@@ -3,6 +3,8 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ChevronRight, Search, X } from "lucide-react";
 import { AppShell } from "../../shell/components/AppShell";
 import { PageHeader } from "../../components/common/PageHeader";
+import { CATATAN } from "../rilis/catatan";
+import { formatIndonesianDate } from "../../utils/dates";
 import { PemanduKura } from "../../components/common/PemanduKura";
 import { FEATURES } from "../../config/features";
 import { EmptyState } from "../../components/common/EmptyState";
@@ -143,6 +145,18 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
             </section>
           );
         })
+      )}
+
+      {!mencari && FEATURES.catatanRilis && (
+        <Link to="/pembaruan" className={`${kartu} flex items-center gap-3 px-4 py-3 min-h-[56px] hover:bg-surface-sunken transition`}>
+          <span className="flex-1 min-w-0">
+            <span className="block text-[15px] font-semibold text-text">Riwayat pembaruan</span>
+            <span className="block text-[12px] text-text-2">
+              Terakhir: Kula {CATATAN[0].versi}, {formatIndonesianDate(CATATAN[0].tanggal, "d MMM yyyy")}
+            </span>
+          </span>
+          <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
+        </Link>
       )}
 
       <p className="text-center text-[13px] text-text-2">Panduan ada di dalam aplikasi, jadi tetap bisa dibuka tanpa internet.</p>
