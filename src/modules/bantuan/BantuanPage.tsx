@@ -86,18 +86,28 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
         </p>
       </div>
 
-      {!mencari && FEATURES.tur && bendera.revisiBayi && (
+      {!mencari && FEATURES.tur && (
         <section aria-labelledby="bantuan-tur" className={`${kartu} p-5 space-y-3`}>
           <h2 id="bantuan-tur" className="font-display text-[16px] text-text">
             Tur singkat
           </h2>
-          <PemanduKura>Lupa letak sesuatu? Saya antar lagi, lima langkah.</PemanduKura>
-          <Link
-            to="/bayi/beranda?tur=1"
-            className="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold hover:brightness-95 transition"
-          >
-            Ulangi tur Bayi
-          </Link>
+          <PemanduKura>Lupa letak sesuatu? Saya antar lagi, lima langkah per modul.</PemanduKura>
+          <div className="flex flex-wrap gap-2">
+            {bendera.revisiBayi && (
+              <Link
+                to="/bayi/beranda?tur=1"
+                className="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold hover:brightness-95 transition"
+              >
+                Ulangi tur Bayi
+              </Link>
+            )}
+            <Link
+              to="/keuangan-keluarga/ringkasan?tur=1"
+              className="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full border border-border-strong text-text text-[14px] font-semibold hover:bg-surface-sunken transition"
+            >
+              Ulangi tur Keuangan
+            </Link>
+          </div>
         </section>
       )}
 
