@@ -33,6 +33,7 @@ const ResepPage = React.lazy(() => import("./modules/bayi/pages/ResepPage"));
 const AsistenPage = React.lazy(() => import("./modules/bayi/pages/AsistenPage"));
 const BantuanPage = React.lazy(() => import("./modules/bantuan/BantuanPage"));
 const ArtikelPage = React.lazy(() => import("./modules/bantuan/ArtikelPage"));
+const RiwayatPage = React.lazy(() => import("./modules/rilis/RiwayatPage"));
 const PratinjauGerakanPage = React.lazy(() => import("./modules/bayi/pages/PratinjauGerakanPage"));
 import { MomenPage } from "./modules/bayi/pages/MomenPage";
 import { AlihkanDenganQuery } from "./modules/bayi/pages/AlihkanDenganQuery";
@@ -44,6 +45,7 @@ import { FamilyPage } from "./shell/family/pages/FamilyPage";
 import { JoinPage as JoinFamilyPage } from "./shell/family/pages/JoinPage";
 import { PerayaanLayer } from "./components/common/Perayaan";
 import { PushSync } from "./modules/push/PushSync";
+import { PengingatRilis } from "./modules/rilis/PengingatRilis";
 
 function AppRoutes() {
   const { user, loading: authLoading, isGuest } = useAuth();
@@ -68,10 +70,12 @@ function AppRoutes() {
   return (
     <>
     {FEATURES.pushNotif && user && <PushSync />}
+    {FEATURES.catatanRilis && <PengingatRilis />}
     <Routes>
       <Route path="/" element={<LauncherPage />} />
       <Route path="/pengaturan" element={<GlobalSettingsPage />} />
       <Route path="/bantuan" element={FEATURES.bantuan ? <React.Suspense fallback={null}><BantuanPage /></React.Suspense> : <Navigate to="/" replace />} />
+      <Route path="/pembaruan" element={FEATURES.catatanRilis ? <React.Suspense fallback={null}><RiwayatPage /></React.Suspense> : <Navigate to="/" replace />} />
       <Route path="/bantuan/:id" element={FEATURES.bantuan ? <React.Suspense fallback={null}><ArtikelPage /></React.Suspense> : <Navigate to="/" replace />} />
       <Route path="/keuangan-keluarga/*" element={<KeuanganModule />} />
 
