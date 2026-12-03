@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, HelpCircle, Settings } from "lucide-react";
+import { ChevronRight, HelpCircle, LifeBuoy, Settings } from "lucide-react";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { GridFitur, UbinFitur } from "../../../components/common/UbinFitur";
@@ -45,6 +45,16 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
           </span>
           <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
+        {FEATURES.bantuan && (
+          <Link to="/bantuan" state={{ dari: "lainnya" }} className={baris}>
+            <LifeBuoy className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
+            <span className="flex-1 min-w-0">
+              <span className="block text-[15px] font-semibold text-text">Bantuan</span>
+              <span className="block text-[12px] text-text-2">Panduan memakai Bayi dan Keuangan</span>
+            </span>
+            <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
+          </Link>
+        )}
         <button type="button" className={baris} onClick={() => setBantuan(true)}>
           <HelpCircle className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
           <span className="flex-1 min-w-0">

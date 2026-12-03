@@ -1,10 +1,11 @@
 import React, { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AlertTriangle, CalendarClock, Check, ChevronRight, Plus, Sparkles } from "lucide-react";
+import { AlertTriangle, CalendarClock, Check, ChevronRight, LifeBuoy, Plus, Sparkles } from "lucide-react";
 import { ShellHeader } from "../components/ShellHeader";
 import { MODULE_REGISTRY } from "../../modules/registry";
 import { useAuth } from "../../context/AuthContext";
 import { PAGE_CONTAINER } from "../../config/layout";
+import { FEATURES } from "../../config/features";
 import { getAccountName } from "../../utils/loginIdentity";
 import { KuraBerenang, Ombak } from "../../components/common/LautKura";
 import { useBayi } from "../../modules/bayi/context/BayiContext";
@@ -190,6 +191,18 @@ export const LauncherPage: React.FC = () => {
           <div className="bg-foam rounded-[28px] divide-y divide-border overflow-hidden" style={{ boxShadow: "var(--shadow-float)" }}>
             {aktif.map((m) => barisModul(m))}
             {segera.map((m) => barisModul(m, true))}
+            {FEATURES.bantuan && (
+              <Link to="/bantuan" className="flex items-center gap-3 px-4 py-3 min-h-[72px] hover:bg-sky/40 transition cursor-pointer">
+                <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 bg-sea-1 text-foam">
+                  <LifeBuoy className="w-6 h-6" strokeWidth={2.2} aria-hidden="true" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h2 className="font-display text-[18px] leading-tight text-sky-ink">Bantuan</h2>
+                  <p className="text-[13px] text-sky-ink-2 leading-snug mt-0.5 truncate">Panduan memakai Bayi dan Keuangan</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-sky-ink-2 shrink-0" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </main>
