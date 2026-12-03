@@ -48,8 +48,8 @@ export function bangunJadwal({ pengingat, pengaturan, sekarang, tzMenit }: Masuk
 }
 
 /** Sidik jari jadwal + setelan, untuk menyinkronkan hanya bila berubah (hemat tulis D1). Bukan keamanan. */
-export function sidikJadwal(j: ButirJadwal[], p: PengaturanPush, tzMenit: number): string {
-  const s = JSON.stringify([j, p.tenangMulai, p.tenangSelesai, tzMenit]);
+export function sidikJadwal(j: ButirJadwal[], p: PengaturanPush, tzMenit: number, versiApp = ""): string {
+  const s = JSON.stringify([j, p.tenangMulai, p.tenangSelesai, tzMenit, p.kabarFiturBaru, p.kabarFiturBaru ? versiApp : ""]);
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
   return String(h >>> 0);

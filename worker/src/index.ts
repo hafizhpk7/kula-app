@@ -1,6 +1,6 @@
 import { bytesKeB64url, hex } from "./base64";
 import { URL_JWKS, verifikasiTokenFirebase } from "./firebase";
-import { berhenti, daftar, Deps, jalankanCron } from "./layanan";
+import { bacaKabar, berhenti, daftar, Deps, jalankanCron, umumkanKabar } from "./layanan";
 import { PenyimpananD1 } from "./penyimpanan";
 import { Env } from "./tipe";
 import { KunciVapid } from "./vapid";
@@ -36,7 +36,7 @@ function cors(req: Request, env: Env): Record<string, string> {
   const asal = req.headers.get("Origin");
   const boleh = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean);
   if (!asal || !boleh.includes(asal)) return {};
-  return { "Access-Control-Allow-Origin": asal, "Access-Control-Allow-Methods": "POST, DELETE, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" };
+  return { "Access-Control-Allow-Origin": asal, "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" };
 }
 
 function depsDari(env: Env): Deps {
@@ -57,6 +57,30 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return jawab(h["Access-Control-Allow-Origin"] ? 204 : 403);
     if (url.pathname === "/sehat") return jawab(200, { ok: true });
+    if (url.pathname === "/kabar" && (req.method === "GET" || req.method === "POST")) {
+      const dk = { penyimpanan: new PenyimpananD1(env.DB), sekarangMenit: () => Math.floor(Date.now() / 60000), adminToken: env.ADMIN_TOKEN };
+      try {
+        if (req.method === "GET") {
+          const b = await bacaKabar(dk);
+          return new Response(JSON.stringify(b.body), { status: b.status, headers: { ...h, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
+        }
+        // Pengumuman datang dari terminal pemilik (curl), bukan dari browser: tanpa Origin
+        if (req.headers.get("Origin")) return jawab(403, { galat: "asal tidak diizinkan" });
+        const auth2 = req.headers.get("Authorization") ?? "";
+        const teks = await req.text();
+        if (teks.length > 1024) return jawab(413, { galat: "terlalu besar" });
+        let isi2: unknown = null;
+        try {
+          isi2 = teks ? JSON.parse(teks) : null;
+        } catch {
+          return jawab(400, { galat: "isi tidak sah" });
+        }
+        const b = await umumkanKabar(auth2.startsWith("Bearer ") ? auth2.slice(7) : null, isi2, dk);
+        return jawab(b.status, b.body);
+      } catch {
+        return jawab(503, { galat: "layanan sedang tidak tersedia" });
+      }
+    }
     if (url.pathname !== "/daftar" || (req.method !== "POST" && req.method !== "DELETE")) return jawab(404);
     // Panggilan lintas-asal dari asal yang tidak dikenal ditolak (token tetap wajib)
     if (req.headers.get("Origin") && !h["Access-Control-Allow-Origin"]) return jawab(403, { galat: "asal tidak diizinkan" });

@@ -4,7 +4,9 @@ import { PUSH_WORKER_URL, VAPID_PUBLIC_KEY, pushDiaktifkan } from "./konfig";
 import { bacaPengaturanPush, PengaturanPush, simpanPengaturanPush } from "./pengaturan";
 import { pushDidukung } from "./platform";
 import { bacaSemuaPengingat, hapusSemuaPengingat } from "./sumber";
-import { tulisRingkasanLokal, hapusRingkasanLokal } from "./ringkasanLokal";
+import { tulisRingkasanLokal, hapusRingkasanLokal, tulisKabarLokal } from "./ringkasanLokal";
+import { FEATURES } from "../../config/features";
+import { VERSI_SEKARANG } from "../rilis/catatan";
 
 const KUNCI_SINKRON = "kula-push-sinkron";
 /** Sinkron paling cepat sekali per 6 jam bila jadwal tidak berubah. */
@@ -50,11 +52,14 @@ export async function sinkron(paksa = false, sekarang = new Date()): Promise<boo
     const pengingat = bacaSemuaPengingat();
     // Ringkasan lokal untuk service worker (teks umum per jenis, disusun di perangkat); tidak pernah dikirim ke server
     await tulisRingkasanLokal(pengingat.filter((e) => p.jenis[e.jenis]));
+    // Kabar fitur baru: opsional dan mati bawaan. Service worker menanyakan versi terbaru ke Worker; yang disimpan di sini hanya penanda.
+    const kabar = FEATURES.kabarFitur && p.kabarFiturBaru;
+    await tulisKabarLokal({ aktif: kabar, url: PUSH_WORKER_URL, dilihat: VERSI_SEKARANG });
     const jadwal = bangunJadwal({ pengingat, pengaturan: p, sekarang, tzMenit: tz() });
-    const sidik = sidikJadwal(jadwal, p, tz());
+    const sidik = sidikJadwal(jadwal, { ...p, kabarFiturBaru: kabar }, tz(), VERSI_SEKARANG);
     const terakhir = JSON.parse(localStorage.getItem(KUNCI_SINKRON) ?? "null") as { sidik: string; waktu: number } | null;
     if (!paksa && terakhir && terakhir.sidik === sidik && sekarang.getTime() - terakhir.waktu < JEDA_MS) return true;
-    const ok = await panggil("POST", { endpoint: sub.endpoint, tz: tz(), tenang: [p.tenangMulai, p.tenangSelesai], jadwal });
+    const ok = await panggil("POST", { endpoint: sub.endpoint, tz: tz(), tenang: [p.tenangMulai, p.tenangSelesai], jadwal, ...(kabar ? { kabar: true, versiApp: VERSI_SEKARANG } : {}) });
     if (ok) localStorage.setItem(KUNCI_SINKRON, JSON.stringify({ sidik, waktu: sekarang.getTime() }));
     return ok;
   } catch {

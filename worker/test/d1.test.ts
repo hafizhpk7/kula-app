@@ -16,8 +16,10 @@ beforeAll(async () => {
   proxy = await getPlatformProxy<{ DB: D1Database }>({ configPath: "worker/wrangler.toml", persist: false });
   db = proxy.env.DB;
   // Satu pernyataan per exec (D1 lokal tidak menerima banyak pernyataan sekaligus lewat exec bila ada komentar)
-  const sql = readFileSync("worker/migrations/0001_init.sql", "utf8").replace(/--.*$/gm, "");
-  for (const st of sql.split(";").map((s) => s.trim()).filter(Boolean)) await db.prepare(st).run();
+  for (const berkas of ["0001_init.sql", "0002_kabar.sql"]) {
+    const sql = readFileSync(`worker/migrations/${berkas}`, "utf8").replace(/--.*$/gm, "");
+    for (const st of sql.split(";").map((s) => s.trim()).filter(Boolean)) await db.prepare(st).run();
+  }
   p = new PenyimpananD1(db);
 }, 60000);
 afterAll(async () => {
@@ -26,14 +28,14 @@ afterAll(async () => {
 
 describe("PenyimpananD1 (D1 lokal)", () => {
   it("ganti, hitung, cek, hapus, dan batas akun", async () => {
-    await p.gantiLangganan({ id: "a", uid_hash: "u1", endpoint: EP(1), tz_menit: 420, tenang_mulai: 1260, tenang_selesai: 360, dibuat: NOW }, [{ jenis: "imunisasi", kirimPada: NOW - 5 }, { jenis: "tagihan", kirimPada: NOW - 9 }]);
-    await p.gantiLangganan({ id: "b", uid_hash: "u1", endpoint: EP(2), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW }, [{ jenis: "kpsp", kirimPada: NOW + 100 }]);
+    await p.gantiLangganan({ id: "a", uid_hash: "u1", endpoint: EP(1), tz_menit: 420, tenang_mulai: 1260, tenang_selesai: 360, dibuat: NOW, kabar: false }, [{ jenis: "imunisasi", kirimPada: NOW - 5 }, { jenis: "tagihan", kirimPada: NOW - 9 }]);
+    await p.gantiLangganan({ id: "b", uid_hash: "u1", endpoint: EP(2), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: false }, [{ jenis: "kpsp", kirimPada: NOW + 100 }]);
     expect(await p.jumlahLangganan()).toBe(2);
     expect(await p.jumlahPerUid("u1")).toBe(2);
     expect(await p.adaLangganan("a")).toBe(true);
     expect(await p.adaLangganan("zzz")).toBe(false);
     // mengganti jadwal tidak menggandakan
-    await p.gantiLangganan({ id: "b", uid_hash: "u1", endpoint: EP(2), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW }, [{ jenis: "kpsp", kirimPada: NOW + 200 }]);
+    await p.gantiLangganan({ id: "b", uid_hash: "u1", endpoint: EP(2), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: false }, [{ jenis: "kpsp", kirimPada: NOW + 200 }]);
     const n = await db.prepare("SELECT COUNT(*) AS n FROM jadwal WHERE langganan_id='b'").first<{ n: number }>();
     expect(n!.n).toBe(1);
     expect(await p.hapusLangganan("b", "orang-lain")).toBe(false);
@@ -46,7 +48,7 @@ describe("PenyimpananD1 (D1 lokal)", () => {
     expect(due.map((x) => x.id)).toEqual(["a"]);
     await p.selesaiKirim("a", NOW);
     expect((await p.ambilJatuhTempo(NOW - 720, NOW, 30)).length).toBe(0);
-    await p.gantiLangganan({ id: "c", uid_hash: "u2", endpoint: EP(3), tz_menit: 0, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW }, [{ jenis: "kpsp", kirimPada: NOW - 800 }, { jenis: "kpsp", kirimPada: NOW - 1 }]);
+    await p.gantiLangganan({ id: "c", uid_hash: "u2", endpoint: EP(3), tz_menit: 0, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: false }, [{ jenis: "kpsp", kirimPada: NOW - 800 }, { jenis: "kpsp", kirimPada: NOW - 1 }]);
     await p.buangKedaluwarsa(NOW - 720);
     const sisa = await db.prepare("SELECT kirim_pada FROM jadwal WHERE langganan_id='c'").all<{ kirim_pada: number }>();
     expect(sisa.results.map((r) => r.kirim_pada)).toEqual([NOW - 1]);
@@ -57,7 +59,7 @@ describe("PenyimpananD1 (D1 lokal)", () => {
     expect((await db.prepare("SELECT COUNT(*) AS n FROM jadwal WHERE langganan_id='c'").first<{ n: number }>())!.n).toBe(0);
     await p.hapusLanggananOtomatis("a");
     expect(await p.jumlahLangganan()).toBe(0);
-    await p.gantiLangganan({ id: "d", uid_hash: "u9", endpoint: EP(4), tz_menit: 0, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW }, []);
+    await p.gantiLangganan({ id: "d", uid_hash: "u9", endpoint: EP(4), tz_menit: 0, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: false }, []);
     expect(await p.hapusSemuaUid("u9")).toBe(1);
   });
 
@@ -79,3 +81,19 @@ describe("PenyimpananD1 (D1 lokal)", () => {
     expect((await db.prepare("SELECT COUNT(*) AS n FROM jadwal").first<{ n: number }>())!.n).toBe(0);
   });
 });
+
+describe("PenyimpananD1: kabar fitur baru (D1 lokal)", () => {
+  it("versi, tertunda per versi, dan penandaan", async () => {
+    await p.gantiLangganan({ id: "kb1", uid_hash: "uk", endpoint: EP(71), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: true }, []);
+    await p.gantiLangganan({ id: "kb2", uid_hash: "uk", endpoint: EP(72), tz_menit: 420, tenang_mulai: 0, tenang_selesai: 0, dibuat: NOW, kabar: false }, []);
+    expect(await p.versiKabar()).toBeNull();
+    await p.simpanVersiKabar("1.1", NOW);
+    await p.simpanVersiKabar("1.2", NOW);
+    expect(await p.versiKabar()).toBe("1.2");
+    expect((await p.ambilKabarTertunda("1.2", 10)).map((l) => l.id)).toEqual(["kb1"]);
+    await p.tandaiKabar("kb1", "1.2");
+    expect(await p.ambilKabarTertunda("1.2", 10)).toEqual([]);
+    expect((await p.ambilKabarTertunda("1.3", 10)).map((l) => l.id)).toEqual(["kb1"]);
+  });
+});
+

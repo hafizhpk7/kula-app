@@ -3,13 +3,15 @@ import { Jenis, Langganan, Penyimpanan } from "../src/tipe";
 /** Penyimpanan dalam memori untuk tes; perilakunya meniru PenyimpananD1. */
 export class Memori implements Penyimpanan {
   langganan = new Map<string, Langganan & { dibuat: number }>();
+  versi: string | null = null;
+  terakhir = new Map<string, string>();
   jadwal: { id: string; jenis: Jenis; kirimPada: number }[] = [];
   async jumlahLangganan() { return this.langganan.size; }
   async jumlahPerUid(u: string) { return [...this.langganan.values()].filter((l) => l.uid_hash === u).length; }
   async adaLangganan(id: string) { return this.langganan.has(id); }
-  async gantiLangganan(l: Omit<Langganan, "gagal"> & { dibuat: number }, j: { jenis: Jenis; kirimPada: number }[]) {
+  async gantiLangganan(l: Omit<Langganan, "gagal" | "kabar"> & { dibuat: number; kabar: boolean }, j: { jenis: Jenis; kirimPada: number }[]) {
     this.jadwal = this.jadwal.filter((x) => x.id !== l.id);
-    this.langganan.set(l.id, { ...l, gagal: 0 });
+    this.langganan.set(l.id, { ...l, kabar: l.kabar ? 1 : 0, gagal: 0 });
     for (const x of j) if (!this.jadwal.some((y) => y.id === l.id && y.jenis === x.jenis && y.kirimPada === x.kirimPada)) this.jadwal.push({ id: l.id, ...x });
   }
   async hapusLangganan(id: string, u: string) {
@@ -39,4 +41,10 @@ export class Memori implements Penyimpanan {
     l.gagal++;
     if (l.gagal >= batas) await this.hapusLanggananOtomatis(id);
   }
+  async versiKabar() { return this.versi; }
+  async simpanVersiKabar(v: string) { this.versi = v; }
+  async ambilKabarTertunda(v: string, maks: number) {
+    return [...this.langganan.values()].filter((l) => l.kabar === 1 && this.terakhir.get(l.id) !== v).slice(0, maks);
+  }
+  async tandaiKabar(id: string, v: string) { this.terakhir.set(id, v); const l = this.langganan.get(id); if (l) l.gagal = 0; }
 }

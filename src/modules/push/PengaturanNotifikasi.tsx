@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BellRing, Share, SquarePlus, Smartphone } from "lucide-react";
 import { aktifkan, matikan, sinkron } from "./klien";
+import { FEATURES } from "../../config/features";
 import { pushDiaktifkan } from "./konfig";
 import { bacaPengaturanPush, NAMA_JENIS, PengaturanPush, SEMUA_JENIS_PUSH, simpanPengaturanPush } from "./pengaturan";
 import { adalahIOS, pushDidukung, terpasangSebagaiApp } from "./platform";
@@ -114,6 +115,27 @@ export const PengaturanNotifikasi: React.FC = () => {
               </label>
             ))}
           </fieldset>
+
+          {FEATURES.kabarFitur && (
+            <fieldset className="space-y-1 border-t border-border pt-4">
+              <legend className="text-[13px] font-medium text-text">Kabar dari Kula</legend>
+              <label className="flex items-start gap-3 min-h-[44px] py-1 text-[14px] text-text cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={p.kabarFiturBaru}
+                  onChange={(e) => ubah({ kabarFiturBaru: e.target.checked })}
+                  aria-describedby="ket-kabar-fitur"
+                  className="w-5 h-5 mt-0.5 shrink-0"
+                />
+                <span>
+                  <span className="block">Fitur baru</span>
+                  <span id="ket-kabar-fitur" className="block text-[12px] text-text-2">
+                    Satu notifikasi setiap kali Kula punya fitur baru. Ketuk untuk melihat apa yang berubah. Server hanya mencatat bahwa perangkat ini mau menerima kabar ini.
+                  </span>
+                </span>
+              </label>
+            </fieldset>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1">
