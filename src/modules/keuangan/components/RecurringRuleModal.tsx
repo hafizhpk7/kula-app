@@ -2,7 +2,7 @@ import { FEATURES } from "../../../config/features";
 import React, { useEffect, useRef, useState } from "react";
 import { useRadioGroup } from "../../../hooks/useRadioGroup";
 import { judulFormulir } from "../../../config/copy";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { RecurringFrequency, RecurringRule, TxType } from "../types";
 import { getActiveCategories, resolveCategoryName } from "../utils/categories";
@@ -166,12 +166,8 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
     >
       <form id="rule-form" onSubmit={handleSubmit} className="space-y-4">
         <h3 className="text-12 font-semibold uppercase tracking-wide text-text-2">Apa</h3>
-          <div className="space-y-1">
-            <label htmlFor="rule-name" className="text-13 font-medium text-text">
-              Nama / Keterangan Aturan
-            </label>
-            <input
-              id="rule-name"
+          <Field id="rule-name" label="Nama / Keterangan Aturan">
+            <Isian
               ref={nameInputRef}
               type="text"
               maxLength={100}
@@ -181,11 +177,8 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 setErrors(prev => ({ ...prev, name: undefined }));
               }}
               placeholder="Contoh: Gaji Bulanan, Sewa Rumah, Internet"
-              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
-                errors.name ? "border-danger" : "border-border hover:border-border-strong"
-              }`}
             />
-          </div>
+          </Field>
 
           <div className="space-y-1">
             <label className="text-13 font-medium text-text">Jenis transaksi</label>
@@ -223,16 +216,12 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
             </div>
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="rule-amount" className="text-13 font-medium text-text">
-              Nominal (Rp)
-            </label>
+          <Field id="rule-amount" label="Nominal (Rp)" galat={errors.amount}>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">
                 Rp
               </span>
-              <input
-                id="rule-amount"
+              <Isian
                 type="text"
                 inputMode="numeric"
                 value={amountStr}
@@ -242,100 +231,67 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   setErrors(prev => ({ ...prev, amount: undefined }));
                 }}
                 placeholder="Contoh: 50.000"
-                {...ariaField("rule-amount", errors.amount)}
-                className={`w-full pl-9 pr-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px] ${
-                  errors.amount ? "border-danger" : "border-border hover:border-border-strong"
-                }`}
+                className="pl-9"
               />
             </div>
-            <FieldError id="rule-amount">{errors.amount}</FieldError>
-          </div>
+          </Field>
 
-          <div className="space-y-1">
-            <label htmlFor="rule-category" className="text-13 font-medium text-text">
-              Kategori
-            </label>
-            <select
-              id="rule-category"
-              {...ariaField("rule-category", errors.categoryId)}
+          <Field id="rule-category" label="Kategori" galat={errors.categoryId}>
+            <Pilihan
               value={categoryId}
               onChange={(e) => {
                 setCategoryId(e.target.value);
                 setErrors(prev => ({ ...prev, categoryId: undefined }));
               }}
-              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
-                errors.categoryId ? "border-danger" : "border-border hover:border-border-strong"
-              }`}
             >
               <option value="" disabled>Pilih kategori</option>
               {activeCategories.map(cat => (
                 <option key={cat.id} value={cat.id}>{cat.name}</option>
               ))}
-            </select>
-            <FieldError id="rule-category">{errors.categoryId}</FieldError>
-          </div>
+            </Pilihan>
+          </Field>
 
-          <div className="space-y-1">
-            <label htmlFor="rule-wallet" className="text-13 font-medium text-text">
-              Dompet
-            </label>
-            <select
-              id="rule-wallet"
+          <Field id="rule-wallet" label="Dompet">
+            <Pilihan
               value={walletId}
               onChange={(e) => setWalletId(e.target.value)}
-              className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
             >
               {Object.values(config.wallets || {}).map(w => (
                 <option key={w.id} value={w.id}>{w.name}</option>
               ))}
-            </select>
-          </div>
+            </Pilihan>
+          </Field>
 
           <h3 className="text-12 font-semibold uppercase tracking-wide text-text-2 pt-1">Kapan</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <label htmlFor="rule-freq" className="text-13 font-medium text-text">
-                Frekuensi
-              </label>
-              <select
-                id="rule-freq"
+            <Field id="rule-freq" label="Frekuensi">
+              <Pilihan
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value as RecurringFrequency)}
-                className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
               >
                 <option value="daily">Setiap hari</option>
                 <option value="weekly">Setiap minggu</option>
                 <option value="monthly">Setiap bulan</option>
-              </select>
-            </div>
+              </Pilihan>
+            </Field>
 
             {frequency === "monthly" && (
-              <div className="space-y-1">
-                <label htmlFor="rule-dom" className="text-13 font-medium text-text">
-                  Tanggal setiap bulan (1-31)
-                </label>
-                <input
-                  id="rule-dom"
+              <Field id="rule-dom" label="Tanggal setiap bulan (1-31)">
+                <Isian
                   type="number"
                   min={1}
                   max={31}
                   value={dayOfMonth}
                   onChange={(e) => setDayOfMonth(parseInt(e.target.value, 10) || 1)}
-                  className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
                 />
-              </div>
+              </Field>
             )}
 
             {frequency === "weekly" && (
-              <div className="space-y-1">
-                <label htmlFor="rule-dow" className="text-13 font-medium text-text">
-                  Hari dalam seminggu
-                </label>
-                <select
-                  id="rule-dow"
+              <Field id="rule-dow" label="Hari dalam seminggu">
+                <Pilihan
                   value={dayOfWeek}
                   onChange={(e) => setDayOfWeek(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
                 >
                   <option value={1}>(1) Senin</option>
                   <option value={2}>(2) Selasa</option>
@@ -344,30 +300,21 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   <option value={5}>(5) Jumat</option>
                   <option value={6}>(6) Sabtu</option>
                   <option value={0}>(0) Minggu</option>
-                </select>
-              </div>
+                </Pilihan>
+              </Field>
             )}
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="rule-start" className="text-13 font-medium text-text">
-              Mulai Tanggal
-            </label>
-            <input
-              id="rule-start"
-              {...ariaField("rule-start", errors.startDate)}
+          <Field id="rule-start" label="Mulai Tanggal" galat={errors.startDate}>
+            <Isian
               type="date"
               value={startDate}
               onChange={(e) => {
                 setStartDate(e.target.value);
                 setErrors(prev => ({ ...prev, startDate: undefined }));
               }}
-              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
-                errors.startDate ? "border-danger" : "border-border hover:border-border-strong"
-              }`}
             />
-            <FieldError id="rule-start">{errors.startDate}</FieldError>
-          </div>
+          </Field>
 
           {bisaTagihan && (
             <div className="space-y-1.5">
