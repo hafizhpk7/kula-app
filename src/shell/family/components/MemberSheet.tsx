@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { useFamily } from "../context/FamilyContext";
 import { Member, Relation, Role, RELATIONS, RELATION_LABELS } from "../types";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface Props {
   member: Member | null;
@@ -10,7 +11,7 @@ interface Props {
   onRemove: (m: Member) => void;
 }
 
-const sel = "w-full px-3 py-2 bg-surface-sunken border border-border rounded-control text-[14px] min-h-[48px]";
+const sel = "w-full px-3 py-2 bg-surface-sunken border border-border rounded-control text-14 min-h-[48px]";
 
 /** Ubah hubungan/peran anggota, atau keluarkan. */
 export const MemberSheet: React.FC<Props> = ({ member, onClose, onRemove }) => {
@@ -34,23 +35,21 @@ export const MemberSheet: React.FC<Props> = ({ member, onClose, onRemove }) => {
       footer={
         member && (
           <div className="flex flex-col gap-2">
-            <button
-              type="button"
+            <Tombol ukuran="besar" penuh
               onClick={async () => {
                 await actions.setMemberRoleRelation(member.uid, { role: memberRole, relation: memberRelation });
                 onClose();
               }}
-              className="w-full rounded-full bg-primary text-primary-fg text-[15px] font-semibold min-h-[48px] cursor-pointer"
             >
               Simpan perubahan
-            </button>
+            </Tombol>
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onRemove(member);
               }}
-              className="w-full text-danger-text hover:bg-danger-tint rounded-full text-[14px] font-semibold transition cursor-pointer min-h-[44px]"
+              className="w-full text-danger-text hover:bg-danger-tint rounded-full text-14 font-semibold transition cursor-pointer min-h-[44px]"
             >
               Keluarkan anggota
             </button>
@@ -60,9 +59,9 @@ export const MemberSheet: React.FC<Props> = ({ member, onClose, onRemove }) => {
     >
       {member && (
         <div className="space-y-4">
-          <p className="text-[15px] text-text font-semibold">{member.displayName}</p>
+          <p className="text-15 text-text font-semibold">{member.displayName}</p>
           <div className="space-y-1">
-            <label htmlFor="member-relation" className="text-[12px] font-semibold text-text-2">
+            <label htmlFor="member-relation" className="text-12 font-semibold text-text-2">
               Hubungan
             </label>
             <select
@@ -79,7 +78,7 @@ export const MemberSheet: React.FC<Props> = ({ member, onClose, onRemove }) => {
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="member-role" className="text-[12px] font-semibold text-text-2">
+            <label htmlFor="member-role" className="text-12 font-semibold text-text-2">
               Peran
             </label>
             <select id="member-role" value={memberRole} onChange={(e) => setMemberRole(e.target.value as Role)} className={sel}>
