@@ -7,6 +7,7 @@ import { SEED_VACCINE_INFO } from "../../../data/seed";
 import { Profile, VaccineInfo } from "../../../types";
 import { CategoryTag, StatusBadge } from "../../../components/common/Badges";
 import { READING_MAX } from "../../../config/layout";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -108,7 +109,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
           description={searchQuery ? `Tidak ada hasil untuk "${searchQuery}".` : "Ubah kata kunci atau pilih kategori lain."}
         />
       ) : (
-        <ul className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+        <ul className={`${kelasKartu("tanpaPadding")} divide-y divide-border`}>
           {filteredVaccines.map((v: VaccineInfo) => {
             const schedules = scheduleByRef.get(v.id.toLowerCase()) || [];
             return (
