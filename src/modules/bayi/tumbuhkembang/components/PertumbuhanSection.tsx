@@ -21,9 +21,9 @@ interface Props {
 }
 
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 function ringkasUkuran(p: Pengukuran): string {
   const bagian: string[] = [];
@@ -62,17 +62,17 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
   return (
     <Kartu jarakIsi="4" aria-labelledby="tk-pertumbuhan">
       <div className="space-y-1">
-        <h2 id="tk-pertumbuhan" className="font-display text-[16px] text-text">
+        <h2 id="tk-pertumbuhan" className="font-display text-16 text-text">
           Pertumbuhan
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Catat berat, panjang atau tinggi, dan lingkar kepala. Posisinya dibandingkan dengan standar Permenkes dan WHO, sebagai gambaran, bukan diagnosis.
         </p>
       </div>
 
       {!profile.jenisKelamin && (
         <div className="rounded-control border border-border p-3 space-y-2">
-          <p className="text-[13px] text-text-2 leading-relaxed">Isi jenis kelamin di profil anak untuk melihat posisi dan grafiknya. Ukuran tetap bisa dicatat sekarang.</p>
+          <p className="text-13 text-text-2 leading-relaxed">Isi jenis kelamin di profil anak untuk melihat posisi dan grafiknya. Ukuran tetap bisa dicatat sekarang.</p>
           {!readOnly && (
             <button type="button" onClick={onBukaProfil} className={tombolSekunder}>
               Buka profil anak
@@ -93,27 +93,27 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
       {/* Posisi dari ukuran terbaru */}
       {terbaru && (
         <div className="space-y-3" aria-live="polite">
-          <h3 className="text-[14px] font-semibold text-text">Ukuran terakhir, {formatIndonesianDate(terbaru.tanggal, "d MMM yyyy")}</h3>
+          <h3 className="text-14 font-semibold text-text">Ukuran terakhir, {formatIndonesianDate(terbaru.tanggal, "d MMM yyyy")}</h3>
           <ul className="space-y-3">
             {hasilTerbaru.map((h) => {
               const b = barisHasil(h);
               const banding = h.status === "ok" ? bandingkanDenganSebelumnya(profile, h.indikator) : null;
               return (
                 <li key={h.indikator} className="rounded-control border border-border p-3 space-y-1.5">
-                  <p className="text-[13px] font-semibold text-text">{b.judul}</p>
-                  <p className="text-[15px] text-text">{b.nilaiTeks}</p>
-                  <p className="text-[14px] text-text-2">
+                  <p className="text-13 font-semibold text-text">{b.judul}</p>
+                  <p className="text-15 text-text">{b.nilaiTeks}</p>
+                  <p className="text-14 text-text-2">
                     {b.posisi}
                     {b.zTeks && <span className="font-tabular"> ({b.zTeks})</span>}
                   </p>
-                  {b.saran && <p className="text-[14px] text-text font-medium">{b.saran}</p>}
-                  {banding && <p className="text-[13px] text-text-2">{banding}</p>}
+                  {b.saran && <p className="text-14 text-text font-medium">{b.saran}</p>}
+                  {banding && <p className="text-13 text-text-2">{banding}</p>}
                   {b.catatan.map((c) => (
-                    <p key={c} className="text-[12px] text-text-2">
+                    <p key={c} className="text-12 text-text-2">
                       {c}
                     </p>
                   ))}
-                  <p className="text-[12px] text-text-2">{b.sumber}</p>
+                  <p className="text-12 text-text-2">{b.sumber}</p>
                 </li>
               );
             })}
@@ -132,7 +132,7 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
                 role="tab"
                 aria-selected={i === tabAktif}
                 onClick={() => setTab(i)}
-                className={`min-h-[44px] px-4 rounded-full border text-[13px] font-medium transition cursor-pointer ${
+                className={`min-h-[44px] px-4 rounded-full border text-13 font-medium transition cursor-pointer ${
                   i === tabAktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
                 }`}
               >
@@ -146,23 +146,23 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
             titik={titikAnak(profile, tabAktif)}
             ringkasan={ringkasanGrafik(tabAktif, titikAnak(profile, tabAktif), profile)}
           />
-          <p className="text-[13px] text-text-2">{ringkasanGrafik(tabAktif, titikAnak(profile, tabAktif), profile)}</p>
+          <p className="text-13 text-text-2">{ringkasanGrafik(tabAktif, titikAnak(profile, tabAktif), profile)}</p>
         </div>
       )}
 
       {/* Riwayat */}
       <div className="space-y-2">
-        <h3 className="text-[14px] font-semibold text-text">Riwayat ukuran</h3>
+        <h3 className="text-14 font-semibold text-text">Riwayat ukuran</h3>
         {urut.length === 0 ? (
-          <p className="text-[14px] text-text-2">Belum ada ukuran yang dicatat.</p>
+          <p className="text-14 text-text-2">Belum ada ukuran yang dicatat.</p>
         ) : (
           <ul className="divide-y divide-border">
             {[...urut].reverse().map((p) => (
               <li key={p.id} className="py-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[14px] text-text">{formatIndonesianDate(p.tanggal, "d MMM yyyy")}</p>
-                  <p className="text-[13px] text-text-2">{ringkasUkuran(p)}</p>
-                  {p.catatan && <p className="text-[12px] text-text-2">{p.catatan}</p>}
+                  <p className="text-14 text-text">{formatIndonesianDate(p.tanggal, "d MMM yyyy")}</p>
+                  <p className="text-13 text-text-2">{ringkasUkuran(p)}</p>
+                  {p.catatan && <p className="text-12 text-text-2">{p.catatan}</p>}
                 </div>
                 {!readOnly && (
                   <div className="flex items-center shrink-0">
@@ -190,17 +190,17 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
         )}
         {hapusTarget && (
           <div role="alertdialog" aria-labelledby="tk-hapus-ukur" className="rounded-control border border-danger/30 bg-danger-tint p-4 space-y-3">
-            <p id="tk-hapus-ukur" className="text-[14px] font-semibold text-danger-text">
+            <p id="tk-hapus-ukur" className="text-14 font-semibold text-danger-text">
               Hapus ukuran tanggal {formatIndonesianDate(hapusTarget.tanggal, "d MMM yyyy")}?
             </p>
-            <p className="text-[13px] text-danger-text">Ukuran ini akan hilang dan tidak bisa dikembalikan. Posisi di grafik ikut berubah.</p>
+            <p className="text-13 text-danger-text">Ukuran ini akan hilang dan tidak bisa dikembalikan. Posisi di grafik ikut berubah.</p>
             <div className="flex items-center gap-2 flex-wrap">
               <button type="button" className={tombolSekunder} onClick={() => setHapusId(null)}>
                 Batal
               </button>
               <button
                 type="button"
-                className="px-4 rounded-full bg-danger text-white text-[14px] font-semibold min-h-[44px] cursor-pointer"
+                className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
                 onClick={() => {
                   onUpdateProfile({ ...profile, pengukuran: (profile.pengukuran ?? []).filter((x) => x.id !== hapusTarget.id) });
                   setHapusId(null);
@@ -213,7 +213,7 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
         )}
       </div>
 
-      {readOnly && <p className="text-[13px] text-text-2">Mode lihat saja: ukuran tidak bisa diubah.</p>}
+      {readOnly && <p className="text-13 text-text-2">Mode lihat saja: ukuran tidak bisa diubah.</p>}
 
       {!readOnly && (
         <FormUkurSheet
