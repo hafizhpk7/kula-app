@@ -8,6 +8,7 @@ import { sudahAdaMomenUntuk } from "../logic/momen";
 import { MilestoneDaftar } from "./MilestoneDaftar";
 import { rayakan } from "../../../../components/common/Perayaan";
 import { penyimpananLokal, sekaliRayakan } from "../logic/rayakan";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -18,7 +19,6 @@ interface Props {
   tawarkanMomen?: boolean;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -55,7 +55,7 @@ export const PanelMilestone: React.FC<Props> = ({ profile, readOnly, onUpdatePro
   };
 
   return (
-    <section className={`${kartu} space-y-4`} aria-labelledby="tk-milestone">
+    <Kartu jarakIsi="4" aria-labelledby="tk-milestone">
       <div className="space-y-1">
         <h2 id="tk-milestone" className="font-display text-[16px] text-text">
           Milestone umur {sekitar.saatIni.umurBulan} bulan
@@ -104,6 +104,6 @@ export const PanelMilestone: React.FC<Props> = ({ profile, readOnly, onUpdatePro
         }
       />
       {readOnly && <p className="text-[13px] text-text-2">Mode lihat saja: catatan milestone tidak bisa diubah.</p>}
-    </section>
+    </Kartu>
   );
 };
