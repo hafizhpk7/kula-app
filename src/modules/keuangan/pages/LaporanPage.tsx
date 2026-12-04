@@ -21,8 +21,7 @@ import {
   trenKategori
 } from "../utils/laporan";
 import { buildLaporanBulananSheets, buildLaporanTahunanSheets, exportLaporanToExcel } from "../utils/export";
-
-const kartu = "bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]";
+import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 const TOOLTIP_STYLE = { backgroundColor: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "13px", color: "var(--text)" };
 const rb = (v: unknown) => formatRupiah(Number(v) || 0);
 const sumbuK = (v: number) => (Math.abs(v) >= 1_000_000 ? `${Math.round(v / 100_000) / 10}jt` : `${Math.round(v / 1000)}rb`);
@@ -78,7 +77,7 @@ const NAMA_STATUS: Record<string, string> = { none: "", ok: "Aman", warning: "Ha
 
 const TabelKategori: React.FC<{ baris: BarisKategori[]; bandingkan: boolean; keterangan: string }> = ({ baris, bandingkan, keterangan }) => (
   <div className="overflow-x-auto">
-    <table className="w-full text-[13px] border-collapse">
+    <table className="w-full text-13 border-collapse">
       <caption className="sr-only">{keterangan}</caption>
       <thead>
         <tr className="text-left text-text-2 border-b border-border">
@@ -118,7 +117,7 @@ const TabelKategori: React.FC<{ baris: BarisKategori[]; bandingkan: boolean; ket
                   >
                     <div className={`h-full ${k.statusAnggaran?.state === "over" ? "bg-danger" : k.statusAnggaran?.state === "warning" ? "bg-warning" : "bg-primary"}`} style={{ width: `${Math.min(100, Math.round((k.statusAnggaran?.ratio ?? 0) * 100))}%` }} />
                   </div>
-                  <div className="text-[12px] text-text-2">
+                  <div className="text-12 text-text-2">
                     {Math.round((k.statusAnggaran?.ratio ?? 0) * 100)}% · {NAMA_STATUS[k.statusAnggaran?.state ?? "none"]}
                     {k.statusAnggaran && k.statusAnggaran.remaining < 0 && ` (lebih ${formatRupiah(-k.statusAnggaran.remaining)})`}
                   </div>
@@ -150,7 +149,7 @@ const GrafikBatang: React.FC<{ data: TitikTren[]; judul: string }> = ({ data, ju
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <ul className="flex flex-wrap gap-4 text-[12px] text-text" aria-label="Keterangan grafik">
+      <ul className="flex flex-wrap gap-4 text-12 text-text" aria-label="Keterangan grafik">
         <li className="inline-flex items-center gap-1.5">
           <span className="inline-block w-4 h-3 rounded-sm bg-primary" aria-hidden="true" /> Pemasukan (batang polos)
         </li>
@@ -158,7 +157,7 @@ const GrafikBatang: React.FC<{ data: TitikTren[]; judul: string }> = ({ data, ju
           <svg width="16" height="12" aria-hidden="true"><rect width="16" height="12" fill="url(#pola-keluar)" stroke="var(--text)" /></svg> Pengeluaran (batang bergaris)
         </li>
       </ul>
-      <details className="text-[13px]">
+      <details className="text-13">
         <summary className="cursor-pointer text-primary-text font-medium min-h-[44px] inline-flex items-center">Lihat sebagai tabel</summary>
         <div className="overflow-x-auto mt-1">
           <table className="w-full border-collapse">
@@ -221,7 +220,7 @@ const GrafikKategori: React.FC<{ bulan: string[]; seri: SeriKategori[] }> = ({ b
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[12px] text-text" aria-label="Keterangan seri">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-12 text-text" aria-label="Keterangan seri">
         {seri.map((s, i) => (
           <li key={s.id} className="inline-flex items-center gap-2">
             <svg width="40" height="12" aria-hidden="true">
@@ -234,7 +233,7 @@ const GrafikKategori: React.FC<{ bulan: string[]; seri: SeriKategori[] }> = ({ b
           </li>
         ))}
       </ul>
-      <details className="text-[13px]">
+      <details className="text-13">
         <summary className="cursor-pointer text-primary-text font-medium min-h-[44px] inline-flex items-center">Lihat sebagai tabel</summary>
         <div className="overflow-x-auto mt-1">
           <table className="border-collapse min-w-full">
@@ -314,7 +313,7 @@ export const LaporanPage: React.FC = () => {
       role="radio"
       aria-checked={mode === m}
       onClick={() => setMode(m)}
-      className={`px-4 min-h-[44px] rounded-full text-[13px] font-medium border cursor-pointer transition ${mode === m ? "bg-primary text-primary-fg border-primary" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"}`}
+      className={`px-4 min-h-[44px] rounded-full text-13 font-medium border cursor-pointer transition ${mode === m ? "bg-primary text-primary-fg border-primary" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"}`}
     >
       {teks}
     </button>
@@ -330,7 +329,7 @@ export const LaporanPage: React.FC = () => {
             type="button"
             onClick={ekspor}
             disabled={!siap || kosong}
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Ekspor Excel</span>
@@ -350,7 +349,7 @@ export const LaporanPage: React.FC = () => {
             <IconButton label="Tahun sebelumnya" onClick={() => setTahun((t) => t - 1)}>
               <ChevronLeft className="w-4 h-4" />
             </IconButton>
-            <span className="text-[14px] font-medium text-text px-2 min-w-[80px] text-center select-none">{tahun}</span>
+            <span className="text-14 font-medium text-text px-2 min-w-[80px] text-center select-none">{tahun}</span>
             <IconButton label="Tahun berikutnya" onClick={() => setTahun((t) => t + 1)} disabled={tahun >= Number(sekarang.slice(0, 4))}>
               <ChevronRight className="w-4 h-4" />
             </IconButton>
@@ -359,76 +358,76 @@ export const LaporanPage: React.FC = () => {
       </div>
 
       {galat ? (
-        <p role="alert" className={`${kartu} text-[14px] text-danger-text`}>Laporan belum bisa dimuat. Coba lagi nanti.</p>
+        <p role="alert" className={`${kelasKartu()} space-y-3 text-14 text-danger-text`}>Laporan belum bisa dimuat. Coba lagi nanti.</p>
       ) : !siap ? (
-        <p role="status" className={`${kartu} text-[14px] text-text-2`}>Memuat laporan…</p>
+        <p role="status" className={`${kelasKartu()} space-y-3 text-14 text-text-2`}>Memuat laporan…</p>
       ) : kosong ? (
-        <p role="status" className={`${kartu} text-[14px] text-text-2`}>
+        <p role="status" className={`${kelasKartu()} space-y-3 text-14 text-text-2`}>
           Belum ada transaksi {mode === "bulanan" ? `di ${monthLabel(selectedMonth)}` : `di ${tahun}`}. Catat transaksi dulu, atau{" "}
           <Link to="/keuangan-keluarga/transaksi" className="text-primary-text underline font-medium">lihat Transaksi</Link>.
         </p>
       ) : (
         <>
           {bulanan && (
-            <section className={kartu} aria-labelledby="lap-ringkasan">
-              <h2 id="lap-ringkasan" className="font-display text-[16px] text-text">Ringkasan {monthLabel(bulanan.bulan)}</h2>
+            <Kartu jarakIsi="3" aria-labelledby="lap-ringkasan">
+              <h2 id="lap-ringkasan" className="font-display text-16 text-text">Ringkasan {monthLabel(bulanan.bulan)}</h2>
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div><dt className="text-[12px] text-text-2">Pemasukan</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{formatRupiah(bulanan.masuk)}</dd></div>
-                <div><dt className="text-[12px] text-text-2">Pengeluaran</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{formatRupiah(bulanan.keluar)}</dd></div>
-                <div><dt className="text-[12px] text-text-2">Selisih</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{bulanan.selisih < 0 ? "-" : ""}{formatRupiah(Math.abs(bulanan.selisih))}</dd></div>
+                <div><dt className="text-12 text-text-2">Pemasukan</dt><dd className="text-18 font-semibold text-text tabular-nums">{formatRupiah(bulanan.masuk)}</dd></div>
+                <div><dt className="text-12 text-text-2">Pengeluaran</dt><dd className="text-18 font-semibold text-text tabular-nums">{formatRupiah(bulanan.keluar)}</dd></div>
+                <div><dt className="text-12 text-text-2">Selisih</dt><dd className="text-18 font-semibold text-text tabular-nums">{bulanan.selisih < 0 ? "-" : ""}{formatRupiah(Math.abs(bulanan.selisih))}</dd></div>
               </dl>
-              <ul className="space-y-1 text-[14px] text-text list-disc pl-5">
+              <ul className="space-y-1 text-14 text-text list-disc pl-5">
                 {kalimat.slice(1).map((k, i) => (
                   <li key={i}>{k}</li>
                 ))}
               </ul>
               {bulanan.totalAnggaran > 0 && (
-                <p className="text-[14px] text-text">
+                <p className="text-14 text-text">
                   Anggaran: terpakai {formatRupiah(bulanan.terpakaiAnggaran)} dari {formatRupiah(bulanan.totalAnggaran)} pada kategori beranggaran.
                 </p>
               )}
-            </section>
+            </Kartu>
           )}
 
           {tahunanL && (
-            <section className={kartu} aria-labelledby="lap-ringkasan">
-              <h2 id="lap-ringkasan" className="font-display text-[16px] text-text">Ringkasan {tahunanL.tahun}</h2>
+            <Kartu jarakIsi="3" aria-labelledby="lap-ringkasan">
+              <h2 id="lap-ringkasan" className="font-display text-16 text-text">Ringkasan {tahunanL.tahun}</h2>
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div><dt className="text-[12px] text-text-2">Pemasukan</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{formatRupiah(tahunanL.masuk)}</dd></div>
-                <div><dt className="text-[12px] text-text-2">Pengeluaran</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{formatRupiah(tahunanL.keluar)}</dd></div>
-                <div><dt className="text-[12px] text-text-2">Selisih</dt><dd className="text-[18px] font-semibold text-text tabular-nums">{tahunanL.selisih < 0 ? "-" : ""}{formatRupiah(Math.abs(tahunanL.selisih))}</dd></div>
+                <div><dt className="text-12 text-text-2">Pemasukan</dt><dd className="text-18 font-semibold text-text tabular-nums">{formatRupiah(tahunanL.masuk)}</dd></div>
+                <div><dt className="text-12 text-text-2">Pengeluaran</dt><dd className="text-18 font-semibold text-text tabular-nums">{formatRupiah(tahunanL.keluar)}</dd></div>
+                <div><dt className="text-12 text-text-2">Selisih</dt><dd className="text-18 font-semibold text-text tabular-nums">{tahunanL.selisih < 0 ? "-" : ""}{formatRupiah(Math.abs(tahunanL.selisih))}</dd></div>
               </dl>
-              <ul className="space-y-1 text-[14px] text-text list-disc pl-5">
+              <ul className="space-y-1 text-14 text-text list-disc pl-5">
                 <li>Rata-rata pengeluaran {formatRupiah(tahunanL.rataKeluar)} per bulan ({tahunanL.bulanBerjalan} bulan).</li>
                 {tahunanL.bulanKeluarTerbesar && <li>Bulan paling boros: {monthLabel(tahunanL.bulanKeluarTerbesar.bulan)}, {formatRupiah(tahunanL.bulanKeluarTerbesar.keluar)}.</li>}
                 {tahunanL.totalAnggaran > 0 && <li>Anggaran: terpakai {formatRupiah(tahunanL.terpakaiAnggaran)} dari {formatRupiah(tahunanL.totalAnggaran)} (anggaran bulanan × {tahunanL.bulanBerjalan} bulan).</li>}
               </ul>
-            </section>
+            </Kartu>
           )}
 
-          <section className={kartu} aria-labelledby="lap-tren">
-            <h2 id="lap-tren" className="font-display text-[16px] text-text">{mode === "bulanan" ? "Tren 12 bulan" : `Per bulan ${tahun}`}</h2>
+          <Kartu jarakIsi="3" aria-labelledby="lap-tren">
+            <h2 id="lap-tren" className="font-display text-16 text-text">{mode === "bulanan" ? "Tren 12 bulan" : `Per bulan ${tahun}`}</h2>
             <GrafikBatang data={mode === "bulanan" ? trenBln : tahunanL!.bulan} judul={mode === "bulanan" ? "Pemasukan dan pengeluaran 12 bulan terakhir" : `Pemasukan dan pengeluaran per bulan ${tahun}`} />
-          </section>
+          </Kartu>
 
           {trenKat.seri.length > 0 && trenKat.bulan.length > 1 && (
-            <section className={kartu} aria-labelledby="lap-kategori">
-              <h2 id="lap-kategori" className="font-display text-[16px] text-text">Tren pengeluaran per kategori</h2>
-              <p className="text-[13px] text-text-2">
+            <Kartu jarakIsi="3" aria-labelledby="lap-kategori">
+              <h2 id="lap-kategori" className="font-display text-16 text-text">Tren pengeluaran per kategori</h2>
+              <p className="text-13 text-text-2">
                 {trenKat.seri.filter((s) => s.id !== "lainnya-gabungan").length} kategori terbesar{trenKat.seri.some((s) => s.id === "lainnya-gabungan") ? ", sisanya digabung di Lainnya" : ""}.
               </p>
               <GrafikKategori bulan={trenKat.bulan} seri={trenKat.seri} />
-            </section>
+            </Kartu>
           )}
 
-          <section className={kartu} aria-labelledby="lap-tabel">
-            <h2 id="lap-tabel" className="font-display text-[16px] text-text">{mode === "bulanan" ? "Kategori, bulan lalu, dan anggaran" : "Kategori dan anggaran"}</h2>
+          <Kartu jarakIsi="3" aria-labelledby="lap-tabel">
+            <h2 id="lap-tabel" className="font-display text-16 text-text">{mode === "bulanan" ? "Kategori, bulan lalu, dan anggaran" : "Kategori dan anggaran"}</h2>
             {(bulanan ?? tahunanL)!.kategori.length === 0 ? (
-              <p className="text-[13px] text-text-2">Belum ada pengeluaran.</p>
+              <p className="text-13 text-text-2">Belum ada pengeluaran.</p>
             ) : (
               <TabelKategori baris={(bulanan ?? tahunanL)!.kategori} bandingkan={mode === "bulanan"} keterangan="Pengeluaran per kategori dengan anggaran" />
             )}
-          </section>
+          </Kartu>
         </>
       )}
     </div>
