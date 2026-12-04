@@ -17,6 +17,7 @@ import { kemungkinanDuplikat } from "../draf/duplikat";
 import { jenisKeTipe } from "../draf/normalisasi";
 import { Kartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Field, Pilihan } from "../../../components/common/Field";
 
 const SUMBER: Record<SumberDraf, string> = { csv: "CSV", tempel: "Ditempel", bagikan: "Dibagikan", android: "Android" };
 
@@ -244,17 +245,12 @@ export const PerluDicekPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="space-y-1">
-                    <label htmlFor={`kat-${d.id}`} className="text-12 font-medium text-text-2">
-                      Kategori
-                    </label>
-                    <select
-                      id={`kat-${d.id}`}
+                  <Field id={`kat-${d.id}`} label="Kategori">
+                    <Pilihan
                       aria-label={`Kategori untuk ${judul}`}
                       value={kategori}
                       disabled={!bolehUbahDraf}
                       onChange={(e) => ubahKategoriUsulan(d.id, e.target.value)}
-                      className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                     >
                       <option value="" disabled>
                         Pilih kategori
@@ -264,21 +260,16 @@ export const PerluDicekPage: React.FC = () => {
                           {c.name}
                         </option>
                       ))}
-                    </select>
-                  </div>
+                    </Pilihan>
+                  </Field>
 
                   {tampilAnak && d.jenis === "keluar" && (
-                    <div className="space-y-1">
-                      <label htmlFor={`anak-${d.id}`} className="text-12 font-medium text-text-2">
-                        Untuk anak
-                      </label>
-                      <select
-                        id={`anak-${d.id}`}
+                    <Field id={`anak-${d.id}`} label="Untuk anak">
+                      <Pilihan
                         aria-label={`Untuk anak: ${judul}`}
                         value={anakPilih[d.id] ?? ""}
                         disabled={!bolehUbahDraf}
                         onChange={(e) => setAnakPilih((p) => ({ ...p, [d.id]: e.target.value }))}
-                        className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                       >
                         <option value="">Biaya bersama (tanpa label)</option>
                         {daftarAnak.map((a) => (
@@ -286,8 +277,8 @@ export const PerluDicekPage: React.FC = () => {
                             {a.nama}
                           </option>
                         ))}
-                      </select>
-                    </div>
+                      </Pilihan>
+                    </Field>
                   )}
 
                   {FITUR.fotoStruk && layananStruk && d.jenis === "keluar" && (
