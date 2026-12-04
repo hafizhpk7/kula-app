@@ -1,6 +1,7 @@
 import React from "react";
 import { ChevronRight, Crown } from "lucide-react";
 import { Member, RELATION_LABELS, ROLE_LABELS } from "../types";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 interface Props {
   members: Member[];
@@ -12,7 +13,7 @@ interface Props {
 
 /** Daftar anggota. Ketuk baris (khusus admin, bukan pemilik/diri sendiri) untuk kelola. */
 export const MemberList: React.FC<Props> = ({ members, myUid, canManage, onManage }) => (
-  <ul className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+  <ul className={`${kelasKartu("tanpaPadding")} divide-y divide-border`}>
     {members.map((member) => {
       const isMe = member.uid === myUid;
       const bisaKelola = canManage && !member.isOwner && !isMe;
