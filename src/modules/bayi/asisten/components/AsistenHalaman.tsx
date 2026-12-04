@@ -2,7 +2,6 @@ import React, { useEffect, useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ClipboardList, Info, Plus, Search, X } from "lucide-react";
 import type { Profile } from "../../../../types";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { PanduanReaksi } from "../../mpasi/components/PanduanReaksi";
 import { KONTEN_MPASI, makananDicoba, pecahBahan, posisiTahap } from "../../mpasi/logika";
 import { KATALOG_RESEP, LABEL_KELOMPOK, bahanBerreaksi, kelompokDiKatalog, tahapAwalFilter } from "../../resep/logika";
@@ -13,6 +12,7 @@ import { deteksi } from "../bahaya";
 import { masakDariBahan } from "../masak";
 import { BATAS_TANYA_DOKTER, bacaTanyaDokter, simpanTanyaDokter } from "../dokter";
 import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 export type TabAsisten = "cari" | "masak" | "dokter";
 
@@ -164,8 +164,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
   ];
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Asisten" subtitle="Mencari di isi Kula yang bersumber. Tidak mendiagnosis dan tidak memberi dosis obat." />
+    <Halaman judul="Asisten" subjudul="Mencari di isi Kula yang bersumber. Tidak mendiagnosis dan tidak memberi dosis obat.">
 
       <div role="tablist" aria-label="Bagian asisten" className="flex flex-wrap gap-2">
         {tabs.map((t) => (
@@ -503,6 +502,6 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
         <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
         <span>Semua pencarian berjalan di perangkat ini. Tidak ada pertanyaan yang dikirim ke server.</span>
       </p>
-    </div>
+    </Halaman>
   );
 };

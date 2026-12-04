@@ -2,13 +2,13 @@ import React, { useMemo, useState } from "react";
 import { AlertTriangle, ChevronRight, Info, Pencil, Trash2 } from "lucide-react";
 import type { CatatanMakan, Profile } from "../../../../types";
 import { BottomSheet } from "../../../../components/common/BottomSheet";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { bisaHapusMomen, bisaUbahMomen, KonteksPeran } from "../../tumbuhkembang/logic/jurnal";
 import { bangunMakan, HasilValidasiMakan, KONTEN_MPASI, LABEL_REAKSI_MAKAN, LABEL_TEKSTUR, makananDicoba, posisiTahap } from "../logika";
 import { CatatMakanSheet } from "./CatatMakanSheet";
 import { PanduanReaksi } from "./PanduanReaksi";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -53,8 +53,7 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="MPASI" subtitle={profile.panggilan} />
+    <Halaman judul="MPASI" subjudul={profile.panggilan}>
 
       {/* Tahap sekarang */}
       <Kartu jarakIsi="3" aria-labelledby="mpasi-tahap">
@@ -246,6 +245,6 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
         onSimpan={simpan}
         sekarang={sekarang}
       />
-    </div>
+    </Halaman>
   );
 };

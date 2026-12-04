@@ -1,13 +1,12 @@
 import React, { useState, useMemo } from "react";
 import { useRadioGroup } from "../../../hooks/useRadioGroup";
 import { Search, X, ChevronRight } from "lucide-react";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { SEED_VACCINE_INFO } from "../../../data/seed";
 import { Profile, VaccineInfo } from "../../../types";
 import { CategoryTag, StatusBadge } from "../../../components/common/Badges";
-import { READING_MAX } from "../../../config/layout";
 import { kelasKartu } from "../../../components/common/Kartu";
+import { Halaman } from "../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -49,8 +48,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
   }, [filterCategory, searchQuery]);
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX} xl:mx-auto`}>
-      <PageHeader title="Info vaksin" subtitle="Manfaat, anjuran, dan reaksi setelah vaksin (KIPI) untuk 15 jenis vaksin anak." />
+    <Halaman judul="Info vaksin" subjudul="Manfaat, anjuran, dan reaksi setelah vaksin (KIPI) untuk 15 jenis vaksin anak." lebar="baca" className="xl:mx-auto">
 
       {/* Pencarian: di layar ini mencari memang tujuannya, jadi tampil langsung */}
       <div className="relative">
@@ -138,6 +136,6 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
           })}
         </ul>
       )}
-    </div>
+    </Halaman>
   );
 };

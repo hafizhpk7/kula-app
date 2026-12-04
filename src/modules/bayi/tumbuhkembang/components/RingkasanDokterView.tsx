@@ -1,8 +1,7 @@
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { Profile } from "../../../../types";
-import { PageHeader } from "../../../../components/common/PageHeader";
+import { Halaman } from "../../../../components/common/Halaman";
 import { indikatorTersedia, ringkasanGrafik } from "../logic/ringkasanPertumbuhan";
 import { susunRingkasanDokter } from "../logic/ringkasanDokter";
 import { titikAnak } from "../logic/pertumbuhan";
@@ -29,26 +28,21 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
   const grafik = useMemo(() => (profile.jenisKelamin ? indikatorTersedia(profile) : []), [profile]);
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <div className="no-print flex items-center gap-2 flex-wrap">
-        <Link
-          to="/bayi/tumbuh-kembang"
-          className="px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center gap-2 hover:bg-surface-sunken transition"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Kembali ke Tumbuh kembang
-        </Link>
+    <Halaman
+      judul="Ringkasan untuk dokter"
+      subjudul={`Dicetak ${r.tanggalCetak}`}
+      induk={{ to: "/bayi/tumbuh-kembang", label: "Tumbuh kembang" }}
+      aksi={
         <button
           type="button"
           onClick={() => (onCetak ? onCetak() : window.print())}
-          className="px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
+          className="no-print px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
         >
           <Printer className="w-5 h-5" aria-hidden="true" />
           Cetak
         </button>
-      </div>
-
-      <PageHeader title="Ringkasan untuk dokter" subtitle={`Dicetak ${r.tanggalCetak}`} />
+      }
+    >
 
       <section className={`${kartu} space-y-2`} aria-labelledby="rd-profil">
         <h2 id="rd-profil" className="font-display text-16 text-text">
@@ -220,6 +214,6 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       </section>
 
       <DisclaimerTumbuhKembang />
-    </div>
+    </Halaman>
   );
 };

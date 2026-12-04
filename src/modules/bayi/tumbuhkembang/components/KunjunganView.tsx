@@ -4,12 +4,12 @@ import { CalendarPlus, ChevronRight } from "lucide-react";
 import { Profile, ScheduleItemStatus } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { StatusIndicator } from "../../../../components/common/Badges";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { useToast } from "../../../../components/common/Toast";
 import { Kunjungan, kelompokkanKunjungan, kunjunganMendatang, labelWaktu, ringkasKunjungan } from "../logic/kunjungan";
 import { buatKalender, namaBerkasIcs, peristiwaDariKunjungan, unduhIcs } from "../logic/ics";
 import { labelHasil } from "../logic/istilah";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -59,24 +59,21 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
 
   if (daftar.length === 0) {
     return (
-      <div className="space-y-4 animate-fadeIn w-full">
-        <PageHeader title="Kunjungan" />
+      <Halaman judul="Kunjungan">
         <Kartu as="div">
           <p className="text-14 text-text-2">
             Kunjungan belum bisa dihitung. Periksa tanggal lahir di pengaturan anak.
           </p>
         </Kartu>
-      </div>
+      </Halaman>
     );
   }
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader
-        title="Kunjungan"
-        subtitle="Jadwal imunisasi dikelompokkan per usia, supaya sekali datang bisa sekalian."
-      />
-
+    <Halaman
+      judul="Kunjungan"
+      subjudul="Jadwal imunisasi dikelompokkan per usia, supaya sekali datang bisa sekalian."
+    >
       {/* Kunjungan berikutnya */}
       <Kartu jarakIsi="3" aria-labelledby="kunj-berikutnya">
         <h2 id="kunj-berikutnya" className="font-display text-16 text-text">
@@ -206,6 +203,6 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
         <span>Jadwal lengkap dan filter</span>
         <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
       </Link>
-    </div>
+    </Halaman>
   );
 };

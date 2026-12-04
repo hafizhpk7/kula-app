@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { AnimasiTumbuh } from "../../../components/three/tumbuh/AnimasiTumbuh";
 import { GERAKAN } from "../../../components/three/tumbuh/gerakan";
 import { Kartu } from "../../../components/common/Kartu";
+import { Halaman } from "../../../components/common/Halaman";
 
 /**
  * Pratinjau spike R4a (flag animasiTumbuh): tiga gerakan contoh. Belum dipakai di Milestone atau Stimulasi (R4b).
@@ -15,8 +15,7 @@ export const PratinjauGerakanPage: React.FC = () => {
   const [waktu, setWaktu] = useState<number | null>(null);
   const g = GERAKAN.find((x) => x.id === pilih) ?? GERAKAN[0];
   return (
-    <div className="space-y-4 animate-fadeIn w-full max-w-xl">
-      <PageHeader title="Ilustrasi gerakan" subtitle="Pratinjau, belum dipakai di Milestone" />
+    <Halaman judul="Ilustrasi gerakan" subjudul="Pratinjau, belum dipakai di Milestone" lebar="sempit">
 
       <div role="group" aria-label="Pilih gerakan" className="flex flex-wrap gap-2">
         {GERAKAN.map((x) => (
@@ -63,7 +62,7 @@ export const PratinjauGerakanPage: React.FC = () => {
         )}
         <p className="text-12 text-text-2">Gambar ini perlu dicek tenaga kesehatan sebelum dipakai.</p>
       </Kartu>
-    </div>
+    </Halaman>
   );
 };
 

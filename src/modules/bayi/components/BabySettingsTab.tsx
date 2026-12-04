@@ -3,14 +3,13 @@ import { ExternalLink, Download, Calendar, FileSpreadsheet, RotateCcw, ChevronRi
 import { ASSUMPTIONS_AND_NOTES, OFFICIAL_SOURCES } from "../../../data/seed";
 import { useBayi } from "../context/BayiContext";
 import { exportToExcel, exportToIcs, downloadJsonBackup } from "../../../utils/export";
-import { LEBAR_DUA_KOLOM, READING_MAX } from "../../../config/layout";
 import { getChildAge } from "../../../utils/dates";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { Lipat } from "../../../components/common/Lipat";
 import { ZonaBahaya } from "../../../components/common/ZonaBahaya";
 import { FEATURES } from "../../../config/features";
 import { BATAS_FOTO_KELUARGA } from "../momen/foto/batas";
 import { Kartu } from "../../../components/common/Kartu";
+import { Halaman } from "../../../components/common/Halaman";
 
 interface Props {
   /** Buka lembar kelola profil anak (daftar) */
@@ -43,8 +42,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
   };
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX} ${LEBAR_DUA_KOLOM}`}>
-      <PageHeader title="Pengaturan Bayi" subtitle="Anak, ekspor data, dan rujukan medis resmi." />
+    <Halaman judul="Pengaturan Bayi" subjudul="Anak, ekspor data, dan rujukan medis resmi." lebar="duaKolom">
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
       <div className="space-y-4 min-w-0">
@@ -224,7 +222,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
       </ZonaBahaya>
       </div>
       </div>
-    </div>
+    </Halaman>
   );
 };
 

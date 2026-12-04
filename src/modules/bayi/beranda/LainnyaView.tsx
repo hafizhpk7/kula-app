@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, HelpCircle, LifeBuoy, Settings } from "lucide-react";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { GridFitur, UbinFitur } from "../../../components/common/UbinFitur";
 import { FEATURES } from "../../../config/features";
 import { ASSUMPTIONS_AND_NOTES } from "../../../data/seed";
 import { DisclaimerTumbuhKembang } from "../tumbuhkembang/components/DisclaimerTumbuhKembang";
 import { ubinLainnya } from "./fitur";
+import { Halaman } from "../../../components/common/Halaman";
 
 interface Props {
   tumbuhKembang: boolean;
@@ -22,8 +22,7 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
   const [bantuan, setBantuan] = useState(false);
 
   return (
-    <div className="space-y-5 animate-fadeIn w-full">
-      <PageHeader title="Lainnya" subtitle={panggilan} />
+    <Halaman judul="Lainnya" subjudul={panggilan}>
 
       <section aria-labelledby="lainnya-fitur" className="space-y-3">
         <h2 id="lainnya-fitur" className="font-display text-16 text-text">
@@ -87,6 +86,6 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
           </Link>
         </div>
       </BottomSheet>
-    </div>
+    </Halaman>
   );
 };

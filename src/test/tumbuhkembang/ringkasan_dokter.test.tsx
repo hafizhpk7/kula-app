@@ -142,7 +142,7 @@ describe("RingkasanDokterView", () => {
     tampil(profil(), onCetak);
     fireEvent.click(screen.getByRole("button", { name: "Cetak" }));
     expect(onCetak).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: "Cetak" }).parentElement).toHaveClass("no-print");
+    expect(screen.getByRole("button", { name: "Cetak" }).closest(".no-print")).not.toBeNull();
   });
 
   it("data kosong: pesan netral di tiap bagian", () => {

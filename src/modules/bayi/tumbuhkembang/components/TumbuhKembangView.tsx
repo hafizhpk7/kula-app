@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Profile } from "../../../../types";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { ATURAN, formulirUntukUmur } from "../konten";
 import { teksUmur, tentukanFormulir, titikRutinBerikutnya, umurKronologis, umurUntukPerkembangan } from "../logic/umur";
 import { DisclaimerTumbuhKembang } from "./DisclaimerTumbuhKembang";
@@ -13,6 +12,7 @@ import { PertumbuhanSection } from "./PertumbuhanSection";
 import { KartuStimulasi } from "./KartuStimulasi";
 import { PeranStimulasi } from "../logic/stimulasi";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -54,8 +54,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
   if (formulirKpsp) {
     const dikoreksi = pilihan.status === "ok" ? pilihan.dikoreksi : false;
     return (
-      <div className="space-y-4 animate-fadeIn w-full">
-        <PageHeader title="Tumbuh kembang" subtitle={profile.panggilan} />
+      <Halaman judul="Tumbuh kembang" subjudul={profile.panggilan}>
         <KpspFlow
           key={formulirKpsp.id}
           formulir={formulirKpsp}
@@ -65,7 +64,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
           onSimpan={(s) => perbarui({ kpsp: [...(profile.kpsp ?? []), s] })}
           onSelesai={() => onBukaKpsp(null)}
         />
-      </div>
+      </Halaman>
     );
   }
 
@@ -73,21 +72,19 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
   const perluSaranKoreksi = !!kron && kron.bulanTotal < ATURAN.koreksi.batasUmurBulan && untukPerkembangan?.alasanTanpaKoreksi === "tidakDiisi";
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader
-        title="Tumbuh kembang"
-        subtitle={
-          kron ? (
-            <span>
-              {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
-              {untukPerkembangan?.dikoreksi && <> · umur koreksi {teksUmur(untukPerkembangan.umur)}</>}
-            </span>
-          ) : (
-            profile.panggilan
-          )
-        }
-      />
-
+    <Halaman
+      judul="Tumbuh kembang"
+      subjudul={
+        kron ? (
+          <span>
+            {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
+            {untukPerkembangan?.dikoreksi && <> · umur koreksi {teksUmur(untukPerkembangan.umur)}</>}
+          </span>
+        ) : (
+          profile.panggilan
+        )
+      }
+    >
       {/* Umur dan formulir */}
       <Kartu jarakIsi="3" aria-labelledby="tk-umur">
         <h2 id="tk-umur" className="font-display text-16 text-text">
@@ -216,7 +213,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
       </Kartu>
 
       <DisclaimerTumbuhKembang />
-    </div>
+    </Halaman>
   );
 };
 

@@ -22,9 +22,9 @@ import {
 import { CategoryTag } from "../../../components/common/Badges";
 import { PaymentModeSelector, PAYMENT_MODE_LABELS } from "./PaymentModeSelector";
 import { Lipat } from "../../../components/common/Lipat";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
+import { Halaman } from "../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -426,8 +426,7 @@ export const KeuanganTab: React.FC<Props> = ({
   );
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Biaya vaksin" />
+    <Halaman judul="Biaya vaksin">
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
         <div className="lg:col-span-2 space-y-4">
@@ -453,6 +452,6 @@ export const KeuanganTab: React.FC<Props> = ({
           variant="full"
         />
       </BottomSheet>
-    </div>
+    </Halaman>
   );
 };
