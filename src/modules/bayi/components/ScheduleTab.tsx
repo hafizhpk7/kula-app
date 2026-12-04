@@ -18,6 +18,7 @@ import {
   hitungFilterAktif
 } from "./JadwalFilterSheet";
 import { ScheduleCheckbox } from "./ScheduleCheckbox";
+import { Kartu } from "../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -276,7 +277,7 @@ export const ScheduleTab: React.FC<Props> = ({
                 </button>
 
                 {terbuka && (
-                <div className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+                <Kartu as="div" varian="tanpaPadding" className="divide-y divide-border">
                   {items.map((item) => {
                     const isDone = Boolean(item.record?.diberikan);
                     const priceInfo = getVaccinePriceDisplay(item.row, paymentMode);
@@ -322,7 +323,7 @@ export const ScheduleTab: React.FC<Props> = ({
                       </div>
                     );
                   })}
-                </div>
+                </Kartu>
                 )}
               </div>
             );
@@ -330,7 +331,7 @@ export const ScheduleTab: React.FC<Props> = ({
         </div>
       ) : (
         /* Table View with robust structured layout and responsive overflow */
-        <div className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] overflow-hidden">
+        <Kartu as="div" varian="tanpaPadding">
           <div className="overflow-x-auto scrollbar-thin">
             <table className="w-full text-left text-[14px] min-w-[720px] table-fixed border-collapse">
               <colgroup>
@@ -468,7 +469,7 @@ export const ScheduleTab: React.FC<Props> = ({
           <p className="lg:hidden text-[12px] text-text-2 mt-2 px-4 pb-3">
             Geser ke samping untuk melihat kolom lainnya.
           </p>
-        </div>
+        </Kartu>
       )}
 
       {/* Custom Row Modal */}
