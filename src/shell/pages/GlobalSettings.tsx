@@ -15,8 +15,8 @@ import { getAccountName, emailToUsername } from "../../utils/loginIdentity";
 import { PengaturanNotifikasi } from "../../modules/push/PengaturanNotifikasi";
 import { lepasSaatKeluar } from "../../modules/push/klien";
 import { FEATURES } from "../../config/features";
+import { Kartu } from "../../components/common/Kartu";
 
-const kartu = "bg-surface rounded-card border border-border shadow-[var(--shadow-card)] overflow-hidden";
 const baris =
   "flex items-center gap-3 px-4 py-3 min-h-[64px] hover:bg-surface-sunken/60 transition cursor-pointer group";
 
@@ -59,7 +59,7 @@ export const GlobalSettingsPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <div className="space-y-4 min-w-0">
           {/* Profil akun */}
-          <section className={kartu} aria-label="Profil akun">
+          <Kartu varian="tanpaPadding" aria-label="Profil akun">
             <div className="flex items-center gap-3.5 px-4 py-4 min-w-0">
               {user?.photoURL ? (
                 <img
@@ -97,12 +97,12 @@ export const GlobalSettingsPage: React.FC = () => {
                 )}
               </div>
             </div>
-          </section>
+          </Kartu>
 
           {FEATURES.pushNotif && <PengaturanNotifikasi />}
 
           {/* Keluarga + tampilan */}
-          <section className={`${kartu} divide-y divide-border`} aria-label="Keluarga dan tampilan">
+          <Kartu varian="tanpaPadding" aria-label="Keluarga dan tampilan" className="divide-y divide-border">
             <Link to="/keluarga" className={baris}>
               <span className="w-10 h-10 rounded-full bg-sea-1 text-foam flex items-center justify-center shrink-0">
                 <Users className="w-5 h-5" />
@@ -181,7 +181,7 @@ export const GlobalSettingsPage: React.FC = () => {
                 </span>
               </button>
             </div>
-          </section>
+          </Kartu>
 
           </div>
 
@@ -191,7 +191,7 @@ export const GlobalSettingsPage: React.FC = () => {
             <h2 id="blok-modul" className="text-[12px] font-semibold uppercase tracking-wide text-text-2 px-1">
               Pengaturan modul
             </h2>
-            <div className={`${kartu} divide-y divide-border`}>
+            <Kartu as="div" varian="tanpaPadding" className="divide-y divide-border">
               <Link to="/bayi/pengaturan" className={baris}>
                 <span className="w-10 h-10 rounded-full bg-mod-bayi text-mod-bayi-fg flex items-center justify-center shrink-0">
                   <Baby className="w-5 h-5" />
@@ -212,11 +212,11 @@ export const GlobalSettingsPage: React.FC = () => {
                 </span>
                 <ChevronRight className="w-5 h-5 text-text-2 shrink-0" />
               </Link>
-            </div>
+            </Kartu>
           </section>
 
           {/* Aplikasi (PWA) */}
-          <section className={`${kartu} p-5 space-y-3`} aria-labelledby="blok-pwa">
+          <Kartu jarakIsi="3" aria-labelledby="blok-pwa" className="overflow-hidden">
             <h2 id="blok-pwa" className="text-[15px] font-semibold text-text">
               Aplikasi perangkat (PWA)
             </h2>
@@ -224,7 +224,7 @@ export const GlobalSettingsPage: React.FC = () => {
               Pasang di beranda HP atau komputer supaya bisa dibuka seperti aplikasi dan dipakai offline.
             </p>
             <PWAInstallButton />
-          </section>
+          </Kartu>
 
           {user && (
             <button
