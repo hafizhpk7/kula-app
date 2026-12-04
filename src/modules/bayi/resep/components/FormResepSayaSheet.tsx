@@ -14,15 +14,15 @@ interface Props {
   onSimpan: (nilai: NonNullable<HasilValidasiResepSaya["nilai"]>, ubah?: ResepSaya) => boolean;
 }
 
-const kolom = "w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+const kolom = "w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const chip = (aktif: boolean) =>
-  `min-h-[44px] px-3 rounded-full border text-[13px] font-medium cursor-pointer transition ${
+  `min-h-[44px] px-3 rounded-full border text-13 font-medium cursor-pointer transition ${
     aktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
   }`;
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
 
 const bahanKosong = (): MasukanBahan => ({ nama: "", takaran: "", alergen: [] });
 
@@ -61,7 +61,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
   };
   const pesan = (n: string, t?: string) =>
     t ? (
-      <p id={id(`${n}-galat`)} role="alert" className="text-[13px] text-danger-text">
+      <p id={id(`${n}-galat`)} role="alert" className="text-13 text-danger-text">
         {t}
       </p>
     ) : null;
@@ -84,7 +84,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
     >
       <form id={id("form")} onSubmit={simpan} className="space-y-4" noValidate>
         <div className="space-y-1">
-          <label htmlFor={id("judul")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("judul")} className="text-13 font-medium text-text">
             Judul resep
           </label>
           <input
@@ -100,7 +100,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={id("umur")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("umur")} className="text-13 font-medium text-text">
             Umur minimal (opsional)
           </label>
           <select
@@ -119,7 +119,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
         </div>
 
         <fieldset className="space-y-3">
-          <legend className="text-[13px] font-medium text-text">Bahan</legend>
+          <legend className="text-13 font-medium text-text">Bahan</legend>
           {m.bahan.map((b, i) => (
             <div key={i} className="rounded-control border border-border p-3 space-y-2">
               <div className="flex gap-2">
@@ -154,7 +154,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
             <Plus className="w-4 h-4" aria-hidden="true" />
             Tambah bahan
           </button>
-          <p className="text-[12px] text-text-2 leading-relaxed">
+          <p className="text-12 text-text-2 leading-relaxed">
             Tandai kelompok yang dikandung tiap bahan supaya penyaring "Tanpa ..." bisa bekerja. Tanda ini kamu yang menentukan, aplikasi tidak menebak dari nama bahan, jadi bisa
             terlewat.
           </p>
@@ -162,7 +162,7 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
         </fieldset>
 
         <fieldset className="space-y-2">
-          <legend className="text-[13px] font-medium text-text">Cara membuat</legend>
+          <legend className="text-13 font-medium text-text">Cara membuat</legend>
           {m.langkah.map((l, i) => (
             <div key={i} className="flex gap-2 items-start">
               <textarea
@@ -191,18 +191,18 @@ export const FormResepSayaSheet: React.FC<Props> = ({ isOpen, onClose, ubah, onS
         </fieldset>
 
         <div className="space-y-1">
-          <label htmlFor={id("catatan")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("catatan")} className="text-13 font-medium text-text">
             Catatan (opsional)
           </label>
           <textarea id={id("catatan")} rows={2} value={m.catatan} onChange={(e) => setM((x) => ({ ...x, catatan: e.target.value }))} className={kolom} />
-          <p className="text-[12px] text-text-2">
+          <p className="text-12 text-text-2">
             {m.catatan.trim().length} dari {BATAS_RESEP_SAYA.catatan} karakter.
           </p>
           {pesan("catatan", galat.catatan)}
         </div>
 
         {KESELAMATAN_DASAR.length > 0 && (
-          <p className="text-[12px] text-text-2 leading-relaxed">Catatan keselamatan dari Buku KIA 2024 ditampilkan otomatis di setiap resep, termasuk resep buatan sendiri.</p>
+          <p className="text-12 text-text-2 leading-relaxed">Catatan keselamatan dari Buku KIA 2024 ditampilkan otomatis di setiap resep, termasuk resep buatan sendiri.</p>
         )}
       </form>
     </BottomSheet>
