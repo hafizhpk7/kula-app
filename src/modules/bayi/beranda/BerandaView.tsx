@@ -33,7 +33,7 @@ interface Props {
 }
 
 const tombolUtama =
-  "w-full sm:w-auto px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "w-full sm:w-auto px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
 
 const IKON_BUTIR: Record<ButirHariIni["jenis"], React.ElementType> = {
   imunisasi: CalendarClock,
@@ -110,13 +110,13 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
           <h1 id="beranda-anak" className="font-display text-[22px] leading-tight text-text truncate">
             {profile.panggilan}
           </h1>
-          {umur && <p className="text-[15px] font-semibold text-text">{teksBulanHari(umur)}</p>}
+          {umur && <p className="text-15 font-semibold text-text">{teksBulanHari(umur)}</p>}
           {koreksi?.dikoreksi && (
-            <p className="text-[13px] text-text-2">
+            <p className="text-13 text-text-2">
               Usia koreksi <strong className="font-semibold text-text">{teksBulanHari(koreksi.umur)}</strong>, dipakai untuk milestone dan KPSP
             </p>
           )}
-          {ulang && <p className="text-[13px] text-text-2">{teksUlang(ulang)}</p>}
+          {ulang && <p className="text-13 text-text-2">{teksUlang(ulang)}</p>}
         </div>
       </section>
 
@@ -132,25 +132,25 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
             </button>
             <button
               type="button"
-              className="min-h-[44px] px-4 rounded-full text-[14px] font-semibold text-text-2 hover:text-text cursor-pointer"
+              className="min-h-[44px] px-4 rounded-full text-14 font-semibold text-text-2 hover:text-text cursor-pointer"
               onClick={() => tutupTur("lewati")}
             >
               Nanti saja
             </button>
           </div>
-          {FEATURES.bantuan && <p className="text-[13px] text-text-2">Bisa diulang kapan saja dari Lainnya, lalu Bantuan.</p>}
+          {FEATURES.bantuan && <p className="text-13 text-text-2">Bisa diulang kapan saja dari Lainnya, lalu Bantuan.</p>}
         </Kartu>
       )}
 
       {/* Hari ini */}
       <Kartu jarakIsi="3" data-tur="hari-ini" aria-labelledby="beranda-hari-ini">
-        <h2 id="beranda-hari-ini" className="font-display text-[16px] text-text">
+        <h2 id="beranda-hari-ini" className="font-display text-16 text-text">
           Hari ini
         </h2>
         {butir.length === 0 ? (
           <div className="flex items-center gap-3">
             <KuraBerenang className="kura-bob w-14 h-auto shrink-0" />
-            <p className="text-[14px] text-text-2">Tidak ada yang perlu dikerjakan hari ini.</p>
+            <p className="text-14 text-text-2">Tidak ada yang perlu dikerjakan hari ini.</p>
           </div>
         ) : (
           <>
@@ -162,8 +162,8 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
                     <Link to={b.path} className="flex items-center gap-3 px-1 py-2.5 min-h-[52px] hover:bg-surface-sunken rounded-control transition">
                       <Ikon className="w-5 h-5 shrink-0 text-text-2" aria-hidden="true" />
                       <span className="flex-1 min-w-0">
-                        <span className="block text-[14px] font-semibold text-text leading-snug">{b.judul}</span>
-                        <span className="block text-[13px] text-text-2">{b.detail}</span>
+                        <span className="block text-14 font-semibold text-text leading-snug">{b.judul}</span>
+                        <span className="block text-13 text-text-2">{b.detail}</span>
                       </span>
                       <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
                     </Link>
@@ -202,8 +202,8 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
       {/* Kartu ringkas (RV3) */}
       <div data-tur="ringkas" className="grid grid-cols-2 gap-3">
         <Link to={jalurImunisasi} className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-2 hover:border-border-strong transition`}>
-          <span className="block text-[13px] font-medium text-text-2">Imunisasi</span>
-          <span className="block text-[18px] font-semibold text-text font-tabular">
+          <span className="block text-13 font-medium text-text-2">Imunisasi</span>
+          <span className="block text-18 font-semibold text-text font-tabular">
             {selesai} dari {totalJadwal}
           </span>
           <span
@@ -228,17 +228,17 @@ const KartuMomenTerakhir: React.FC<{ profile: Profile }> = ({ profile }) => {
   const terakhir = urutkanJurnal(profile.jurnal)[0];
   return (
     <Link to="/bayi/momen" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
-      <span className="flex items-center gap-1.5 text-[13px] font-medium text-text-2">
+      <span className="flex items-center gap-1.5 text-13 font-medium text-text-2">
         <Smile className="w-4 h-4" aria-hidden="true" />
         Momen terakhir
       </span>
       {terakhir ? (
         <>
-          <span className="block text-[15px] font-semibold text-text leading-snug line-clamp-2">{terakhir.judul}</span>
-          <span className="block text-[12px] text-text-2">{formatIndonesianDate(terakhir.tanggal, "d MMM yyyy")}</span>
+          <span className="block text-15 font-semibold text-text leading-snug line-clamp-2">{terakhir.judul}</span>
+          <span className="block text-12 text-text-2">{formatIndonesianDate(terakhir.tanggal, "d MMM yyyy")}</span>
         </>
       ) : (
-        <span className="block text-[14px] text-text">Belum ada momen. Simpan yang pertama.</span>
+        <span className="block text-14 text-text">Belum ada momen. Simpan yang pertama.</span>
       )}
     </Link>
   );
@@ -249,9 +249,9 @@ const KartuBiaya: React.FC<{ profile: Profile; paymentMode: PaymentMode }> = ({ 
   const realisasi = profile.records.filter((r) => r.diberikan).reduce((s, r) => s + (r.biayaAktual || 0), 0);
   return (
     <Link to="/bayi/biaya" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
-      <span className="block text-[13px] font-medium text-text-2">Biaya vaksin</span>
-      <span className="block text-[18px] font-semibold text-text font-tabular">{formatRupiah(realisasi)}</span>
-      <span className="block text-[12px] text-text-2 font-tabular">dari estimasi maks. {formatRupiah(estimasi)}</span>
+      <span className="block text-13 font-medium text-text-2">Biaya vaksin</span>
+      <span className="block text-18 font-semibold text-text font-tabular">{formatRupiah(realisasi)}</span>
+      <span className="block text-12 text-text-2 font-tabular">dari estimasi maks. {formatRupiah(estimasi)}</span>
     </Link>
   );
 };
