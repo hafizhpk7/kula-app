@@ -197,7 +197,7 @@ Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen
 
 ### Status migrasi
 
-`Halaman` (DS7) dipakai 34 halaman. Sisa 5 pembungkus manual sengaja: `BerandaView` dan `DashboardTab` (kepala beranda sendiri), `ScheduleTab` (jarak 6, perlu keputusan), `ArtikelPage` (`article` dengan judul sendiri), `OnboardingModal` (modal, bukan halaman). Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
+`Halaman` (DS7) dipakai 34 halaman. Sisa 5 pembungkus manual sengaja: `BerandaView` dan `DashboardTab` (kepala beranda sendiri), `ScheduleTab` (jarak 6, perlu keputusan), `ArtikelPage` (`article` dengan judul sendiri), `OnboardingModal` (modal, bukan halaman). Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. DS8 memigrasikan 36 tombol berwarna (primer, modul, bahaya) ke `kelasTombol` (tombol yang tampil sebagai `<label>`, `<Link>`, atau string kelas bersama) dan 6 kartu ke `Kartu`/`kelasKartu`. Sisa di baseline: 8 tombol (3 di Launcher dengan ukuran teks dan tinggi sendiri, 3 tombol bahaya/segmen 13px, 2 chip segmen) dan 37 kartu (kartu tanpa bayangan atau padding sendiri, kartu tint, kartu tautan, lembar dan menu mengambang, dan 4 konstanta `kartu` bersama); semuanya butuh varian baru atau keputusan tampilan, bukan sekadar penggantian kelas. `<button>` biasa tanpa warna isian (tombol garis tepi, ikon, teks) tidak dihitung penjaga.
 
 ## Keputusan
 

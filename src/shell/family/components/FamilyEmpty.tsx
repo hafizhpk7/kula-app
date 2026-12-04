@@ -3,6 +3,7 @@ import { AlertTriangle, ChevronRight, KeyRound, Users, X } from "lucide-react";
 import { KuraBerenang } from "../../../components/common/LautKura";
 import { CreateFamilySheet } from "./CreateFamilySheet";
 import { JoinCodeSheet } from "./JoinCodeSheet";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 interface Props {
   notice: string | null | undefined;
@@ -14,8 +15,7 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
   const [buatOpen, setBuatOpen] = useState(false);
   const [gabungOpen, setGabungOpen] = useState(false);
 
-  const pilihan =
-    "w-full flex items-center gap-3.5 p-4 bg-surface border border-border rounded-card shadow-[var(--shadow-card)] text-left hover:bg-surface-sunken/60 transition cursor-pointer min-h-[80px]";
+  const pilihan = `${kelasKartu("rapat")} w-full flex items-center gap-3.5 text-left hover:bg-surface-sunken/60 transition cursor-pointer min-h-[80px]`;
 
   return (
     <div className="space-y-5 max-w-xl animate-fadeIn">

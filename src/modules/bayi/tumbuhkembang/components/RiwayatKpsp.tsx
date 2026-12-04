@@ -3,6 +3,7 @@ import { Check, Clock, Stethoscope, Trash2 } from "lucide-react";
 import { KpspHasil, KpspSkrining, Profile } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { labelHasil } from "../logic/istilah";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -73,7 +74,7 @@ export const RiwayatKpsp: React.FC<Props> = ({ profile, readOnly, onUpdateProfil
             </button>
             <button
               type="button"
-              className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+              className={kelasTombol({ nada: "bahaya" })}
               onClick={() => {
                 onUpdateProfile({ ...profile, kpsp: (profile.kpsp ?? []).filter((x) => x.id !== hapusTarget.id) });
                 setHapusId(null);

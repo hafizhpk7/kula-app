@@ -46,7 +46,9 @@ const DAFTAR_PENGECUALIAN_WARNA = [
 
 // Pola kelas. Dinilai per baris sumber.
 const POLA_KARTU = (b) => /rounded-card/.test(b) && /\bbg-(surface|mod-[a-z]+-tint|[a-z]+-tint)\b/.test(b) && /\bborder\b/.test(b);
+// Baris <span …> yang bulat berwarna adalah avatar atau lencana, bukan tombol.
 const POLA_TOMBOL = (b) =>
+  !/<span\b/.test(b) &&
   /\brounded-full\b/.test(b) &&
   /\bbg-(primary|danger|mod-bayi|mod-uang)\b(?!-)/.test(b) &&
   /\b(text-primary-fg|text-white|text-danger-fg|text-mod-(bayi|uang)-fg)\b/.test(b);

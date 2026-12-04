@@ -13,6 +13,7 @@ import { masakDariBahan } from "../masak";
 import { BATAS_TANYA_DOKTER, bacaTanyaDokter, simpanTanyaDokter } from "../dokter";
 import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
 import { Halaman } from "../../../../components/common/Halaman";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 export type TabAsisten = "cari" | "masak" | "dokter";
 
@@ -37,7 +38,7 @@ const chip = (aktif: boolean) =>
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 
 const NAMA_HALAMAN: Record<string, string> = {
   "/bayi/milestone": "Milestone",

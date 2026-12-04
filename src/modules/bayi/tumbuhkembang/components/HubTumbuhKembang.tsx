@@ -11,6 +11,7 @@ import { teksUmur, umurKronologis, umurUntukPerkembangan } from "../logic/umur";
 import { SumberBatasan } from "./SumberBatasan";
 import { Kartu } from "../../../../components/common/Kartu";
 import { Halaman } from "../../../../components/common/Halaman";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -21,7 +22,7 @@ interface Props {
 const ubin =
   "bg-surface rounded-card border border-border p-3 shadow-[var(--shadow-card)] flex flex-col gap-0.5 min-h-[88px] hover:border-border-strong transition";
 const tombolUtama =
-  "w-full sm:w-auto px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  `${kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" })} w-full sm:w-auto`;
 
 /** Hub Tumbuh kembang (SKEMA-REVISI 2.3): tiga ubin status dan pratinjau "Coba ini hari ini". */
 export const HubTumbuhKembang: React.FC<Props> = ({ profile, sekarang }) => {

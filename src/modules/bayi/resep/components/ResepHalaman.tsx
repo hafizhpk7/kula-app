@@ -20,7 +20,7 @@ import {
 import { HasilValidasiResepSaya, KELOMPOK_PILIHAN, bangunResepSaya, keResep, urutkanResepSaya } from "../saya";
 import { FormResepSayaSheet } from "./FormResepSayaSheet";
 import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
-import { Tombol } from "../../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../../components/common/Tombol";
 import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
@@ -207,7 +207,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
             <button
               type="button"
               onClick={() => setFormBuka(true)}
-              className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-14 min-h-[44px] inline-flex items-center gap-1.5 hover:brightness-95 active:scale-95 transition cursor-pointer"
+              className={kelasTombol({ nada: "modul", modul: "bayi" })}
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Tambah resep
@@ -353,7 +353,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                       </button>
                       <button
                         type="button"
-                        className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+                        className={kelasTombol({ nada: "bahaya" })}
                         onClick={() => {
                           onHapusSaya?.(terbukaAsli.id);
                           setKonfirmHapus(false);

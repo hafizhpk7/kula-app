@@ -4,6 +4,7 @@ import { BottomSheet } from "../../../../components/common/BottomSheet";
 import type { ResepSaya } from "../../../../types";
 import { LABEL_KELOMPOK } from "../logika";
 import { BATAS_RESEP_SAYA, HasilValidasiResepSaya, KELOMPOK_PILIHAN, KESELAMATAN_DASAR, MasukanBahan, MasukanResepSaya, validasiResepSaya } from "../saya";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   isOpen: boolean;
@@ -22,7 +23,7 @@ const chip = (aktif: boolean) =>
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 
 const bahanKosong = (): MasukanBahan => ({ nama: "", takaran: "", alergen: [] });
 

@@ -12,7 +12,7 @@ import { uraikanData } from "../impor/uraikan";
 import { BATAS_BARIS_IMPOR, buatBatchId, keMasukanDraf, sertakanBawaan } from "../impor/keDraf";
 import { bacaProfil, cocokkanProfil, hapusProfil, ProfilCsv, simpanProfil, tandaJudul } from "../impor/profil";
 import { Kartu } from "../../../components/common/Kartu";
-import { Tombol } from "../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../components/common/Tombol";
 import { Field, Isian, Pilihan } from "../../../components/common/Field";
 import { Halaman } from "../../../components/common/Halaman";
 
@@ -197,7 +197,7 @@ export const ImporCsvPage: React.FC = () => {
             {hasil.tidakSah > 0 && ` ${hasil.tidakSah} tidak sah.`}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
+            <Link to="/keuangan-keluarga/perlu-dicek" className={kelasTombol()}>
               Buka Perlu dicek
             </Link>
             <Tombol nada="sekunder" onClick={ulang}>

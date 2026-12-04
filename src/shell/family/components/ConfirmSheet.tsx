@@ -6,7 +6,7 @@ import { BottomSheet } from "../../../components/common/BottomSheet";
 import { useFamily } from "../context/FamilyContext";
 import { Member, RELATION_LABELS } from "../types";
 import { belum, pesanPengguna } from "../../../utils/pesanError";
-import { Tombol } from "../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../components/common/Tombol";
 
 export interface ConfirmState {
   type: "leave" | "remove" | "transfer" | "delete";
@@ -97,7 +97,7 @@ export const ConfirmSheet: React.FC<Props> = ({ state, onChange, members }) => {
             type="button"
             disabled={nonaktif}
             onClick={jalankan}
-            className="flex-1 rounded-full bg-danger text-white text-15 font-semibold disabled:opacity-50 transition min-h-[48px] cursor-pointer"
+            className={`${kelasTombol({ nada: "bahaya", ukuran: "besar" })} flex-1`}
           >
             {actionLoading ? "Memproses..." : teks.tombol}
           </button>

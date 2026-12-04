@@ -15,6 +15,7 @@ import { bolehTambahFoto, PESAN_FOTO } from "../../momen/foto/batas";
 import { lupakanFoto, StatusFoto, useFotoPenuh, useIdFoto, useThumbnail } from "../../momen/foto/useFotoMomen";
 import { kelasKartu } from "../../../../components/common/Kartu";
 import { Halaman } from "../../../../components/common/Halaman";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 /** Foto di Momen (R3b, flag fotoMomen). */
 export interface KonfigFotoHalaman {
@@ -265,7 +266,7 @@ export const MomenHalaman: React.FC<Props> = ({
                   </button>
                   <button
                     type="button"
-                    className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+                    className={kelasTombol({ nada: "bahaya" })}
                     onClick={() => {
                       onHapus(detail.id);
                       lupakanFoto(detail.fotoIds ?? []);

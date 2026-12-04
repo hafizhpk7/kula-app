@@ -8,6 +8,7 @@ import { angka, bandingkanDenganSebelumnya, barisHasil, indikatorTersedia, ringk
 import { FormUkurSheet } from "./FormUkurSheet";
 import { GrafikPertumbuhan } from "./GrafikPertumbuhan";
 import { Kartu } from "../../../../components/common/Kartu";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -21,7 +22,7 @@ interface Props {
 }
 
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -200,7 +201,7 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
               </button>
               <button
                 type="button"
-                className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+                className={kelasTombol({ nada: "bahaya" })}
                 onClick={() => {
                   onUpdateProfile({ ...profile, pengukuran: (profile.pengukuran ?? []).filter((x) => x.id !== hapusTarget.id) });
                   setHapusId(null);

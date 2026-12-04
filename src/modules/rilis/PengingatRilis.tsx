@@ -10,6 +10,7 @@ import { VERSI_SEKARANG, butirTersedia, rilisBaruSejak, type BenderaRilis, type 
 import { benderaRilis } from "./benderaRilis";
 import { bacaVersiDilihat, simpanVersiDilihat } from "./penanda";
 import { formatIndonesianDate } from "../../utils/dates";
+import { kelasTombol } from "../../components/common/Tombol";
 
 const link = "text-[14px] font-semibold text-primary-text underline underline-offset-2 min-h-[44px] inline-flex items-center";
 
@@ -88,7 +89,7 @@ export const PengingatRilis: React.FC = () => {
       titleId="rilis-judul"
       footer={
         <div className="space-y-1">
-          <button type="button" onClick={tutup} className="w-full min-h-[48px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[15px] font-semibold cursor-pointer hover:brightness-95 transition">
+          <button type="button" onClick={tutup} className={`${kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" })} w-full`}>
             Oke, mengerti
           </button>
           <Link to="/pembaruan" onClick={tutup} className="w-full min-h-[44px] inline-flex items-center justify-center text-[14px] font-semibold text-text-2 hover:text-text">
