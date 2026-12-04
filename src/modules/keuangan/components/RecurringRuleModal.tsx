@@ -10,6 +10,7 @@ import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
 import { todayLocal } from "../utils/dates";
 import { useFinance } from "../state/FinanceContext";
 import { getDueOccurrences } from "../utils/recurring";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface RecurringRuleModalProps {
   isOpen: boolean;
@@ -148,28 +149,25 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
       titleId="rule-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
+          </Tombol>
+          <Tombol ukuran="besar"
             type="submit"
             form="rule-form"
-            disabled={submitting}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer disabled:opacity-50"
+            disabled={submitting} className="flex-1"
           >
             Simpan aturan
-          </button>
+          </Tombol>
         </div>
       }
     >
       <form id="rule-form" onSubmit={handleSubmit} className="space-y-4">
-        <h3 className="text-[12px] font-semibold uppercase tracking-wide text-text-2">Apa</h3>
+        <h3 className="text-12 font-semibold uppercase tracking-wide text-text-2">Apa</h3>
           <div className="space-y-1">
-            <label htmlFor="rule-name" className="text-[13px] font-medium text-text">
+            <label htmlFor="rule-name" className="text-13 font-medium text-text">
               Nama / Keterangan Aturan
             </label>
             <input
@@ -183,14 +181,14 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 setErrors(prev => ({ ...prev, name: undefined }));
               }}
               placeholder="Contoh: Gaji Bulanan, Sewa Rumah, Internet"
-              className={`w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text min-h-[44px] ${
+              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
                 errors.name ? "border-danger" : "border-border hover:border-border-strong"
               }`}
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[13px] font-medium text-text">Jenis transaksi</label>
+            <label className="text-13 font-medium text-text">Jenis transaksi</label>
             <div className="flex bg-surface-sunken p-1 rounded-control border border-border" role="radiogroup" {...grup1}>
               <button
                 type="button"
@@ -201,7 +199,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   const activeExp = getActiveCategories(config, "expense");
                   setCategoryId(activeExp.length > 0 ? activeExp[0].id : "");
                 }}
-                className={`flex-1 py-2 text-[13px] font-medium rounded-chip transition cursor-pointer ${
+                className={`flex-1 py-2 text-13 font-medium rounded-chip transition cursor-pointer ${
                   type === "expense" ? "bg-surface text-danger-text border border-border shadow-2xs" : "text-text-2"
                 }`}
               >
@@ -216,7 +214,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   const activeInc = getActiveCategories(config, "income");
                   setCategoryId(activeInc.length > 0 ? activeInc[0].id : "");
                 }}
-                className={`flex-1 py-2 text-[13px] font-medium rounded-chip transition cursor-pointer ${
+                className={`flex-1 py-2 text-13 font-medium rounded-chip transition cursor-pointer ${
                   type === "income" ? "bg-surface text-primary border border-border shadow-2xs" : "text-text-2"
                 }`}
               >
@@ -226,11 +224,11 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="rule-amount" className="text-[13px] font-medium text-text">
+            <label htmlFor="rule-amount" className="text-13 font-medium text-text">
               Nominal (Rp)
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] font-medium text-text-2">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">
                 Rp
               </span>
               <input
@@ -245,7 +243,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 }}
                 placeholder="Contoh: 50.000"
                 {...ariaField("rule-amount", errors.amount)}
-                className={`w-full pl-9 pr-3 py-2 text-[15px] rounded-control border bg-surface text-text min-h-[44px] ${
+                className={`w-full pl-9 pr-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px] ${
                   errors.amount ? "border-danger" : "border-border hover:border-border-strong"
                 }`}
               />
@@ -254,7 +252,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="rule-category" className="text-[13px] font-medium text-text">
+            <label htmlFor="rule-category" className="text-13 font-medium text-text">
               Kategori
             </label>
             <select
@@ -265,7 +263,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 setCategoryId(e.target.value);
                 setErrors(prev => ({ ...prev, categoryId: undefined }));
               }}
-              className={`w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text min-h-[44px] ${
+              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
                 errors.categoryId ? "border-danger" : "border-border hover:border-border-strong"
               }`}
             >
@@ -278,14 +276,14 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="rule-wallet" className="text-[13px] font-medium text-text">
+            <label htmlFor="rule-wallet" className="text-13 font-medium text-text">
               Dompet
             </label>
             <select
               id="rule-wallet"
               value={walletId}
               onChange={(e) => setWalletId(e.target.value)}
-              className="w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text border-border min-h-[44px]"
+              className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
             >
               {Object.values(config.wallets || {}).map(w => (
                 <option key={w.id} value={w.id}>{w.name}</option>
@@ -293,17 +291,17 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
             </select>
           </div>
 
-          <h3 className="text-[12px] font-semibold uppercase tracking-wide text-text-2 pt-1">Kapan</h3>
+          <h3 className="text-12 font-semibold uppercase tracking-wide text-text-2 pt-1">Kapan</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="rule-freq" className="text-[13px] font-medium text-text">
+              <label htmlFor="rule-freq" className="text-13 font-medium text-text">
                 Frekuensi
               </label>
               <select
                 id="rule-freq"
                 value={frequency}
                 onChange={(e) => setFrequency(e.target.value as RecurringFrequency)}
-                className="w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text border-border min-h-[44px]"
+                className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
               >
                 <option value="daily">Setiap hari</option>
                 <option value="weekly">Setiap minggu</option>
@@ -313,7 +311,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
 
             {frequency === "monthly" && (
               <div className="space-y-1">
-                <label htmlFor="rule-dom" className="text-[13px] font-medium text-text">
+                <label htmlFor="rule-dom" className="text-13 font-medium text-text">
                   Tanggal setiap bulan (1-31)
                 </label>
                 <input
@@ -323,21 +321,21 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   max={31}
                   value={dayOfMonth}
                   onChange={(e) => setDayOfMonth(parseInt(e.target.value, 10) || 1)}
-                  className="w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text border-border min-h-[44px]"
+                  className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
                 />
               </div>
             )}
 
             {frequency === "weekly" && (
               <div className="space-y-1">
-                <label htmlFor="rule-dow" className="text-[13px] font-medium text-text">
+                <label htmlFor="rule-dow" className="text-13 font-medium text-text">
                   Hari dalam seminggu
                 </label>
                 <select
                   id="rule-dow"
                   value={dayOfWeek}
                   onChange={(e) => setDayOfWeek(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text border-border min-h-[44px]"
+                  className="w-full px-3 py-2 text-14 rounded-control border bg-surface text-text border-border min-h-[44px]"
                 >
                   <option value={1}>(1) Senin</option>
                   <option value={2}>(2) Selasa</option>
@@ -352,7 +350,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="rule-start" className="text-[13px] font-medium text-text">
+            <label htmlFor="rule-start" className="text-13 font-medium text-text">
               Mulai Tanggal
             </label>
             <input
@@ -364,7 +362,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 setStartDate(e.target.value);
                 setErrors(prev => ({ ...prev, startDate: undefined }));
               }}
-              className={`w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text min-h-[44px] ${
+              className={`w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
                 errors.startDate ? "border-danger" : "border-border hover:border-border-strong"
               }`}
             />
@@ -382,8 +380,8 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                   className="mt-1 w-5 h-5 rounded border-border text-primary focus:ring-primary cursor-pointer shrink-0"
                 />
                 <span className="space-y-0.5">
-                  <span className="block text-[14px] font-medium text-text">Catat otomatis saat jatuh tempo</span>
-                  <span className="block text-[12px] text-text-2 leading-relaxed">
+                  <span className="block text-14 font-medium text-text">Catat otomatis saat jatuh tempo</span>
+                  <span className="block text-12 text-text-2 leading-relaxed">
                     {catatOtomatis
                       ? "Dicatat sebagai transaksi pada tanggalnya, tanpa konfirmasi."
                       : "Jadi tagihan: tidak dicatat sendiri. Muncul di Tagihan sampai Anda tandai sudah dibayar."}
@@ -391,7 +389,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
                 </span>
               </label>
               {kembaliKeOtomatis && (
-                <p className="text-[12px] text-text-2 bg-surface-sunken p-3 rounded-control border border-border">
+                <p className="text-12 text-text-2 bg-surface-sunken p-3 rounded-control border border-border">
                   Tagihan yang belum ditandai dibayar akan langsung dicatat sebagai transaksi.
                 </p>
               )}
@@ -399,7 +397,7 @@ export const RecurringRuleModal: React.FC<RecurringRuleModalProps> = ({
           )}
 
           {duePreview.length > 0 && (
-            <div className="bg-surface-sunken p-3 rounded-control border border-border text-[12px] text-text-2">
+            <div className="bg-surface-sunken p-3 rounded-control border border-border text-12 text-text-2">
               Perhatian: Tanggal mulai di masa lalu. Aturan ini akan langsung membuat <span className="font-semibold text-text">{duePreview.length} transaksi berulang</span> ke belakang sampai hari ini.
             </div>
           )}

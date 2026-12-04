@@ -5,6 +5,7 @@ import { GalatFoto, siapkanFoto, FotoSiap } from "../../bayi/public";
 import { BATAS_STRUK, PESAN_STRUK } from "../struk/batas";
 import type { LayananStruk } from "../struk/layanan";
 import { useStrukPenuh, useStrukThumb } from "../struk/useFotoStruk";
+import { Tombol } from "../../../components/common/Tombol";
 
 const idFotoBaru = () =>
   typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `foto-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -72,7 +73,7 @@ export const FotoStrukField: React.FC<Props> = ({ layanan, fotoId, baru, disable
 
   return (
     <div className="space-y-2">
-      <p className="text-[13px] font-medium text-text" id={`${idAwal}-label`}>
+      <p className="text-13 font-medium text-text" id={`${idAwal}-label`}>
         Foto struk
       </p>
       {ada && (
@@ -92,27 +93,25 @@ export const FotoStrukField: React.FC<Props> = ({ layanan, fotoId, baru, disable
               {thumb === "tidakAda" ? "Tidak ada" : "Memuat"}
             </span>
           )}
-          <p className="text-[12px] text-text-2 flex-1">{baru ? "Foto akan disimpan bersama transaksi." : "Foto tersimpan."}</p>
+          <p className="text-12 text-text-2 flex-1">{baru ? "Foto akan disimpan bersama transaksi." : "Foto tersimpan."}</p>
         </div>
       )}
 
       <div className="flex flex-wrap gap-2">
         <input ref={input} id={`${idAwal}-berkas`} type="file" accept="image/*" capture="environment" className="sr-only" onChange={pilih} aria-labelledby={`${idAwal}-label`} disabled={disabled || sibuk} />
-        <button
-          type="button"
+        <Tombol nada="sekunder"
           disabled={disabled || sibuk}
           onClick={() => input.current?.click()}
-          className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50"
         >
           {ada ? <IkonFoto className="w-4 h-4" aria-hidden="true" /> : <Camera className="w-4 h-4" aria-hidden="true" />}
           <span>{sibuk ? "Memperkecil…" : ada ? "Ganti foto" : "Ambil atau pilih foto"}</span>
-        </button>
+        </Tombol>
         {ada && (
           <button
             type="button"
             disabled={disabled || sibuk}
             onClick={() => void onLepas()}
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-danger-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50"
+            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-danger-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="w-4 h-4" aria-hidden="true" />
             <span>Lepas foto</span>
@@ -120,12 +119,12 @@ export const FotoStrukField: React.FC<Props> = ({ layanan, fotoId, baru, disable
         )}
       </div>
 
-      <p className="text-[12px] text-text-2">
+      <p className="text-12 text-text-2">
         {PESAN_STRUK.privasi}
         {!layanan.tersinkron && ` ${PESAN_STRUK.tamu}`}
       </p>
       {galat && (
-        <p role="alert" className="text-[13px] text-danger-text font-medium">
+        <p role="alert" className="text-13 text-danger-text font-medium">
           {galat}
         </p>
       )}
@@ -134,7 +133,7 @@ export const FotoStrukField: React.FC<Props> = ({ layanan, fotoId, baru, disable
         {penuh && typeof penuh === "object" ? (
           <img src={penuh.url} alt="Foto struk, ukuran penuh" className="w-full h-auto rounded-control border border-border" />
         ) : (
-          <p className="text-[14px] text-text-2 py-6 text-center">{penuh === "tidakAda" ? "Foto tidak ditemukan." : "Memuat foto…"}</p>
+          <p className="text-14 text-text-2 py-6 text-center">{penuh === "tidakAda" ? "Foto tidak ditemukan." : "Memuat foto…"}</p>
         )}
       </BottomSheet>
     </div>

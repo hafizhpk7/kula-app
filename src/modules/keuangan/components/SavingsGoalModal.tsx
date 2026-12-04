@@ -5,6 +5,7 @@ import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Lipat } from "../../../components/common/Lipat";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface SavingsGoalModalProps {
   isOpen: boolean;
@@ -76,7 +77,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
   };
 
   const inp = (err?: string) =>
-    `w-full px-3 py-2 text-[15px] rounded-control border bg-surface text-text min-h-[44px] ${
+    `w-full px-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px] ${
       err ? "border-danger" : "border-border hover:border-border-strong"
     }`;
 
@@ -88,27 +89,24 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
       titleId="goal-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
+          </Tombol>
+          <Tombol ukuran="besar"
             type="submit"
             form="goal-form"
-            disabled={submitting}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer disabled:opacity-50"
+            disabled={submitting} className="flex-1"
           >
             Simpan
-          </button>
+          </Tombol>
         </div>
       }
     >
       <form id="goal-form" onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1">
-          <label htmlFor="goal-name" className="text-[13px] font-medium text-text">
+          <label htmlFor="goal-name" className="text-13 font-medium text-text">
             Nama Target
           </label>
           <input
@@ -129,11 +127,11 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
         </div>
 
         <div className="space-y-1">
-          <label htmlFor="goal-target" className="text-[13px] font-medium text-text">
+          <label htmlFor="goal-target" className="text-13 font-medium text-text">
             Target Nominal (Rp)
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] font-medium text-text-2">Rp</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">Rp</span>
             <input
               id="goal-target"
               type="text"
@@ -159,7 +157,7 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           forceOpen={Boolean(errors.deadline)}
         >
           <div className="space-y-1">
-            <label htmlFor="goal-deadline" className="text-[13px] font-medium text-text">
+            <label htmlFor="goal-deadline" className="text-13 font-medium text-text">
               Tenggat Waktu (Opsional)
             </label>
             <input

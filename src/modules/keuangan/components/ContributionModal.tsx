@@ -5,6 +5,7 @@ import { formatRupiah } from "../../../utils/calc";
 import { rayakan } from "../../../components/common/Perayaan";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface ContributionModalProps {
   isOpen: boolean;
@@ -77,35 +78,32 @@ export const ContributionModal: React.FC<ContributionModalProps> = ({
       titleId="contrib-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
+          </Tombol>
+          <Tombol ukuran="besar"
             type="submit"
             form="contrib-form"
-            disabled={submitting}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer disabled:opacity-50"
+            disabled={submitting} className="flex-1"
           >
             {mode === "deposit" ? "Setor" : "Tarik"}
-          </button>
+          </Tombol>
         </div>
       }
     >
       <form id="contrib-form" onSubmit={handleSubmit} className="space-y-4">
-        <p className="text-[13px] text-text-2">
+        <p className="text-13 text-text-2">
           Target: <span className="font-semibold text-text">{goal.name}</span>
         </p>
 
         <div className="space-y-1">
-          <label htmlFor="contrib-amount" className="text-[13px] font-medium text-text">
+          <label htmlFor="contrib-amount" className="text-13 font-medium text-text">
             Nominal (Rp)
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] font-medium text-text-2">Rp</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">Rp</span>
             <input
               id="contrib-amount"
               ref={inputRef}
@@ -119,7 +117,7 @@ export const ContributionModal: React.FC<ContributionModalProps> = ({
               }}
               placeholder="Contoh: 50.000"
               {...ariaField("contrib-amount", error)}
-              className={`w-full pl-10 pr-3 py-2 text-[20px] font-display font-tabular rounded-control border bg-surface text-text min-h-[52px] ${
+              className={`w-full pl-10 pr-3 py-2 text-20 font-display font-tabular rounded-control border bg-surface text-text min-h-[52px] ${
                 error ? "border-danger" : "border-border hover:border-border-strong"
               }`}
             />
@@ -136,7 +134,7 @@ export const ContributionModal: React.FC<ContributionModalProps> = ({
                 setAmountStr(formatRupiahInput(c.nilai));
                 setError("");
               }}
-              className="px-3.5 min-h-[44px] rounded-full border border-border bg-surface text-text-2 hover:text-text text-[13px] font-medium cursor-pointer transition"
+              className="px-3.5 min-h-[44px] rounded-full border border-border bg-surface text-text-2 hover:text-text text-13 font-medium cursor-pointer transition"
             >
               {c.label}
             </button>

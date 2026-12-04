@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Repeat, Search } from "lucide-react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Category, Wallet } from "../types";
+import { Tombol } from "../../../components/common/Tombol";
 
 export interface TransaksiFilters {
   categoryId: string;
@@ -31,7 +32,7 @@ interface Props {
 }
 
 const field =
-  "w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+  "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 /** Isian filter: dipakai di lembar (HP) dan di panel samping (desktop). idAwal mencegah id kembar. */
 export const TransaksiFilterFields: React.FC<{
@@ -46,10 +47,10 @@ export const TransaksiFilterFields: React.FC<{
   const set = (patch: Partial<TransaksiFilters>) => onChange({ ...filters, ...patch });
 
   return (
-    <div className="space-y-4 text-[14px]">
+    <div className="space-y-4 text-14">
       {!tanpaCari && (
       <div className="space-y-1">
-        <label htmlFor={`${idAwal}-cari`} className="text-[13px] font-medium text-text">
+        <label htmlFor={`${idAwal}-cari`} className="text-13 font-medium text-text">
           Cari
         </label>
         <div className="relative">
@@ -67,7 +68,7 @@ export const TransaksiFilterFields: React.FC<{
       )}
 
       <div className="space-y-1">
-        <label htmlFor={`${idAwal}-kategori`} className="text-[13px] font-medium text-text">
+        <label htmlFor={`${idAwal}-kategori`} className="text-13 font-medium text-text">
           Kategori
         </label>
         <select
@@ -94,7 +95,7 @@ export const TransaksiFilterFields: React.FC<{
 
       {wallets.length > 1 && (
         <div className="space-y-1">
-          <label htmlFor={`${idAwal}-dompet`} className="text-[13px] font-medium text-text">
+          <label htmlFor={`${idAwal}-dompet`} className="text-13 font-medium text-text">
             Dompet
           </label>
           <select
@@ -114,7 +115,7 @@ export const TransaksiFilterFields: React.FC<{
       )}
 
       <div className="space-y-1">
-        <label htmlFor={`${idAwal}-anggota`} className="text-[13px] font-medium text-text">
+        <label htmlFor={`${idAwal}-anggota`} className="text-13 font-medium text-text">
           Anggota
         </label>
         <select
@@ -156,24 +157,20 @@ export const TransaksiFilterSheet: React.FC<Props> = ({
       titleId="transaksi-filter-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={() => onChange(FILTER_TRANSAKSI_AWAL)}
-            className="px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] cursor-pointer hover:bg-surface-sunken transition"
           >
             Reset
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer"
+          </Tombol>
+          <Tombol ukuran="besar"
+            onClick={onClose} className="flex-1"
           >
             Lihat {hasil} transaksi
-          </button>
+          </Tombol>
         </div>
       }
     >
-      <div className="space-y-4 text-[14px]">
+      <div className="space-y-4 text-14">
         <TransaksiFilterFields
           filters={filters}
           onChange={onChange}
@@ -187,7 +184,7 @@ export const TransaksiFilterSheet: React.FC<Props> = ({
         <Link
           to="/keuangan-keluarga/pengaturan"
           onClick={onClose}
-          className="flex items-center gap-2 text-[13px] text-primary-text font-medium hover:underline min-h-[44px]"
+          className="flex items-center gap-2 text-13 text-primary-text font-medium hover:underline min-h-[44px]"
         >
           <Repeat className="w-4 h-4" />
           <span>Transaksi berulang</span>

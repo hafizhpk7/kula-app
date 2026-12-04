@@ -22,6 +22,7 @@ import {
 } from "../utils/kategoriTerakhir";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface TransactionModalProps {
   isOpen: boolean;
@@ -193,7 +194,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const tanggalLabel = date === todayLocal() ? "Hari ini" : formatDayHeader(date);
 
   const inputCls = (err?: string) =>
-    `w-full px-3 py-2 text-[14px] rounded-control border bg-surface text-text min-h-[44px] ${
+    `w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
       err ? "border-danger" : "border-border hover:border-border-strong"
     }`;
 
@@ -210,20 +211,19 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             <button
               type="button"
               onClick={handleDelete}
-              className="px-3.5 rounded-full bg-danger-tint hover:bg-danger/20 text-danger-text font-medium text-[14px] transition cursor-pointer min-h-[48px] flex items-center gap-1.5"
+              className="px-3.5 rounded-full bg-danger-tint hover:bg-danger/20 text-danger-text font-medium text-14 transition cursor-pointer min-h-[48px] flex items-center gap-1.5"
             >
               <Trash2 className="w-4 h-4" />
               <span>Hapus</span>
             </button>
           )}
-          <button
+          <Tombol ukuran="besar"
             type="submit"
             form="tx-form"
-            disabled={submitting || fotoSibuk}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg font-semibold text-[15px] transition cursor-pointer min-h-[48px] disabled:opacity-50"
+            disabled={submitting || fotoSibuk} className="flex-1"
           >
             Simpan
-          </button>
+          </Tombol>
         </div>
       }
     >
@@ -246,7 +246,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               role="radio"
               aria-checked={type === j.id}
               onClick={() => handleTypeChange(j.id)}
-              className={`flex-1 py-2 text-[14px] font-semibold rounded-full transition cursor-pointer min-h-[44px] ${
+              className={`flex-1 py-2 text-14 font-semibold rounded-full transition cursor-pointer min-h-[44px] ${
                 type === j.id ? `bg-surface border border-border shadow-2xs ${j.aktif}` : "text-text-2 hover:text-text"
               }`}
             >
@@ -257,11 +257,11 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Nominal: besar dan fokus otomatis */}
         <div className="space-y-1">
-          <label htmlFor="tx-amount" className="text-[13px] font-medium text-text-2">
+          <label htmlFor="tx-amount" className="text-13 font-medium text-text-2">
             Nominal
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[20px] font-semibold text-text-2">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-20 font-semibold text-text-2">
               Rp
             </span>
             <input
@@ -283,7 +283,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Kategori sebagai chip */}
         <div className="space-y-2">
-          <p id="tx-category-label" className="text-[13px] font-medium text-text-2">
+          <p id="tx-category-label" className="text-13 font-medium text-text-2">
             Kategori
           </p>
           <div className="flex flex-wrap gap-2" role="radiogroup" {...grup2} aria-labelledby="tx-category-label" {...ariaField("tx-category", errors.categoryId)}>
@@ -301,14 +301,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setCategoryId(cat.id);
                     setErrors((prev) => ({ ...prev, categoryId: undefined }));
                   }}
-                  className={`px-3.5 py-2 rounded-full text-[13px] font-medium border transition cursor-pointer min-h-[44px] ${
+                  className={`px-3.5 py-2 rounded-full text-13 font-medium border transition cursor-pointer min-h-[44px] ${
                     dipilih
                       ? "bg-mod-uang text-mod-uang-fg border-mod-uang"
                       : "bg-surface text-text border-border hover:border-border-strong"
                   }`}
                 >
                   {cat.name}
-                  {terakhir && <span className="ml-1.5 text-[12px] font-normal opacity-70">Terakhir</span>}
+                  {terakhir && <span className="ml-1.5 text-12 font-normal opacity-70">Terakhir</span>}
                 </button>
               );
             })}
@@ -319,7 +319,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
         {/* Untuk anak (K7), opsional */}
         {tampilAnak && type === "expense" && (
           <div className="space-y-1">
-            <label htmlFor="tx-anak" className="text-[13px] font-medium text-text">
+            <label htmlFor="tx-anak" className="text-13 font-medium text-text">
               Untuk anak
             </label>
             <select id="tx-anak" value={anakId} onChange={(e) => setAnakId(e.target.value)} className={inputCls(undefined)}>
@@ -359,20 +359,20 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             type="button"
             aria-expanded={detailOpen}
             onClick={() => setDetailOpen((v) => !v)}
-            className="w-full flex items-center gap-2 px-3.5 py-3 text-left text-[14px] text-text cursor-pointer min-h-[48px]"
+            className="w-full flex items-center gap-2 px-3.5 py-3 text-left text-14 text-text cursor-pointer min-h-[48px]"
           >
             <span className="flex-1 truncate">
               {tanggalLabel} · {walletName}
               {note ? ` · ${note}` : ""}
             </span>
-            <span className="text-[13px] font-medium text-primary-text">{detailOpen ? "Tutup" : "Ubah"}</span>
+            <span className="text-13 font-medium text-primary-text">{detailOpen ? "Tutup" : "Ubah"}</span>
             <ChevronDown className={`w-4 h-4 text-text-2 transition-transform ${detailOpen ? "rotate-180" : ""}`} />
           </button>
 
           {detailOpen && (
             <div className="px-3.5 pb-3.5 space-y-3">
               <div className="space-y-1">
-                <label htmlFor="tx-date" className="text-[13px] font-medium text-text">
+                <label htmlFor="tx-date" className="text-13 font-medium text-text">
                   Tanggal
                 </label>
                 <input
@@ -391,7 +391,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="tx-wallet" className="text-[13px] font-medium text-text">
+                <label htmlFor="tx-wallet" className="text-13 font-medium text-text">
                   Dompet
                 </label>
                 <select
@@ -414,14 +414,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 <Link
                   to="/keuangan-keluarga/pengaturan"
                   onClick={onClose}
-                  className="inline-block text-[12px] text-primary-text font-medium hover:underline"
+                  className="inline-block text-12 text-primary-text font-medium hover:underline"
                 >
                   Kelola dompet
                 </Link>
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="tx-note" className="text-[13px] font-medium text-text">
+                <label htmlFor="tx-note" className="text-13 font-medium text-text">
                   Catatan (opsional)
                 </label>
                 <input
