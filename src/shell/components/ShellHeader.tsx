@@ -1,16 +1,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut, Settings, Sun, Moon, Laptop, User } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { APP_NAME, LOGIN_EMAIL_DOMAIN } from "../../config/app";
 import { useAuth } from "../../context/AuthContext";
-import { useTheme, ThemeMode } from "../../context/ThemeContext";
 import { PAGE_CONTAINER } from "../../config/layout";
 import { getAccountName, emailToUsername } from "../../utils/loginIdentity";
 import { KulaLogo } from "../../components/common/KulaLogo";
 
 export const ShellHeader: React.FC = () => {
   const { user, cloudSyncStatus, signOut, isGuest } = useAuth();
-  const { theme, setTheme } = useTheme();
   const navigate = useNavigate();
 
   const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
@@ -42,36 +40,8 @@ export const ShellHeader: React.FC = () => {
           <span>{APP_NAME}</span>
         </Link>
 
-        {/* Right side controls: Theme toggle, quiet sync chip, User account */}
+        {/* Kanan: chip sinkron yang tenang dan akun. Pilihan tema ada di Pengaturan dan menu akun, bukan di bilah atas. */}
         <div className="flex items-center gap-2.5 shrink-0">
-          {/* Theme Mode Quick Toggle */}
-          <div className="flex items-center bg-surface-sunken p-1 rounded-control border border-border">
-            {[
-              { id: "light", icon: Sun, label: "Terang" },
-              { id: "dark", icon: Moon, label: "Gelap" },
-              { id: "system", icon: Laptop, label: "Sistem" }
-            ].map((mode) => {
-              const Icon = mode.icon;
-              const isSelected = theme === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  type="button"
-                  onClick={() => setTheme(mode.id as ThemeMode)}
-                  className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-chip transition cursor-pointer ${
-                    isSelected
-                      ? "bg-surface text-text border border-border shadow-2xs"
-                      : "text-text-2 hover:text-text"
-                  }`}
-                  aria-label={`Tema ${mode.label}`}
-                  title={`Tema ${mode.label}`}
-                >
-                  <Icon className="w-4 h-4" />
-                </button>
-              );
-            })}
-          </div>
-
           {/* Quiet Sync Status Chip */}
           {user && (
             <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-text-2 px-2 py-1 rounded-chip bg-surface-sunken/60 border border-border" title="Status sinkronisasi">
@@ -105,7 +75,7 @@ export const ShellHeader: React.FC = () => {
                   setIsAvatarMenuOpen((prev) => !prev);
                 }
               }}
-              className="w-9 h-9 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-[13px] font-medium transition cursor-pointer hover:opacity-90 min-h-[44px] min-w-[44px] border border-border"
+              className="w-11 h-11 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-[15px] font-medium overflow-hidden transition cursor-pointer hover:opacity-90 border border-border"
               aria-label="Menu akun"
               aria-expanded={isAvatarMenuOpen}
             >
@@ -113,7 +83,7 @@ export const ShellHeader: React.FC = () => {
                 <img
                   src={user.photoURL}
                   alt={accountName}
-                  className="w-8 h-8 rounded-full object-cover"
+                  className="w-full h-full object-cover"
                 />
               ) : (
                 <span>{accountName.slice(0, 1).toUpperCase()}</span>
