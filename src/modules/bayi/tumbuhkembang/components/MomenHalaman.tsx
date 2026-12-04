@@ -14,6 +14,7 @@ import type { DrafMomen } from "../../momen/foto/tokoLokal";
 import type { HasilSimpanFoto } from "../../hooks/useBayiState";
 import { bolehTambahFoto, PESAN_FOTO } from "../../momen/foto/batas";
 import { lupakanFoto, StatusFoto, useFotoPenuh, useIdFoto, useThumbnail } from "../../momen/foto/useFotoMomen";
+import { kelasKartu } from "../../../../components/common/Kartu";
 
 /** Foto di Momen (R3b, flag fotoMomen). */
 export interface KonfigFotoHalaman {
@@ -210,7 +211,7 @@ export const MomenHalaman: React.FC<Props> = ({
                           type="button"
                           onClick={() => setDetailId(e.id)}
                           aria-label={`Buka momen ${e.judul}`}
-                          className="w-full text-left bg-surface rounded-card border border-border p-4 shadow-[var(--shadow-card)] hover:border-border-strong transition cursor-pointer min-h-[44px] flex gap-3"
+                          className={`${kelasKartu("rapat")} w-full text-left hover:border-border-strong transition cursor-pointer min-h-[44px] flex gap-3`}
                         >
                           {foto && e.fotoIds?.[0] && <ThumbKartu status={thumbs.get(e.fotoIds[0])} />}
                           <span className="block flex-1 min-w-0 space-y-1.5">
