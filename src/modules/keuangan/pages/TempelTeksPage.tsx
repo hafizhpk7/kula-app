@@ -7,9 +7,10 @@ import { PageHeader } from "../../../components/common/PageHeader";
 import { useFinance } from "../state/FinanceContext";
 import { buatBatchId, DrafUraian, HasilTangkap, keMasukanDraf, periksaDuplikat, RiwayatTangkap, tanggalJamWib, uraikanNotifikasi } from "../tangkap";
 import { ambilBagikan, bawaKeAjari } from "../tangkap/bagikan";
+import { Kartu } from "../../../components/common/Kartu";
 
 const MAKS_ITEM = 20;
-const kelasInput = "w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 const PESAN_ABAIKAN: Record<string, string> = {
   kosong: "Teks kosong.",
@@ -148,7 +149,7 @@ export const TempelTeksPage: React.FC = () => {
     <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
       <PageHeader title="Tempel teks" subtitle="Dari notifikasi atau pesan transaksi" />
 
-      <p className="text-[13px] text-text-2 flex items-start gap-2">
+      <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
         <span>
           Teks dibaca di perangkat ini dan tidak disimpan atau diunggah. Hanya hasil bacaan yang masuk ke Perlu dicek, dan tidak ada yang tercatat sebelum Anda mengonfirmasi.
@@ -157,32 +158,32 @@ export const TempelTeksPage: React.FC = () => {
       </p>
 
       {!bolehUbahDraf && (
-        <p role="note" className="text-[13px] text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
+        <p role="note" className="text-13 text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
           Hanya admin keluarga yang bisa menambah ke Perlu dicek.
         </p>
       )}
 
       {hasilAkhir ? (
-        <section className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]" aria-live="polite">
+        <Kartu jarakIsi="3" aria-live="polite">
           <h2 className="font-display text-[17px] text-text">Selesai</h2>
-          <p className="text-[14px] text-text">
+          <p className="text-14 text-text">
             {hasilAkhir.baru} draf baru masuk ke Perlu dicek.
             {hasilAkhir.duplikat > 0 && ` ${hasilAkhir.duplikat} sudah ada, jadi dilewati.`}
             {hasilAkhir.tidakSah > 0 && ` ${hasilAkhir.tidakSah} tidak sah.`}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center hover:bg-primary-hover transition">
+            <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
               Buka Perlu dicek
             </Link>
-            <button type="button" onClick={ulang} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-[14px] font-medium cursor-pointer hover:bg-surface-sunken transition">
+            <button type="button" onClick={ulang} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition">
               Tempel lagi
             </button>
           </div>
-        </section>
+        </Kartu>
       ) : (
         <>
-          <section className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]">
-            <label htmlFor="tempel-teks" className="text-[13px] font-medium text-text">
+          <Kartu jarakIsi="3">
+            <label htmlFor="tempel-teks" className="text-13 font-medium text-text">
               Teks notifikasi
             </label>
             <textarea
@@ -201,12 +202,12 @@ export const TempelTeksPage: React.FC = () => {
               type="button"
               onClick={() => void baca(teks)}
               disabled={!teks.trim()}
-              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[14px] font-semibold cursor-pointer transition inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ClipboardPaste className="w-4 h-4" aria-hidden="true" />
               <span>Baca teks</span>
             </button>
-          </section>
+          </Kartu>
 
           {butir && (
             <section className="space-y-3" aria-label="Hasil bacaan">
@@ -215,7 +216,7 @@ export const TempelTeksPage: React.FC = () => {
               ))}
 
               {catatTanpaArah > 0 && (
-                <p role="note" className="text-[13px] text-text-2">
+                <p role="note" className="text-13 text-text-2">
                   {catatTanpaArah} butir kemungkinan hanya pindah dana antar dompet sendiri. Pilih arahnya bila ingin ikut dicatat.
                 </p>
               )}
@@ -223,7 +224,7 @@ export const TempelTeksPage: React.FC = () => {
                 type="button"
                 onClick={() => void masukkan()}
                 disabled={sibuk || siap.length === 0 || !bolehUbahDraf}
-                className="w-full px-5 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-5 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-15 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {siap.length > 0 ? `Masukkan ${siap.length} ke Perlu dicek` : "Tidak ada yang bisa dimasukkan"}
               </button>
@@ -239,32 +240,31 @@ const NAMA_ARAH = { keluar: "Pengeluaran", masuk: "Pemasukan", pindah: "Pindah d
 
 const HasilButir: React.FC<{ b: Butir; bolehUbah: boolean; ubah: (p: Partial<Butir>) => void; ajari?: () => void }> = ({ b, bolehUbah, ubah, ajari }) => {
   const h = b.hasil;
-  const kartu = "bg-surface rounded-card border border-border p-4 space-y-2 shadow-[var(--shadow-card)]";
 
   if (h.tindakan === "abaikan") {
     return (
-      <div className={kartu}>
-        <p className="text-[14px] text-text-2">{PESAN_ABAIKAN[h.alasan] ?? "Dilewati."}</p>
+      <Kartu as="div" varian="rapat" jarakIsi="2">
+        <p className="text-14 text-text-2">{PESAN_ABAIKAN[h.alasan] ?? "Dilewati."}</p>
         {(h.alasan === "tidak-dikenali" || h.alasan === "bukan-keuangan") && ajari && b.teksAsli && (
-          <Link to="/keuangan-keluarga/ajari" onClick={ajari} className="inline-flex items-center px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium hover:bg-surface-sunken transition">
+          <Link to="/keuangan-keluarga/ajari" onClick={ajari} className="inline-flex items-center px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium hover:bg-surface-sunken transition">
             Ajari Kula
           </Link>
         )}
-      </div>
+      </Kartu>
     );
   }
   if (h.tindakan === "tunggu") {
     return (
-      <div className={kartu}>
-        <p className="text-[14px] text-text">Pembayaran belum selesai (sedang diproses). Tempel lagi setelah berhasil.</p>
-      </div>
+      <Kartu as="div" varian="rapat" jarakIsi="2">
+        <p className="text-14 text-text">Pembayaran belum selesai (sedang diproses). Tempel lagi setelah berhasil.</p>
+      </Kartu>
     );
   }
   const d = h.draf;
   const id = `butir-${b.kunci}`;
   const duplikat = h.tindakan === "duplikat";
   return (
-    <div className={kartu}>
+    <Kartu as="div" varian="rapat" jarakIsi="2">
       <div className="flex items-start gap-3">
         {!duplikat && (
           <input
@@ -278,25 +278,25 @@ const HasilButir: React.FC<{ b: Butir; bolehUbah: boolean; ubah: (p: Partial<But
           />
         )}
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-[15px] font-semibold text-text">
+          <p className="text-15 font-semibold text-text">
             {NAMA_ARAH[d.arah]} {formatRupiah(d.nominal)}
           </p>
-          {duplikat && <p className="text-[13px] text-text-2">Sama dengan notifikasi sebelumnya, jadi dilewati.</p>}
+          {duplikat && <p className="text-13 text-text-2">Sama dengan notifikasi sebelumnya, jadi dilewati.</p>}
           {d.periksa && !duplikat && (
-            <p className="flex items-start gap-1.5 text-[12px] text-warning-text font-medium">
+            <p className="flex items-start gap-1.5 text-12 text-warning-text font-medium">
               <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
               <span>Periksa: bacaan kurang yakin.</span>
             </p>
           )}
-          {d.tanda === "refund" && <p className="text-[12px] text-text-2">Tampaknya pengembalian dana.</p>}
-          {d.dibulatkan && <p className="text-[12px] text-text-2">Nominal dibulatkan ke rupiah.</p>}
+          {d.tanda === "refund" && <p className="text-12 text-text-2">Tampaknya pengembalian dana.</p>}
+          {d.dibulatkan && <p className="text-12 text-text-2">Nominal dibulatkan ke rupiah.</p>}
         </div>
       </div>
       {!duplikat && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {d.arah === "pindah" && (
             <div className="space-y-1 sm:col-span-2">
-              <label htmlFor={`${id}-arah`} className="text-[12px] font-medium text-text">
+              <label htmlFor={`${id}-arah`} className="text-12 font-medium text-text">
                 Kemungkinan pindah dana antar dompet sendiri. Catat sebagai
               </label>
               <select id={`${id}-arah`} value={b.arahPindah} disabled={!bolehUbah} onChange={(e) => ubah({ arahPindah: e.target.value as ArahPilihan, sertakan: e.target.value !== "" })} className={kelasInput}>
@@ -307,25 +307,25 @@ const HasilButir: React.FC<{ b: Butir; bolehUbah: boolean; ubah: (p: Partial<But
             </div>
           )}
           <div className="space-y-1">
-            <label htmlFor={`${id}-merchant`} className="text-[12px] font-medium text-text">
+            <label htmlFor={`${id}-merchant`} className="text-12 font-medium text-text">
               Merchant atau pihak
             </label>
             <input id={`${id}-merchant`} value={b.merchant} maxLength={80} disabled={!bolehUbah} onChange={(e) => ubah({ merchant: e.target.value })} className={kelasInput} />
           </div>
           <div className="space-y-1">
-            <label htmlFor={`${id}-penyedia`} className="text-[12px] font-medium text-text">
+            <label htmlFor={`${id}-penyedia`} className="text-12 font-medium text-text">
               Bank atau e-wallet
             </label>
             <input id={`${id}-penyedia`} value={b.penyedia} maxLength={40} disabled={!bolehUbah} onChange={(e) => ubah({ penyedia: e.target.value })} className={kelasInput} />
           </div>
           <div className="space-y-1">
-            <label htmlFor={`${id}-tanggal`} className="text-[12px] font-medium text-text">
+            <label htmlFor={`${id}-tanggal`} className="text-12 font-medium text-text">
               Tanggal
             </label>
             <input id={`${id}-tanggal`} type="date" value={b.tanggal} disabled={!bolehUbah} onChange={(e) => ubah({ tanggal: e.target.value })} className={kelasInput} />
           </div>
         </div>
       )}
-    </div>
+    </Kartu>
   );
 };
