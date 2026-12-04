@@ -97,7 +97,7 @@ export const JoinPage: React.FC = () => {
     <AppShell title="Gabung keluarga" back={{ to: "/keluarga", label: "Keluarga" }}>
       <div className="max-w-xl space-y-6 animate-fadeIn">
         {isGuest && (
-          <div className="p-4 rounded-xl border border-warning/40 bg-warning-tint text-text text-[13px] flex items-start gap-2.5">
+          <div className="p-4 rounded-xl border border-warning/40 bg-warning-tint text-text text-13 flex items-start gap-2.5">
             <AlertCircle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
             <p>
               Tamu tidak bisa membuat atau bergabung ke keluarga. Masuk dengan akun terdaftar di halaman Masuk
@@ -107,7 +107,7 @@ export const JoinPage: React.FC = () => {
         )}
 
         {familyStatus === "active" && (
-          <div className="p-4 rounded-xl border border-warning/40 bg-warning-tint text-text text-[13px] flex items-start gap-2.5">
+          <div className="p-4 rounded-xl border border-warning/40 bg-warning-tint text-text text-13 flex items-start gap-2.5">
             <AlertCircle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
             <p>
               Anda sudah tergabung di sebuah keluarga. Keluar dulu untuk bergabung ke keluarga lain.
@@ -117,7 +117,7 @@ export const JoinPage: React.FC = () => {
 
         {/* Galat langkah 1 (kode) tampil di bawah kolom kodenya; galat langkah 2 (gabung) di banner ini. */}
         {errorMsg && invite && (
-          <div role="alert" className="p-3.5 rounded-xl border border-danger/40 bg-danger-tint text-danger-text text-[13px] flex items-start gap-2">
+          <div role="alert" className="p-3.5 rounded-xl border border-danger/40 bg-danger-tint text-danger-text text-13 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -127,10 +127,10 @@ export const JoinPage: React.FC = () => {
         {!invite ? (
           <div className="bg-surface border border-border rounded-2xl p-5 shadow-xs space-y-4">
             <div className="space-y-1">
-              <label htmlFor="invite-code-input" className="block text-[13px] font-semibold text-text">
+              <label htmlFor="invite-code-input" className="block text-13 font-semibold text-text">
                 Kode Undangan
               </label>
-              <p className="text-[12px] text-text-2">
+              <p className="text-12 text-text-2">
                 Masukkan kode undangan 10 karakter dari admin keluarga Anda (misalnya: XXXXX-XXXXX).
               </p>
             </div>
@@ -151,7 +151,7 @@ export const JoinPage: React.FC = () => {
                 type="button"
                 onClick={() => handlePreview()}
                 disabled={previewLoading || normalizeInviteCode(rawCode).length !== 10 || isGuest}
-                className="px-5 py-2.5 bg-primary text-primary-text font-semibold rounded-xl text-[14px] hover:bg-primary-hover disabled:opacity-50 transition min-h-[44px] cursor-pointer"
+                className="px-5 py-2.5 bg-primary text-primary-text font-semibold rounded-xl text-14 hover:bg-primary-hover disabled:opacity-50 transition min-h-[44px] cursor-pointer"
               >
                 {previewLoading ? "Memeriksa..." : "Periksa"}
               </button>
@@ -167,11 +167,11 @@ export const JoinPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-bold text-base">Undangan ditemukan</h2>
-                <p className="text-[12px] text-text-2">Kode: {formatInviteCode(invite.code)}</p>
+                <p className="text-12 text-text-2">Kode: {formatInviteCode(invite.code)}</p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-sunken border border-border space-y-2 text-[13px]">
+            <div className="p-4 rounded-xl bg-surface-sunken border border-border space-y-2 text-13">
               <p>
                 Anda diundang ke keluarga <strong className="text-text">{invite.familyName}</strong> sebagai{" "}
                 <strong className="text-text">
@@ -179,13 +179,13 @@ export const JoinPage: React.FC = () => {
                 </strong>
                 .
               </p>
-              <p className="text-[12px] text-text-2">
+              <p className="text-12 text-text-2">
                 Hak akses: {invite.role === "admin" ? "Dapat mencatat & mengubah keuangan keluarga." : "Mode lihat saja."}
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="join-display-name" className="block text-[13px] font-semibold text-text">
+              <label htmlFor="join-display-name" className="block text-13 font-semibold text-text">
                 Nama Tampilan Anda di Keluarga
               </label>
               <input
@@ -195,7 +195,7 @@ export const JoinPage: React.FC = () => {
                 onChange={(e) => setDisplayName(e.target.value)}
                 maxLength={80}
                 placeholder="Nama Anda"
-                className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-xl text-[14px] focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[44px]"
+                className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-xl text-14 focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[44px]"
               />
             </div>
 
@@ -207,7 +207,7 @@ export const JoinPage: React.FC = () => {
                   setErrorMsg(null);
                 }}
                 disabled={joining}
-                className="flex-1 py-2.5 bg-surface-sunken text-text hover:bg-border font-semibold rounded-xl text-[14px] transition min-h-[44px] cursor-pointer"
+                className="flex-1 py-2.5 bg-surface-sunken text-text hover:bg-border font-semibold rounded-xl text-14 transition min-h-[44px] cursor-pointer"
               >
                 Batal
               </button>
@@ -215,7 +215,7 @@ export const JoinPage: React.FC = () => {
                 type="button"
                 onClick={handleJoin}
                 disabled={joining || !displayName.trim() || familyStatus === "active" || isGuest}
-                className="flex-1 py-2.5 bg-primary text-primary-text font-semibold rounded-xl text-[14px] hover:bg-primary-hover disabled:opacity-50 transition min-h-[44px] cursor-pointer flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 bg-primary text-primary-text font-semibold rounded-xl text-14 hover:bg-primary-hover disabled:opacity-50 transition min-h-[44px] cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>{joining ? "Bergabung..." : "Gabung"}</span>
