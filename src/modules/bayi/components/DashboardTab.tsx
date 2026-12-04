@@ -11,6 +11,7 @@ import { KuraBerenang } from "../../../components/common/LautKura";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -90,7 +91,7 @@ export const DashboardTab: React.FC<Props> = ({
   /* ── Blok 1: Berikutnya ── */
   const blokBerikutnya = (
     <Kartu jarakIsi="3" aria-labelledby="blok-berikutnya">
-      <h2 id="blok-berikutnya" className="font-display text-[16px] text-text">
+      <h2 id="blok-berikutnya" className="font-display text-16 text-text">
         Berikutnya
       </h2>
       {berikutnya ? (
@@ -100,13 +101,13 @@ export const DashboardTab: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onOpenVaccineDetail(berikutnya.row.ref)}
-                className="min-h-[44px] flex items-center text-[18px] font-semibold text-text hover:text-primary-text text-left cursor-pointer leading-snug"
+                className="min-h-[44px] flex items-center text-18 font-semibold text-text hover:text-primary-text text-left cursor-pointer leading-snug"
               >
                 {berikutnya.row.vaksin}
               </button>
               <CategoryTag gratis={berikutnya.row.gratis} />
             </div>
-            <div className="flex items-center gap-x-2 gap-y-1 flex-wrap text-[13px] text-text-2">
+            <div className="flex items-center gap-x-2 gap-y-1 flex-wrap text-13 text-text-2">
               <span className="font-medium text-text">Usia {berikutnya.row.usia}</span>
               <span>·</span>
               <StatusIndicator status={berikutnya.status} label={statusLabel(berikutnya)} />
@@ -117,25 +118,23 @@ export const DashboardTab: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onQuickMarkGiven(berikutnya.row)}
-                className="flex-1 sm:flex-none px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
+                className="flex-1 sm:flex-none px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
               >
                 <Check className="w-5 h-5" strokeWidth={3} />
                 Tandai selesai
               </button>
             )}
-            <button
-              type="button"
+            <Tombol nada="sekunder" ukuran="besar"
               onClick={() => onOpenVaccineDetail(berikutnya.row.ref)}
-              className="px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
             >
               Detail
-            </button>
+            </Tombol>
           </div>
         </>
       ) : (
         <div className="flex items-center gap-3">
           <KuraBerenang className="kura-bob w-16 h-auto shrink-0" />
-          <p className="text-[14px] text-text-2">
+          <p className="text-14 text-text-2">
             {overdueItems.length > 0
               ? "Tidak ada jadwal baru. Selesaikan yang terlambat di bawah."
               : "Semua imunisasi sampai usia ini sudah selesai. Hebat!"}
@@ -150,10 +149,10 @@ export const DashboardTab: React.FC<Props> = ({
     overdueItems.length > 0 ? (
       <Kartu jarakIsi="2" aria-labelledby="blok-perhatian">
         <div className="flex items-baseline justify-between">
-          <h2 id="blok-perhatian" className="font-display text-[16px] text-text">
+          <h2 id="blok-perhatian" className="font-display text-16 text-text">
             Perlu perhatian
           </h2>
-          <span className="text-[13px] text-text-2 font-medium font-tabular">{overdueItems.length} terlambat</span>
+          <span className="text-13 text-text-2 font-medium font-tabular">{overdueItems.length} terlambat</span>
         </div>
         <ul className="divide-y divide-border -mx-1">
           {overdueItems.slice(0, 4).map((item) => (
@@ -163,7 +162,7 @@ export const DashboardTab: React.FC<Props> = ({
                 onClick={() => onOpenVaccineDetail(item.row.ref)}
                 className="flex-1 min-w-0 min-h-[44px] flex flex-col justify-center text-left cursor-pointer"
               >
-                <span className="block text-[14px] font-semibold text-text truncate">{item.row.vaksin}</span>
+                <span className="block text-14 font-semibold text-text truncate">{item.row.vaksin}</span>
                 <span className="mt-0.5 block">
                   <StatusIndicator status="Terlambat" label={statusLabel(item)} />
                 </span>
@@ -185,7 +184,7 @@ export const DashboardTab: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => onNavigateToTab("jadwal")}
-            className="min-h-[44px] inline-flex items-center text-[13px] font-medium text-primary-text hover:underline cursor-pointer"
+            className="min-h-[44px] inline-flex items-center text-13 font-medium text-primary-text hover:underline cursor-pointer"
           >
             Lihat {overdueItems.length - 4} lainnya di Jadwal
           </button>
@@ -197,10 +196,10 @@ export const DashboardTab: React.FC<Props> = ({
   const blokKemajuan = (
     <Kartu jarakIsi="3" aria-labelledby="blok-kemajuan">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id="blok-kemajuan" className="font-display text-[16px] text-text">
+        <h2 id="blok-kemajuan" className="font-display text-16 text-text">
           Kemajuan imunisasi
         </h2>
-        <span className="text-[14px] text-text font-semibold font-tabular">
+        <span className="text-14 text-text font-semibold font-tabular">
           {totalDone} dari {totalSchedule} selesai
         </span>
       </div>
@@ -224,7 +223,7 @@ export const DashboardTab: React.FC<Props> = ({
           <KuraBerenang className="w-full h-auto" />
         </div>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[13px] text-text-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-13 text-text-2">
         <span>
           Imunisasi program <strong className="text-text font-medium">{wajibDone} dari {wajibRows.length}</strong>
         </span>
@@ -243,8 +242,8 @@ export const DashboardTab: React.FC<Props> = ({
       className={`${kelasKartu()} w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition`}
     >
       <span className="flex-1 min-w-0">
-        <span className="block font-display text-[16px] text-text">Biaya vaksin</span>
-        <span className="block text-[13px] text-text-2 font-tabular">
+        <span className="block font-display text-16 text-text">Biaya vaksin</span>
+        <span className="block text-13 text-text-2 font-tabular">
           Terealisasi {formatRupiah(totalRealizedActual)} dari estimasi maks. {formatRupiah(totalEstimatedSelfPay)}
         </span>
       </span>
