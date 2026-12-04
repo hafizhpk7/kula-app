@@ -143,14 +143,14 @@ export const KeuanganTab: React.FC<Props> = ({
 
   const blokTotal = (
     <section className={`${kartu} p-5 sm:p-6 space-y-4`} aria-labelledby="blok-total">
-      <p id="blok-total" className="text-[12px] font-semibold text-text-3 uppercase tracking-wider">
+      <p id="blok-total" className="text-12 font-semibold text-text-3 uppercase tracking-wider">
         Estimasi beban mandiri orang tua
       </p>
       <div className="flex items-baseline gap-3 flex-wrap">
-        <span className="font-display text-[34px] sm:text-[38px] text-text font-tabular leading-none">
+        <span className="font-display text-34 sm:text-[38px] text-text font-tabular leading-none">
           {formatRupiah(netOutOfPocketMax)}
         </span>
-        <span className="text-[13px] text-text-2 font-medium">total 0–5 tahun</span>
+        <span className="text-13 text-text-2 font-medium">total 0–5 tahun</span>
       </div>
 
       <button
@@ -160,24 +160,24 @@ export const KeuanganTab: React.FC<Props> = ({
       >
         <ModeIcon className="w-5 h-5 text-primary shrink-0" />
         <span className="flex-1 min-w-0">
-          <span className="block text-[12px] text-text-2">Cara bayar</span>
-          <span className="block text-[14px] font-semibold text-text truncate">{modeInfo.title}</span>
+          <span className="block text-12 text-text-2">Cara bayar</span>
+          <span className="block text-14 font-semibold text-text truncate">{modeInfo.title}</span>
         </span>
-        <span className="text-[13px] font-medium text-primary-text">Ubah</span>
+        <span className="text-13 font-medium text-primary-text">Ubah</span>
       </button>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-13">
         <div className="p-3.5 rounded-control bg-surface-sunken/80 border border-border space-y-1">
           <span className="text-text-2 font-medium">Biaya normal di faskes swasta</span>
-          <p className="font-semibold text-text text-[16px] font-tabular">{formatRupiah(normalMax)}</p>
+          <p className="font-semibold text-text text-16 font-tabular">{formatRupiah(normalMax)}</p>
         </div>
         <div className="p-3.5 rounded-control bg-primary-tint/70 space-y-1 border border-primary/20">
           <span className="text-primary-text font-medium">Gratis program pemerintah</span>
-          <p className="font-semibold text-primary-text text-[16px] font-tabular">− {formatRupiah(govSavingsMax)}</p>
+          <p className="font-semibold text-primary-text text-16 font-tabular">− {formatRupiah(govSavingsMax)}</p>
         </div>
         <div className="p-3.5 rounded-control bg-info-tint/70 space-y-1 border border-info/20">
           <span className="text-info font-medium">Ditanggung asuransi (disetujui)</span>
-          <p className="font-semibold text-info text-[16px] font-tabular">− {formatRupiah(insuranceBenefit)}</p>
+          <p className="font-semibold text-info text-16 font-tabular">− {formatRupiah(insuranceBenefit)}</p>
         </div>
       </div>
     </section>
@@ -186,10 +186,10 @@ export const KeuanganTab: React.FC<Props> = ({
   const blokGrafik = (
     <section className={`${kartu} p-5 sm:p-6 space-y-4`} aria-labelledby="blok-grafik">
       <div className="flex items-baseline justify-between">
-        <h2 id="blok-grafik" className="font-display text-[16px] text-text">
+        <h2 id="blok-grafik" className="font-display text-16 text-text">
           Per tahun
         </h2>
-        <span className="text-[13px] text-text-2 font-medium">Tahun 1–5</span>
+        <span className="text-13 text-text-2 font-medium">Tahun 1–5</span>
       </div>
       <div className="h-60 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -213,7 +213,7 @@ export const KeuanganTab: React.FC<Props> = ({
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <div className="flex items-center justify-center gap-6 text-[12px] flex-wrap">
+      <div className="flex items-center justify-center gap-6 text-12 flex-wrap">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-[3px] bg-[var(--chart-program)]" />
           <span className="text-text-2 font-medium">Gratis program pemerintah</span>
@@ -241,31 +241,31 @@ export const KeuanganTab: React.FC<Props> = ({
                 className="w-full p-4 flex items-center justify-between text-left hover:bg-surface-sunken/40 transition cursor-pointer min-h-[56px]"
               >
                 <div>
-                  <span className="text-[15px] font-semibold text-text">
-                    Tahun {y.tahun} <span className="text-[13px] text-text-2 font-normal">({y.rentangUsia})</span>
+                  <span className="text-15 font-semibold text-text">
+                    Tahun {y.tahun} <span className="text-13 text-text-2 font-normal">({y.rentangUsia})</span>
                   </span>
-                  <p className="text-[12px] text-text-2 mt-0.5">{yearRows.length} antigen vaksin</p>
+                  <p className="text-12 text-text-2 mt-0.5">{yearRows.length} antigen vaksin</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[15px] font-semibold text-text font-tabular">{formatRupiah(y.tanggungSendiriMax)}</span>
+                  <span className="text-15 font-semibold text-text font-tabular">{formatRupiah(y.tanggungSendiriMax)}</span>
                   {isExpanded ? <ChevronUp className="w-4 h-4 text-text-2" /> : <ChevronDown className="w-4 h-4 text-text-2" />}
                 </div>
               </button>
 
               {isExpanded && (
-                <div className="p-4 pt-0 border-t border-border/60 divide-y divide-border/60 text-[13px]">
+                <div className="p-4 pt-0 border-t border-border/60 divide-y divide-border/60 text-13">
                   {yearRows.map((row) => {
                     const priceDisplay = getVaccinePriceDisplay(row, paymentMode);
                     return (
                       <div key={row.id} className="py-2.5 flex items-center justify-between gap-3">
                         <div className="space-y-0.5 min-w-0">
                           <span className="text-text font-medium">{row.vaksin}</span>
-                          <div className="flex items-center gap-2 text-text-2 text-[12px] flex-wrap">
+                          <div className="flex items-center gap-2 text-text-2 text-12 flex-wrap">
                             <span>Usia {row.usia}</span>
                             <span>·</span>
                             <CategoryTag gratis={row.gratis} />
                             {priceDisplay.warningNote && (
-                              <span className="inline-block text-[12px] text-warning-text bg-warning-tint border border-warning/30 rounded px-1.5 py-0.5 font-medium">
+                              <span className="inline-block text-12 text-warning-text bg-warning-tint border border-warning/30 rounded px-1.5 py-0.5 font-medium">
                                 {priceDisplay.warningNote}
                               </span>
                             )}
@@ -293,26 +293,26 @@ export const KeuanganTab: React.FC<Props> = ({
       forceOpen={lebar}
     >
       <div className="space-y-3">
-        <p className="text-[14px] font-semibold text-text font-tabular">
+        <p className="text-14 font-semibold text-text font-tabular">
           Total tercatat: {formatRupiah(realization.totalBiayaAktual)}
         </p>
         {claimRecords.length === 0 ? (
-          <div className="py-8 text-center text-text-2 text-[14px] bg-surface-sunken/40 rounded-chip border border-border/60 px-4">
+          <div className="py-8 text-center text-text-2 text-14 bg-surface-sunken/40 rounded-chip border border-border/60 px-4">
             Belum ada pengeluaran atau pengajuan klaim asuransi yang tercatat. Catat vaksinasi selesai untuk menambahkan riwayat transaksi.
           </div>
         ) : (
           <div className="divide-y divide-border border border-border rounded-chip overflow-hidden">
             {claimRecords.map(({ record, row }) => (
-              <div key={record.rowId} className="p-3.5 flex items-center justify-between gap-3 text-[13px]">
+              <div key={record.rowId} className="p-3.5 flex items-center justify-between gap-3 text-13">
                 <div className="min-w-0">
                   <p className="font-semibold text-text">{row?.vaksin}</p>
-                  <p className="text-[12px] text-text-2">
+                  <p className="text-12 text-text-2">
                     {record.tempat || "Faskes"} · {record.tanggalDiberikan || "-"}
                   </p>
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-semibold text-text font-tabular">{formatRupiah(record.biayaAktual)}</p>
-                  <span className="text-[12px] text-primary-text font-medium">{record.statusKlaim || "Tercatat"}</span>
+                  <span className="text-12 text-primary-text font-medium">{record.statusKlaim || "Tercatat"}</span>
                 </div>
               </div>
             ))}
@@ -323,13 +323,13 @@ export const KeuanganTab: React.FC<Props> = ({
   );
 
   const inputCls =
-    "w-full px-3.5 py-2 text-[15px] rounded-control border border-border bg-surface text-text min-h-[44px] focus:border-primary";
+    "w-full px-3.5 py-2 text-15 rounded-control border border-border bg-surface text-text min-h-[44px] focus:border-primary";
 
   const lipatPolis = (
     <Lipat title="Polis asuransi" summary={insurance.namaProduk || "Belum diisi"} forceOpen={lebar}>
-      <div className="space-y-3.5 text-[14px]">
+      <div className="space-y-3.5 text-14">
         <div className="space-y-1">
-          <label htmlFor="polis-nama" className="text-[13px] font-medium text-text">Nama produk / penyedia asuransi</label>
+          <label htmlFor="polis-nama" className="text-13 font-medium text-text">Nama produk / penyedia asuransi</label>
           <input
             id="polis-nama"
             type="text"
@@ -340,7 +340,7 @@ export const KeuanganTab: React.FC<Props> = ({
           />
         </div>
         <div className="space-y-1">
-          <label htmlFor="polis-nomor" className="text-[13px] font-medium text-text">Nomor polis</label>
+          <label htmlFor="polis-nomor" className="text-13 font-medium text-text">Nomor polis</label>
           <input
             id="polis-nomor"
             type="text"
@@ -351,8 +351,8 @@ export const KeuanganTab: React.FC<Props> = ({
           />
         </div>
         <div>
-          <p className="text-[13px] font-medium text-text mb-2">Limit tahunan rawat jalan imunisasi (Rp)</p>
-          <div className="grid grid-cols-1 gap-2 text-[13px]">
+          <p className="text-13 font-medium text-text mb-2">Limit tahunan rawat jalan imunisasi (Rp)</p>
+          <div className="grid grid-cols-1 gap-2 text-13">
             {([1, 2, 3, 4, 5] as const).map((th) => (
               <div key={th} className="flex items-center justify-between gap-2 p-2.5 bg-surface-sunken/80 border border-border rounded-chip">
                 <span className="text-text-2 font-medium">Tahun {th}</span>
@@ -364,7 +364,7 @@ export const KeuanganTab: React.FC<Props> = ({
                   aria-label={`Limit tahun ${th}`}
                   value={insurance.limitPerTahun?.[th] || 0}
                   onChange={(e) => handleLimitChange(th, e.target.value)}
-                  className="w-32 px-2.5 py-1 text-right text-[13px] font-semibold font-tabular rounded-chip border border-border bg-surface text-text"
+                  className="w-32 px-2.5 py-1 text-right text-13 font-semibold font-tabular rounded-chip border border-border bg-surface text-text"
                 />
               </div>
             ))}
@@ -377,7 +377,7 @@ export const KeuanganTab: React.FC<Props> = ({
   const dokumenTerisi = CHECKLIST_ITEMS.filter((_, idx) => insurance.checklist?.[idx]).length;
   const lipatDokumen = (
     <Lipat title="Dokumen klaim" summary={`${dokumenTerisi} dari ${CHECKLIST_ITEMS.length} lengkap`} forceOpen={lebar}>
-      <div className="space-y-2 text-[13px]">
+      <div className="space-y-2 text-13">
         {CHECKLIST_ITEMS.map((item, idx) => {
           const isChecked = Boolean(insurance.checklist?.[idx]);
           return (
@@ -402,7 +402,7 @@ export const KeuanganTab: React.FC<Props> = ({
 
   const lipatSkenario = (
     <Lipat title="Skenario perhitungan" summary="Heksavalen swasta, vaksin kondisional" forceOpen={lebar}>
-      <div className="grid grid-cols-1 gap-2 text-[13px]">
+      <div className="grid grid-cols-1 gap-2 text-13">
         <label className="flex items-center gap-2.5 cursor-pointer p-2 rounded-chip hover:bg-surface-sunken/60 transition min-h-[44px]">
           <input
             type="checkbox"
