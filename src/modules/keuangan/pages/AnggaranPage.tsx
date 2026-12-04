@@ -6,6 +6,8 @@ import { READING_MAX } from "../../../config/layout";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { Lipat } from "../../../components/common/Lipat";
+import { kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
 import { formatPersen } from "../utils/persen";
@@ -86,11 +88,11 @@ export const AnggaranPage: React.FC = () => {
         >
           <span className="flex-1 min-w-0 space-y-1.5">
             <span className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="flex items-center gap-1.5 text-[14px] font-medium text-text min-w-0 break-words">
+              <span className="flex items-center gap-1.5 text-14 font-medium text-text min-w-0 break-words">
                 {st.state === "over" && <AlertTriangle className="w-4 h-4 text-danger-text shrink-0" aria-hidden="true" />}
                 {cat.name}
               </span>
-              <span className="text-[12px] text-text-2 font-tabular shrink-0">
+              <span className="text-12 text-text-2 font-tabular shrink-0">
                 {formatRupiah(spent)} / {formatRupiah(budget || 0)}
               </span>
             </span>
@@ -108,7 +110,7 @@ export const AnggaranPage: React.FC = () => {
               />
             </span>
             <span
-              className={`block text-[12px] font-semibold ${
+              className={`block text-12 font-semibold ${
                 st.state === "over" ? "text-danger-text" : st.state === "warning" ? "text-warning-text" : "text-primary-text"
               }`}
             >
@@ -130,10 +132,10 @@ export const AnggaranPage: React.FC = () => {
       <h2 className="font-display text-[17px] text-text">Anggaran bulanan</h2>
       {berbatas.length > 0 ? (
         <>
-          <p className="text-[13px] text-text-2">
+          <p className="text-13 text-text-2">
             Total {formatRupiah(totalBatas)} · terpakai {formatPersen((totalTerpakai / (totalBatas || 1)) * 100)}
           </p>
-          <ul className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+          <ul className={`${kelasKartu("tanpaPadding")} divide-y divide-border`}>
             {berbatas.map((r) => (
               <Baris key={r.cat.id} r={r} />
             ))}
@@ -161,8 +163,8 @@ export const AnggaranPage: React.FC = () => {
                   aria-label={`Atur batas ${cat.name}`}
                   className="w-full flex items-center justify-between gap-3 py-3 min-h-[52px] text-left cursor-pointer"
                 >
-                  <span className="text-[14px] text-text truncate">{cat.name}</span>
-                  <span className="text-[12px] text-text-2 shrink-0 flex items-center gap-1">
+                  <span className="text-14 text-text truncate">{cat.name}</span>
+                  <span className="text-12 text-text-2 shrink-0 flex items-center gap-1">
                     Terpakai {formatRupiah(spent)}
                     <ChevronRight className="w-4 h-4" />
                   </span>
@@ -200,7 +202,7 @@ export const AnggaranPage: React.FC = () => {
               role="radio"
               aria-checked={segmen === s.id}
               onClick={() => setSegmen(s.id)}
-              className={`px-4 min-h-[44px] rounded-full text-[13px] font-medium transition cursor-pointer ${
+              className={`px-4 min-h-[44px] rounded-full text-13 font-medium transition cursor-pointer ${
                 segmen === s.id ? "bg-surface text-text border border-border shadow-2xs" : "text-text-2 hover:text-text"
               }`}
             >
@@ -232,30 +234,26 @@ export const AnggaranPage: React.FC = () => {
               <button
                 type="button"
                 onClick={hapusBatas}
-                className="px-4 rounded-full border border-danger/40 text-danger-text text-[14px] font-medium min-h-[48px] cursor-pointer hover:bg-danger-tint transition"
+                className="px-4 rounded-full border border-danger/40 text-danger-text text-14 font-medium min-h-[48px] cursor-pointer hover:bg-danger-tint transition"
               >
                 Hapus batas
               </button>
             ) : null}
-            <button
-              type="submit"
-              form="batas-form"
-              className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer"
-            >
+            <Tombol type="submit" form="batas-form" ukuran="besar" className="flex-1">
               Simpan
-            </button>
+            </Tombol>
           </div>
         }
       >
         <form id="batas-form" onSubmit={simpan} className="space-y-2">
-          <p className="text-[13px] text-text-2">
+          <p className="text-13 text-text-2">
             Berlaku setiap bulan. Kosongkan jika tidak ingin menetapkan batas.
           </p>
-          <label htmlFor="batas-input" className="text-[13px] font-medium text-text">
+          <label htmlFor="batas-input" className="text-13 font-medium text-text">
             Batas bulanan
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-text-2">Rp</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 text-text-2">Rp</span>
             <input
               id="batas-input"
               type="text"
@@ -267,7 +265,7 @@ export const AnggaranPage: React.FC = () => {
                 const parsed = parseRupiahInput(e.target.value);
                 setNilai(parsed !== null ? formatRupiahInput(parsed) : "");
               }}
-              className="w-full pl-10 pr-3 py-2 text-[20px] font-display font-tabular rounded-control border border-border-strong bg-surface text-text min-h-[52px]"
+              className="w-full pl-10 pr-3 py-2 text-20 font-display font-tabular rounded-control border border-border-strong bg-surface text-text min-h-[52px]"
             />
           </div>
         </form>
