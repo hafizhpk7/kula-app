@@ -217,3 +217,20 @@ interface IsianPanjangProps extends React.TextareaHTMLAttributes<HTMLTextAreaEle
 3. `Field` memakai konteks React (bukan render-prop) dan kontrol terpisah `Isian`/`Pilihan`/`IsianPanjang`.
 4. Nama token teks `text-12` … `text-34`.
 5. Lokasi katalog `/dev/komponen`, hanya mode dev.
+
+## 8. `Halaman` (DS6)
+
+Kerangka isi halaman; usulan dan keputusan di `KERANGKA-HALAMAN.md`. Berkas: `src/components/common/Halaman.tsx`. Mengisi pembungkus `space-y-N animate-fadeIn w-full` + lebar, memakai `PageHeader`, dan menambah tautan induk serta keadaan memuat dan galat. `AppShell` tetap memegang bar atas, navigasi, dan padding.
+
+| Prop | Nilai | Catatan |
+|---|---|---|
+| `judul` | string | Wajib; selalu tampil (juga saat memuat dan galat). `subjudul`, `aksi` diteruskan ke `PageHeader`; `aksi` disembunyikan saat memuat dan galat |
+| `lebar` | `penuh` (bawaan), `baca`, `duaKolom`, `sempit` | `READING_MAX`, `LEBAR_DUA_KOLOM`, `max-w-xl` dari `src/config/layout.ts` |
+| `jarak` | `"4"` (bawaan), `"5"` | `space-y-4` baku (Keputusan 7); `"5"` hanya untuk migrasi yang harus mempertahankan tampilan |
+| `induk` | `{ to, label }` | `TautanTombol` sekunder 44px + `ArrowLeft`, `aria-label` "Kembali ke {label}", kelas `no-print` |
+| `status` | `siap` (bawaan), `memuat`, `galat` | `memuat`: `aria-busy`, subjudul "Memuat…", `kerangka` atau 3 blok `KerangkaMemuat` (hanya blok berdenyut, `motion-reduce:animate-none`). `galat`: wajib `galat={{ pesan, bantuan?, ulangi? }}`; tipe memaksanya |
+| `className` | string | Ditempel di belakang, tanpa penggabung kelas |
+
+Galat: kartu `role="alert"`, ikon, `pesan` (apa yang belum terjadi), `bantuan` (bawaan "Data Anda tetap aman. Periksa koneksi, lalu coba lagi."), tombol "Coba lagi" bila `ulangi` ada. Jangan memasukkan `err.message` mentah.
+
+Tes: `src/test/design_system.test.tsx` ("Halaman (DS6)", 7 tes). Katalog: bagian "Halaman". Migrasi 40 pembungkus ada di sesi berikutnya; sampai itu, baseline `pembungkus-halaman` di `scripts/cek-desain.baseline.json` mencatat 40 sisa lama.
