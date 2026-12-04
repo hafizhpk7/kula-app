@@ -21,15 +21,15 @@ interface Props {
   sekarang?: Date;
 }
 
-const kolom = "w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+const kolom = "w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const chip = (aktif: boolean) =>
-  `min-h-[44px] px-3 rounded-full border text-[14px] font-medium cursor-pointer transition ${
+  `min-h-[44px] px-3 rounded-full border text-14 font-medium cursor-pointer transition ${
     aktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
   }`;
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
 
 /** Lembar cepat "Catat makan": bahan dan tanggal wajib, sisanya opsional. */
 export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah, teksturAwal, saran, onSimpan, sekarang }) => {
@@ -81,7 +81,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
   const saranTampil = saran.filter((s) => !m.bahan.some((b) => b.toLocaleLowerCase("id-ID") === s.toLocaleLowerCase("id-ID"))).slice(0, 8);
   const pesan = (n: string, t?: string) =>
     t ? (
-      <p id={id(`${n}-galat`)} role="alert" className="text-[13px] text-danger-text">
+      <p id={id(`${n}-galat`)} role="alert" className="text-13 text-danger-text">
         {t}
       </p>
     ) : null;
@@ -104,7 +104,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
     >
       <form id={id("form")} onSubmit={simpan} className="space-y-4" noValidate>
         <div className="space-y-2">
-          <label htmlFor={id("bahan")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("bahan")} className="text-13 font-medium text-text">
             Bahan
           </label>
           {m.bahan.length > 0 && (
@@ -114,7 +114,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
                   <button
                     type="button"
                     onClick={() => setM((x) => ({ ...x, bahan: x.bahan.filter((y) => y !== b) }))}
-                    className="min-h-[44px] pl-3 pr-2 rounded-full bg-primary-tint text-primary-text border border-primary/40 text-[14px] inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] pl-3 pr-2 rounded-full bg-primary-tint text-primary-text border border-primary/40 text-14 inline-flex items-center gap-1 cursor-pointer"
                     aria-label={`Hapus ${b}`}
                   >
                     {b}
@@ -145,7 +145,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
               <Plus className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <p id={id("bahan-bantu")} className="text-[12px] text-text-2">
+          <p id={id("bahan-bantu")} className="text-12 text-text-2">
             Pisahkan dengan koma. Paling banyak {BATAS_MAKAN.bahanMaks} bahan.
           </p>
           {saranTampil.length > 0 && (
@@ -161,7 +161,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={id("tanggal")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("tanggal")} className="text-13 font-medium text-text">
             Tanggal
           </label>
           <input
@@ -176,7 +176,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
         </div>
 
         <fieldset className="space-y-2">
-          <legend className="text-[13px] font-medium text-text">Reaksi anak (opsional)</legend>
+          <legend className="text-13 font-medium text-text">Reaksi anak (opsional)</legend>
           <div className="flex flex-wrap gap-2">
             {(Object.keys(LABEL_REAKSI_MAKAN) as ReaksiStimulasi[]).map((r) => (
               <button
@@ -193,7 +193,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
         </fieldset>
 
         <fieldset className="space-y-2">
-          <legend className="text-[13px] font-medium text-text">Tekstur (opsional)</legend>
+          <legend className="text-13 font-medium text-text">Tekstur (opsional)</legend>
           <div className="flex flex-wrap gap-2">
             {(Object.keys(LABEL_TEKSTUR) as TeksturMakan[]).map((t) => (
               <button
@@ -210,7 +210,7 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
         </fieldset>
 
         <div className="space-y-1">
-          <label htmlFor={id("porsi")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("porsi")} className="text-13 font-medium text-text">
             Porsi (opsional)
           </label>
           <div className="flex gap-2">
@@ -237,15 +237,15 @@ export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, uba
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={id("catatan")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("catatan")} className="text-13 font-medium text-text">
             Catatan (opsional)
           </label>
           <textarea id={id("catatan")} rows={2} value={m.catatan} onChange={(e) => setM((x) => ({ ...x, catatan: e.target.value }))} className={kolom} />
-          <p className="text-[12px] text-text-2">Tulis seperlunya. {m.catatan.trim().length} dari {BATAS_MAKAN.catatan} karakter.</p>
+          <p className="text-12 text-text-2">Tulis seperlunya. {m.catatan.trim().length} dari {BATAS_MAKAN.catatan} karakter.</p>
           {pesan("catatan", galat.catatan)}
         </div>
 
-        <label className="flex items-start gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+        <label className="flex items-start gap-3 min-h-[44px] text-14 text-text cursor-pointer">
           <input
             type="checkbox"
             checked={m.adaReaksiTidakBiasa}
