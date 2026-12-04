@@ -49,14 +49,14 @@ interface Props {
   foto?: KonfigFotoForm;
 }
 
-const kolom = "w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+const kolom = "w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
 
 const tombolFoto =
-  "min-h-[48px] px-3 rounded-control border border-border-strong bg-surface text-text text-[14px] font-medium inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer focus-within:ring-2 focus-within:ring-primary";
+  "min-h-[48px] px-3 rounded-control border border-border-strong bg-surface text-text text-14 font-medium inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer focus-within:ring-2 focus-within:ring-primary";
 const tombolHapusFoto =
   "absolute -top-2 -right-2 w-11 h-11 flex items-center justify-center rounded-full cursor-pointer [&>svg]:w-7 [&>svg]:h-7 [&>svg]:p-1.5 [&>svg]:rounded-full [&>svg]:bg-surface [&>svg]:border [&>svg]:border-border-strong [&>svg]:text-text";
 
@@ -158,7 +158,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
   const id = (n: string) => `${idDasar}-${n}`;
   const bantu = (n: string, teks?: string) =>
     teks ? (
-      <p id={id(`${n}-galat`)} role="alert" className="text-[13px] text-danger-text">
+      <p id={id(`${n}-galat`)} role="alert" className="text-13 text-danger-text">
         {teks}
       </p>
     ) : null;
@@ -188,7 +188,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
     >
       <form id={id("form")} onSubmit={simpan} className="space-y-4" noValidate>
         <div className="space-y-1">
-          <label htmlFor={id("judul")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("judul")} className="text-13 font-medium text-text">
             Judul
           </label>
           <input
@@ -206,7 +206,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={id("tanggal")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("tanggal")} className="text-13 font-medium text-text">
             Tanggal momen
           </label>
           <input
@@ -222,7 +222,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={id("catatan")} className="text-[13px] font-medium text-text">
+          <label htmlFor={id("catatan")} className="text-13 font-medium text-text">
             Catatan (opsional)
           </label>
           <textarea
@@ -234,13 +234,13 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
             aria-describedby={galat.catatan ? id("catatan-galat") : undefined}
             className={kolom}
           />
-          <p className="text-[12px] text-text-2 font-tabular">
+          <p className="text-12 text-text-2 font-tabular">
             {m.catatan.trim().length} dari {BATAS_JURNAL.catatan} karakter
           </p>
           {bantu("catatan", galat.catatan)}
         </div>
 
-        <label className="flex items-center gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+        <label className="flex items-center gap-3 min-h-[44px] text-14 text-text cursor-pointer">
           <input
             type="checkbox"
             checked={m.pertamaKali}
@@ -252,7 +252,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
 
         {opsiMilestone && (
           <div className="space-y-1">
-            <label htmlFor={id("milestone")} className="text-[13px] font-medium text-text">
+            <label htmlFor={id("milestone")} className="text-13 font-medium text-text">
               Terkait milestone (opsional)
             </label>
             <select
@@ -277,7 +277,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
 
         {foto ? (
           <div className="space-y-2" role="group" aria-labelledby={id("foto-judul")}>
-            <p id={id("foto-judul")} className="text-[13px] font-medium text-text">
+            <p id={id("foto-judul")} className="text-13 font-medium text-text">
               Foto (opsional)
             </p>
             {(fotoLama.length > 0 || fotoBaru) && (
@@ -314,7 +314,7 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
               </ul>
             )}
             {memproses && (
-              <p role="status" className="flex items-center gap-2 text-[13px] text-text-2">
+              <p role="status" className="flex items-center gap-2 text-13 text-text-2">
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 Memperkecil foto…
               </p>
@@ -333,13 +333,13 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
                 </label>
               </div>
             )}
-            {!foto.bolehTambah && jumlahFotoForm < MAKS_FOTO_PER_MOMEN && <p className="text-[12px] text-text-2">{PESAN_FOTO.penuh}</p>}
+            {!foto.bolehTambah && jumlahFotoForm < MAKS_FOTO_PER_MOMEN && <p className="text-12 text-text-2">{PESAN_FOTO.penuh}</p>}
             {galatFoto && (
-              <p role="alert" className="text-[13px] text-danger-text">
+              <p role="alert" className="text-13 text-danger-text">
                 {galatFoto}
               </p>
             )}
-            <p className="text-[12px] text-text-2">
+            <p className="text-12 text-text-2">
               {foto.tersinkron ? "Lokasi dan info kamera dihapus dari foto sebelum disimpan." : `${PESAN_FOTO.tamu} Lokasi dan info kamera dihapus dari foto.`}
             </p>
           </div>
@@ -350,12 +350,12 @@ export const FormMomenSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah
                 type="button"
                 disabled
                 aria-describedby={id("foto-info")}
-                className="w-full min-h-[44px] px-4 rounded-control border border-dashed border-border-strong text-text-2 text-[14px] inline-flex items-center justify-center gap-2 opacity-70 cursor-not-allowed"
+                className="w-full min-h-[44px] px-4 rounded-control border border-dashed border-border-strong text-text-2 text-14 inline-flex items-center justify-center gap-2 opacity-70 cursor-not-allowed"
               >
                 <Camera className="w-5 h-5" aria-hidden="true" />
                 Tambah foto
               </button>
-              <p id={id("foto-info")} className="text-[12px] text-text-2">
+              <p id={id("foto-info")} className="text-12 text-text-2">
                 Foto segera hadir.
               </p>
             </div>
