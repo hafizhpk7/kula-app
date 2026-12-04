@@ -13,7 +13,7 @@ export const InviteList: React.FC<{ invites: Invite[] }> = ({ invites }) => {
   const copyToClipboard = useCopy();
 
   if (invites.length === 0) {
-    return <p className="text-[13px] text-text-2 py-2">Belum ada undangan aktif.</p>;
+    return <p className="text-13 text-text-2 py-2">Belum ada undangan aktif.</p>;
   }
 
   return (
@@ -21,8 +21,8 @@ export const InviteList: React.FC<{ invites: Invite[] }> = ({ invites }) => {
       {invites.map((inv) => (
         <li key={inv.code} className="px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <span className="font-mono font-bold text-[15px] tracking-wider text-text">{formatInviteCode(inv.code)}</span>
-            <p className="text-[12px] text-text-2">
+            <span className="font-mono font-bold text-15 tracking-wider text-text">{formatInviteCode(inv.code)}</span>
+            <p className="text-12 text-text-2">
               Sebagai {RELATION_LABELS[inv.relation]} ({ROLE_LABELS[inv.role]}) • Berlaku sampai{" "}
               {new Date(inv.expiresAt).toLocaleDateString("id-ID", {
                 day: "numeric",
