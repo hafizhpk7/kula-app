@@ -4,6 +4,7 @@ import { Repeat, Search } from "lucide-react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Category, Wallet } from "../types";
 import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 
 export interface TransaksiFilters {
   categoryId: string;
@@ -31,9 +32,6 @@ interface Props {
   tanpaCari?: boolean;
 }
 
-const field =
-  "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
-
 /** Isian filter: dipakai di lembar (HP) dan di panel samping (desktop). idAwal mencegah id kembar. */
 export const TransaksiFilterFields: React.FC<{
   filters: TransaksiFilters;
@@ -49,33 +47,24 @@ export const TransaksiFilterFields: React.FC<{
   return (
     <div className="space-y-4 text-14">
       {!tanpaCari && (
-      <div className="space-y-1">
-        <label htmlFor={`${idAwal}-cari`} className="text-13 font-medium text-text">
-          Cari
-        </label>
+      <Field id={`${idAwal}-cari`} label="Cari">
         <div className="relative">
           <Search className="w-4 h-4 text-text-2 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            id={`${idAwal}-cari`}
+          <Isian
             type="text"
             value={filters.query}
             onChange={(e) => set({ query: e.target.value })}
             placeholder="Cari catatan atau kategori"
-            className={`${field} pl-9`}
+            className="pl-9"
           />
         </div>
-      </div>
+      </Field>
       )}
 
-      <div className="space-y-1">
-        <label htmlFor={`${idAwal}-kategori`} className="text-13 font-medium text-text">
-          Kategori
-        </label>
-        <select
-          id={`${idAwal}-kategori`}
+      <Field id={`${idAwal}-kategori`} label="Kategori">
+        <Pilihan
           value={filters.categoryId}
           onChange={(e) => set({ categoryId: e.target.value })}
-          className={field}
         >
           <option value="all">Semua kategori</option>
           {/* Dikelompokkan per jenis: "Lainnya" ada di pengeluaran dan di pemasukan */}
@@ -90,19 +79,14 @@ export const TransaksiFilterFields: React.FC<{
                 ))}
             </optgroup>
           ))}
-        </select>
-      </div>
+        </Pilihan>
+      </Field>
 
       {wallets.length > 1 && (
-        <div className="space-y-1">
-          <label htmlFor={`${idAwal}-dompet`} className="text-13 font-medium text-text">
-            Dompet
-          </label>
-          <select
-            id={`${idAwal}-dompet`}
+        <Field id={`${idAwal}-dompet`} label="Dompet">
+          <Pilihan
             value={filters.walletId}
             onChange={(e) => set({ walletId: e.target.value })}
-            className={field}
           >
             <option value="all">Semua dompet</option>
             {wallets.map((w) => (
@@ -110,19 +94,14 @@ export const TransaksiFilterFields: React.FC<{
                 {w.name} {w.archived ? "(Diarsipkan)" : ""}
               </option>
             ))}
-          </select>
-        </div>
+          </Pilihan>
+        </Field>
       )}
 
-      <div className="space-y-1">
-        <label htmlFor={`${idAwal}-anggota`} className="text-13 font-medium text-text">
-          Anggota
-        </label>
-        <select
-          id={`${idAwal}-anggota`}
+      <Field id={`${idAwal}-anggota`} label="Anggota">
+        <Pilihan
           value={filters.member}
           onChange={(e) => set({ member: e.target.value })}
-          className={field}
         >
           <option value="all">Semua anggota</option>
           <option value="me">Saya</option>
@@ -131,8 +110,8 @@ export const TransaksiFilterFields: React.FC<{
               {m.displayName}
             </option>
           ))}
-        </select>
-      </div>
+        </Pilihan>
+      </Field>
     </div>
   );
 };
