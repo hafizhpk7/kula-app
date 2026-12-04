@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import React from "react";
 import { describe, it, expect, vi } from "vitest";
 import fs from "fs";
 import path from "path";
@@ -9,6 +10,7 @@ import { Kartu, kelasKartu } from "../components/common/Kartu";
 import { Tombol, TautanTombol, kelasTombol } from "../components/common/Tombol";
 import { Field, Isian, Pilihan, IsianPanjang, bantuanId } from "../components/common/Field";
 import { errId } from "../components/common/FieldError";
+import { Halaman } from "../components/common/Halaman";
 
 describe("Kartu (DS2)", () => {
   it("varian memberi padding dan latar yang benar", () => {
@@ -230,5 +232,99 @@ describe("Token design system (DS2)", () => {
     expect(css).not.toContain("card-elevated");
     expect(css).not.toContain("--accent-hover");
     expect(css).not.toContain("--chart-insurance");
+  });
+});
+
+describe("Halaman (DS6)", () => {
+  const dalamRouter = (ui: React.ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
+
+  it("siap: judul h1, subjudul, aksi, isi; default jarak 4 dan lebar penuh", () => {
+    const { container } = dalamRouter(
+      <Halaman judul="Tagihan" subjudul="Bulan ini" aksi={<button>Ekspor</button>}>
+        <p>isi</p>
+      </Halaman>
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Tagihan" })).toBeInTheDocument();
+    expect(screen.getByText("Bulan ini")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ekspor" })).toBeInTheDocument();
+    expect(screen.getByText("isi")).toBeInTheDocument();
+    const akar = container.firstElementChild as HTMLElement;
+    expect(akar.className).toContain("space-y-4");
+    expect(akar.className).not.toContain("max-w-");
+    expect(akar).not.toHaveAttribute("aria-busy");
+  });
+
+  it("lebar dan jarak memetakan ke kelas", () => {
+    const { container } = dalamRouter(
+      <Halaman judul="A" lebar="duaKolom" jarak="5">
+        x
+      </Halaman>
+    );
+    const kelas = (container.firstElementChild as HTMLElement).className;
+    expect(kelas).toContain("max-w-[880px]");
+    expect(kelas).toContain("lg:max-w-5xl");
+    expect(kelas).toContain("space-y-5");
+  });
+
+  it("induk: tautan kembali dengan nama yang jelas, tersembunyi saat cetak", () => {
+    dalamRouter(
+      <Halaman judul="Ringkasan dokter" induk={{ to: "/bayi/tumbuh-kembang", label: "Tumbuh kembang" }}>
+        x
+      </Halaman>
+    );
+    const a = screen.getByRole("link", { name: "Kembali ke Tumbuh kembang" });
+    expect(a).toHaveAttribute("href", "/bayi/tumbuh-kembang");
+    expect(a.className).toContain("min-h-[44px]");
+    expect(a.parentElement).toHaveClass("no-print");
+  });
+
+  it("memuat: judul tetap tampil, isi dan aksi disembunyikan, aria-busy, hanya blok yang berdenyut", () => {
+    const { container } = dalamRouter(
+      <Halaman judul="Tagihan" status="memuat" aksi={<button>Ekspor</button>}>
+        <p>isi</p>
+      </Halaman>
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Tagihan" })).toBeInTheDocument();
+    expect(screen.getByText("Memuat…")).toBeInTheDocument();
+    expect(screen.queryByText("isi")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ekspor" })).toBeNull();
+    const akar = container.firstElementChild as HTMLElement;
+    expect(akar).toHaveAttribute("aria-busy", "true");
+    expect(akar.className).not.toContain("animate-pulse");
+    expect(akar.querySelectorAll(".animate-pulse").length).toBe(3);
+  });
+
+  it("memuat memakai kerangka sendiri bila diberikan", () => {
+    dalamRouter(
+      <Halaman judul="A" status="memuat" kerangka={<p>kerangka khusus</p>}>
+        x
+      </Halaman>
+    );
+    expect(screen.getByText("kerangka khusus")).toBeInTheDocument();
+  });
+
+  it("galat: role alert, pesan, bantuan bawaan, dan Coba lagi memanggil ulangi", () => {
+    const ulangi = vi.fn();
+    dalamRouter(
+      <Halaman judul="Tagihan" status="galat" galat={{ pesan: "Tagihan belum bisa dimuat.", ulangi }}>
+        <p>isi</p>
+      </Halaman>
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Tagihan" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Tagihan belum bisa dimuat.");
+    expect(screen.getByRole("alert")).toHaveTextContent("Data Anda tetap aman.");
+    expect(screen.queryByText("isi")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Coba lagi" }));
+    expect(ulangi).toHaveBeenCalledTimes(1);
+  });
+
+  it("galat tanpa ulangi tidak menampilkan tombol", () => {
+    dalamRouter(
+      <Halaman judul="A" status="galat" galat={{ pesan: "Gagal.", bantuan: "Hubungi kami." }}>
+        x
+      </Halaman>
+    );
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByText("Hubungi kami.")).toBeInTheDocument();
   });
 });
