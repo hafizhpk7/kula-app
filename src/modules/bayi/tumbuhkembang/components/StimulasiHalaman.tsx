@@ -21,8 +21,8 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
   const riwayat = useMemo(() => riwayatDicoba(profile.stimulasi, (id) => !!aktivitasDenganId(id)), [profile.stimulasi]);
   const baris = (r: (typeof riwayat)[number]) => (
     <li key={r.id} className="py-2.5 flex items-baseline justify-between gap-3">
-      <span className="text-[14px] text-text min-w-0 break-words">{aktivitasDenganId(r.aktivitasId)?.judul}</span>
-      <span className="text-[12px] text-text-2 shrink-0 text-right">
+      <span className="text-14 text-text min-w-0 break-words">{aktivitasDenganId(r.aktivitasId)?.judul}</span>
+      <span className="text-12 text-text-2 shrink-0 text-right">
         {formatIndonesianDate(r.tanggal, "d MMM")}
         {r.reaksi ? ` · ${LABEL_REAKSI[r.reaksi]}` : ""}
       </span>
@@ -35,17 +35,17 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
       <KartuStimulasi profile={profile} peran={stimulasi.peran} onSimpan={stimulasi.onSimpan} onHapus={stimulasi.onHapus} sekarang={sekarang} />
 
       <Kartu jarakIsi="2" aria-labelledby="stim-riwayat">
-        <h2 id="stim-riwayat" className="font-display text-[16px] text-text">
+        <h2 id="stim-riwayat" className="font-display text-16 text-text">
           Riwayat
         </h2>
         {riwayat.length === 0 ? (
-          <p className="text-[14px] text-text-2">Belum ada aktivitas yang dicoba.</p>
+          <p className="text-14 text-text-2">Belum ada aktivitas yang dicoba.</p>
         ) : (
           <>
             <ul className="divide-y divide-border">{riwayat.slice(0, MAKS_RIWAYAT_TAMPIL).map(baris)}</ul>
             {riwayat.length > MAKS_RIWAYAT_TAMPIL && (
               <details>
-                <summary className="min-h-[44px] flex items-center text-[14px] font-medium text-primary-text cursor-pointer">
+                <summary className="min-h-[44px] flex items-center text-14 font-medium text-primary-text cursor-pointer">
                   Lihat semua riwayat ({riwayat.length})
                 </summary>
                 <ul className="divide-y divide-border">{riwayat.slice(MAKS_RIWAYAT_TAMPIL).map(baris)}</ul>
