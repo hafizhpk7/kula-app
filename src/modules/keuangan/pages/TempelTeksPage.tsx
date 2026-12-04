@@ -8,6 +8,7 @@ import { useFinance } from "../state/FinanceContext";
 import { buatBatchId, DrafUraian, HasilTangkap, keMasukanDraf, periksaDuplikat, RiwayatTangkap, tanggalJamWib, uraikanNotifikasi } from "../tangkap";
 import { ambilBagikan, bawaKeAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const MAKS_ITEM = 20;
 const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
@@ -175,9 +176,9 @@ export const TempelTeksPage: React.FC = () => {
             <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
               Buka Perlu dicek
             </Link>
-            <button type="button" onClick={ulang} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition">
+            <Tombol nada="sekunder" onClick={ulang}>
               Tempel lagi
-            </button>
+            </Tombol>
           </div>
         </Kartu>
       ) : (
@@ -198,15 +199,13 @@ export const TempelTeksPage: React.FC = () => {
               placeholder="Tempel di sini. Beberapa notifikasi boleh sekaligus, pisahkan dengan baris kosong."
               className={`${kelasInput} resize-y`}
             />
-            <button
-              type="button"
+            <Tombol
               onClick={() => void baca(teks)}
               disabled={!teks.trim()}
-              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ClipboardPaste className="w-4 h-4" aria-hidden="true" />
               <span>Baca teks</span>
-            </button>
+            </Tombol>
           </Kartu>
 
           {butir && (
@@ -220,14 +219,12 @@ export const TempelTeksPage: React.FC = () => {
                   {catatTanpaArah} butir kemungkinan hanya pindah dana antar dompet sendiri. Pilih arahnya bila ingin ikut dicatat.
                 </p>
               )}
-              <button
-                type="button"
+              <Tombol ukuran="besar" penuh
                 onClick={() => void masukkan()}
                 disabled={sibuk || siap.length === 0 || !bolehUbahDraf}
-                className="w-full px-5 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-15 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {siap.length > 0 ? `Masukkan ${siap.length} ke Perlu dicek` : "Tidak ada yang bisa dimasukkan"}
-              </button>
+              </Tombol>
             </section>
           )}
         </>
