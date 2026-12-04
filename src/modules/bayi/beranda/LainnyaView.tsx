@@ -26,7 +26,7 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
       <PageHeader title="Lainnya" subtitle={panggilan} />
 
       <section aria-labelledby="lainnya-fitur" className="space-y-3">
-        <h2 id="lainnya-fitur" className="font-display text-[16px] text-text">
+        <h2 id="lainnya-fitur" className="font-display text-16 text-text">
           Semua fitur
         </h2>
         <GridFitur judul="Semua fitur Bayi">
@@ -40,8 +40,8 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
         <Link to="/bayi/pengaturan" state={{ dari: "lainnya" }} className={baris}>
           <Settings className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
           <span className="flex-1 min-w-0">
-            <span className="block text-[15px] font-semibold text-text">Pengaturan Bayi</span>
-            <span className="block text-[12px] text-text-2">Anak, ekspor jadwal, rujukan medis, hapus data</span>
+            <span className="block text-15 font-semibold text-text">Pengaturan Bayi</span>
+            <span className="block text-12 text-text-2">Anak, ekspor jadwal, rujukan medis, hapus data</span>
           </span>
           <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -49,8 +49,8 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
           <Link to="/bantuan" state={{ dari: "lainnya" }} className={baris}>
             <LifeBuoy className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-semibold text-text">Bantuan</span>
-              <span className="block text-[12px] text-text-2">Panduan memakai Bayi dan Keuangan</span>
+              <span className="block text-15 font-semibold text-text">Bantuan</span>
+              <span className="block text-12 text-text-2">Panduan memakai Bayi dan Keuangan</span>
             </span>
             <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
           </Link>
@@ -58,8 +58,8 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
         <button type="button" className={baris} onClick={() => setBantuan(true)}>
           <HelpCircle className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
           <span className="flex-1 min-w-0">
-            <span className="block text-[15px] font-semibold text-text">Bantuan dan sumber</span>
-            <span className="block text-[12px] text-text-2">Catatan jadwal, biaya, dan batasan</span>
+            <span className="block text-15 font-semibold text-text">Bantuan dan sumber</span>
+            <span className="block text-12 text-text-2">Catatan jadwal, biaya, dan batasan</span>
           </span>
           <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </button>
@@ -69,19 +69,19 @@ export const LainnyaView: React.FC<Props> = ({ tumbuhKembang, panggilan }) => {
         <div className="space-y-4">
           {tumbuhKembang && <DisclaimerTumbuhKembang />}
           <section aria-labelledby="bantuan-imunisasi" className="space-y-2">
-            <h3 id="bantuan-imunisasi" className="text-[14px] font-semibold text-text">
+            <h3 id="bantuan-imunisasi" className="text-14 font-semibold text-text">
               Catatan jadwal dan biaya imunisasi
             </h3>
             <dl className="space-y-2.5">
               {ASSUMPTIONS_AND_NOTES.map((n) => (
                 <div key={n.topik}>
-                  <dt className="text-[13px] font-semibold text-text">{n.topik}</dt>
-                  <dd className="text-[13px] text-text-2 leading-relaxed">{n.keterangan}</dd>
+                  <dt className="text-13 font-semibold text-text">{n.topik}</dt>
+                  <dd className="text-13 text-text-2 leading-relaxed">{n.keterangan}</dd>
                 </div>
               ))}
             </dl>
           </section>
-          <Link to="/bayi/info-vaksin" className="inline-flex items-center gap-1 min-h-[44px] text-[14px] font-medium text-primary-text hover:underline">
+          <Link to="/bayi/info-vaksin" className="inline-flex items-center gap-1 min-h-[44px] text-14 font-medium text-primary-text hover:underline">
             Buka Info vaksin
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </Link>
