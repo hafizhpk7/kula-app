@@ -8,6 +8,7 @@ import { bisaHapusMomen, bisaUbahMomen, KonteksPeran } from "../../tumbuhkembang
 import { bangunMakan, HasilValidasiMakan, KONTEN_MPASI, LABEL_REAKSI_MAKAN, LABEL_TEKSTUR, makananDicoba, posisiTahap } from "../logika";
 import { CatatMakanSheet } from "./CatatMakanSheet";
 import { PanduanReaksi } from "./PanduanReaksi";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -21,7 +22,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
@@ -57,7 +57,7 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
       <PageHeader title="MPASI" subtitle={profile.panggilan} />
 
       {/* Tahap sekarang */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="mpasi-tahap">
+      <Kartu jarakIsi="3" aria-labelledby="mpasi-tahap">
         <h2 id="mpasi-tahap" className="font-display text-[16px] text-text">
           Tahap sekarang
         </h2>
@@ -109,10 +109,10 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
           <span className="flex-1">Sumber dan anjuran umum</span>
           <ChevronRight className="w-5 h-5 shrink-0" aria-hidden="true" />
         </button>
-      </section>
+      </Kartu>
 
       {/* Makanan yang sudah dicoba */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="mpasi-dicoba">
+      <Kartu jarakIsi="3" aria-labelledby="mpasi-dicoba">
         <h2 id="mpasi-dicoba" className="font-display text-[16px] text-text">
           Makanan yang sudah dicoba
         </h2>
@@ -146,7 +146,7 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
             ))}
           </ul>
         )}
-      </section>
+      </Kartu>
 
       {/* Riwayat satu bahan: ubah dan hapus per catatan */}
       <BottomSheet isOpen={!!bahanTerpilih} onClose={() => { setBukaBahan(null); setKonfirmHapus(null); }} title={bahanTerpilih?.nama ?? "Bahan"} titleId="mpasi-bahan">
