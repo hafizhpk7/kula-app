@@ -7,6 +7,8 @@ import { formatRupiah } from "../../../utils/calc";
 import { READING_MAX } from "../../../config/layout";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
+import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 import { MODULE_REGISTRY } from "../../registry";
 import { MonthSelector } from "../components/MonthSelector";
 import { useCatatTransaksi } from "../components/FinanceLayout";
@@ -118,7 +120,7 @@ export const TransaksiPage: React.FC = () => {
                   role="radio"
                   aria-checked={typeFilter === s.id}
                   onClick={() => setTypeFilter(s.id)}
-                  className={`px-3.5 min-h-[44px] rounded-full text-[13px] font-medium transition cursor-pointer ${
+                  className={`px-3.5 min-h-[44px] rounded-full text-13 font-medium transition cursor-pointer ${
                     typeFilter === s.id ? "bg-surface text-text border border-border shadow-2xs" : "text-text-2 hover:text-text"
                   }`}
                 >
@@ -126,19 +128,14 @@ export const TransaksiPage: React.FC = () => {
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => setFilterOpen(true)}
-              className="lg:hidden px-3.5 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer hover:bg-surface-sunken transition"
-            >
-              <SlidersHorizontal className="w-4 h-4" />
+            <Tombol nada="sekunder" ikon={SlidersHorizontal} onClick={() => setFilterOpen(true)} className="lg:hidden">
               <span>Filter</span>
               {filterAktif > 0 && (
-                <span className="min-w-5 h-5 px-1 rounded-full bg-mod-uang text-mod-uang-fg text-[12px] font-semibold flex items-center justify-center">
+                <span className="min-w-5 h-5 px-1 rounded-full bg-mod-uang text-mod-uang-fg text-12 font-semibold flex items-center justify-center">
                   {filterAktif}
                 </span>
               )}
-            </button>
+            </Tombol>
           </div>
 
           {/* Cari langsung di halaman (HP); di desktop ada di panel samping */}
@@ -150,12 +147,12 @@ export const TransaksiPage: React.FC = () => {
               onChange={(e) => setFilters({ ...filters, query: e.target.value })}
               placeholder="Cari catatan atau kategori"
               aria-label="Cari transaksi"
-              className="w-full pl-10 pr-3 py-2 text-[15px] rounded-full border border-border bg-surface text-text min-h-[44px]"
+              className="w-full pl-10 pr-3 py-2 text-15 rounded-full border border-border bg-surface text-text min-h-[44px]"
             />
           </div>
 
           {/* Total sesuai filter */}
-          <p className="text-[13px] text-text-2 lg:hidden">
+          <p className="text-13 text-text-2 lg:hidden">
             Keluar <strong className="text-text font-semibold font-tabular">−{formatRupiah(totalKeluar)}</strong> · Masuk{" "}
             <strong className="text-primary-text font-semibold font-tabular">+{formatRupiah(totalMasuk)}</strong>
           </p>
@@ -165,16 +162,15 @@ export const TransaksiPage: React.FC = () => {
               title="Tidak ada yang cocok"
               description="Coba ubah jenis, kategori, atau kata kunci pencarian."
               action={
-                <button
-                  type="button"
+                <Tombol
+                  nada="sekunder"
                   onClick={() => {
                     setTypeFilter("all");
                     setFilters(FILTER_TRANSAKSI_AWAL);
                   }}
-                  className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-[14px] font-medium cursor-pointer hover:bg-surface-sunken transition"
                 >
                   Reset filter
-                </button>
+                </Tombol>
               }
             />
           ) : (
@@ -182,14 +178,10 @@ export const TransaksiPage: React.FC = () => {
               {groupedData.map((group) => {
                 const net = group.entries.reduce((s, e) => s + (e.type === "income" ? e.amount : -e.amount), 0);
                 return (
-                  <section
-                    key={group.date}
-                    aria-label={labelHari(group.date)}
-                    className="bg-surface rounded-card border border-border overflow-hidden shadow-[var(--shadow-card)]"
-                  >
+                  <Kartu as="section" varian="tanpaPadding" key={group.date} aria-label={labelHari(group.date)}>
                     <div className="bg-surface-sunken/60 px-4 py-2.5 border-b border-border flex items-center justify-between">
-                      <span className="text-[13px] font-medium text-text">{labelHari(group.date)}</span>
-                      <span className="text-[13px] text-text-2 font-tabular">{signed(net)}</span>
+                      <span className="text-13 font-medium text-text">{labelHari(group.date)}</span>
+                      <span className="text-13 text-text-2 font-tabular">{signed(net)}</span>
                     </div>
 
                     <div className="divide-y divide-border">
@@ -226,15 +218,15 @@ export const TransaksiPage: React.FC = () => {
                           >
                             <div className="space-y-0.5 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[14px] font-medium text-text truncate">{catName}</span>
+                                <span className="text-14 font-medium text-text truncate">{catName}</span>
                                 {FEATURES.fotoStruk && entry.fotoStrukId && (
-                                  <span className="text-[12px] px-2 py-0.5 rounded-full bg-surface-sunken text-text-2 font-medium border border-border inline-flex items-center gap-1">
+                                  <span className="text-12 px-2 py-0.5 rounded-full bg-surface-sunken text-text-2 font-medium border border-border inline-flex items-center gap-1">
                                     <Camera className="w-3 h-3" aria-hidden="true" />
                                     <span>Ada foto struk</span>
                                   </span>
                                 )}
                                 {entry.source === "vaccine" && (
-                                  <span className="text-[12px] px-2 py-0.5 rounded-full bg-info-tint text-info font-medium border border-info/20 flex items-center gap-1">
+                                  <span className="text-12 px-2 py-0.5 rounded-full bg-info-tint text-info font-medium border border-info/20 flex items-center gap-1">
                                     <span>Dari jadwal vaksin</span>
                                     <Link
                                       to={bayiBiayaPath}
@@ -248,7 +240,7 @@ export const TransaksiPage: React.FC = () => {
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[12px] text-text-2 line-clamp-2 break-words" title={entry.note || undefined}>
+                              <p className="text-12 text-text-2 line-clamp-2 break-words" title={entry.note || undefined}>
                                 {[
                                   tampilDompet ? config.wallets?.[entry.walletId || "default"]?.name : "",
                                   entry.note,
@@ -260,7 +252,7 @@ export const TransaksiPage: React.FC = () => {
                             </div>
 
                             <span
-                              className={`text-[14px] font-bold font-tabular shrink-0 ${
+                              className={`text-14 font-bold font-tabular shrink-0 ${
                                 isIncome ? "text-primary-text" : "text-text"
                               }`}
                             >
@@ -271,7 +263,7 @@ export const TransaksiPage: React.FC = () => {
                         );
                       })}
                     </div>
-                  </section>
+                  </Kartu>
                 );
               })}
             </div>
@@ -281,10 +273,10 @@ export const TransaksiPage: React.FC = () => {
         {/* Panel samping (desktop): ringkasan sesuai filter dan filter langsung, tanpa lembar */}
         <aside
           aria-label="Ringkasan dan filter"
-          className="hidden lg:block sticky top-4 bg-surface rounded-card border border-border p-5 space-y-4 shadow-[var(--shadow-card)]"
+          className={`${kelasKartu()} hidden lg:block sticky top-4 space-y-4`}
         >
-          <h2 className="font-display text-[16px] text-text">Ringkasan</h2>
-          <dl className="space-y-1.5 text-[13px]">
+          <h2 className="font-display text-16 text-text">Ringkasan</h2>
+          <dl className="space-y-1.5 text-13">
             <div className="flex justify-between gap-3">
               <dt className="text-text-2">Keluar</dt>
               <dd className="font-semibold text-text font-tabular">−{formatRupiah(totalKeluar)}</dd>
@@ -312,16 +304,15 @@ export const TransaksiPage: React.FC = () => {
               idAwal="tfp"
             />
             {(filterAktif > 0 || typeFilter !== "all") && (
-              <button
-                type="button"
+              <Tombol
+                nada="sekunder"
                 onClick={() => {
                   setTypeFilter("all");
                   setFilters(FILTER_TRANSAKSI_AWAL);
                 }}
-                className="px-4 min-h-[44px] rounded-full border border-border-strong text-text text-[13px] font-medium cursor-pointer hover:bg-surface-sunken transition"
               >
                 Hapus filter
-              </button>
+              </Tombol>
             )}
           </div>
         </aside>
