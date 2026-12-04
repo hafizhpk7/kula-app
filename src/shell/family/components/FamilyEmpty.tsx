@@ -20,7 +20,7 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
   return (
     <div className="space-y-5 max-w-xl animate-fadeIn">
       {notice && (
-        <div className="p-4 rounded-card border border-warning/40 bg-warning-tint text-text text-[13px] flex items-center justify-between gap-3">
+        <div className="p-4 rounded-card border border-warning/40 bg-warning-tint text-text text-13 flex items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
             <p>{notice === "removed" ? "Anda tidak lagi tergabung di keluarga ini." : "Keluarga ini sudah dihapus."}</p>
@@ -38,7 +38,7 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
 
       <div className="text-center space-y-2 pt-2">
         <KuraBerenang className="kura-bob w-24 h-auto mx-auto" />
-        <p className="text-[14px] text-text-2">Belum tergabung di keluarga. Buat yang baru atau gabung dengan kode.</p>
+        <p className="text-14 text-text-2">Belum tergabung di keluarga. Buat yang baru atau gabung dengan kode.</p>
       </div>
 
       <button type="button" onClick={() => setBuatOpen(true)} className={pilihan}>
@@ -46,8 +46,8 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
           <Users className="w-5 h-5" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[16px] font-display text-text">Buat keluarga</span>
-          <span className="block text-[12px] text-text-2">Kelola catatan dan keuangan bersama pasangan atau wali.</span>
+          <span className="block text-16 font-display text-text">Buat keluarga</span>
+          <span className="block text-12 text-text-2">Kelola catatan dan keuangan bersama pasangan atau wali.</span>
         </span>
         <ChevronRight className="w-5 h-5 text-text-2 shrink-0" />
       </button>
@@ -57,8 +57,8 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
           <KeyRound className="w-5 h-5" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[16px] font-display text-text">Gabung dengan kode</span>
-          <span className="block text-[12px] text-text-2">Sudah punya kode undangan dari keluarga?</span>
+          <span className="block text-16 font-display text-text">Gabung dengan kode</span>
+          <span className="block text-12 text-text-2">Sudah punya kode undangan dari keluarga?</span>
         </span>
         <ChevronRight className="w-5 h-5 text-text-2 shrink-0" />
       </button>
