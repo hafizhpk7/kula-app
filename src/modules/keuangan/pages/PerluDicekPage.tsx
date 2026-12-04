@@ -15,6 +15,7 @@ import { FotoStrukField } from "../components/FotoStrukField";
 import { FEATURES as FITUR } from "../../../config/features";
 import { kemungkinanDuplikat } from "../draf/duplikat";
 import { jenisKeTipe } from "../draf/normalisasi";
+import { Kartu } from "../../../components/common/Kartu";
 
 const SUMBER: Record<SumberDraf, string> = { csv: "CSV", tempel: "Ditempel", bagikan: "Dibagikan", android: "Android" };
 
@@ -101,7 +102,7 @@ export const PerluDicekPage: React.FC = () => {
             {FEATURES.tangkapTeks && (
               <Link
                 to="/keuangan-keluarga/tempel"
-                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
+                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
               >
                 <ClipboardPaste className="w-4 h-4" aria-hidden="true" />
                 <span>Tempel teks</span>
@@ -110,7 +111,7 @@ export const PerluDicekPage: React.FC = () => {
             {FEATURES.imporCsv && (
               <Link
                 to="/keuangan-keluarga/impor"
-                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
+                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
               >
                 <FileUp className="w-4 h-4" aria-hidden="true" />
                 <span>Impor CSV</span>
@@ -143,11 +144,11 @@ export const PerluDicekPage: React.FC = () => {
         />
       ) : (
         <>
-          <p className="text-[13px] text-text-2">
+          <p className="text-13 text-text-2">
             Belum tercatat sebagai transaksi. Periksa lalu ketuk Catat, atau Buang kalau bukan transaksi Anda.
           </p>
           {FEATURES.tangkapTeks && bolehUbahDraf && (
-            <p className="text-[13px] text-text-2">
+            <p className="text-13 text-text-2">
               Notifikasi tidak terbaca benar?{" "}
               <Link to="/keuangan-keluarga/ajari" className="text-primary-text font-medium underline">
                 Ajari Kula
@@ -156,7 +157,7 @@ export const PerluDicekPage: React.FC = () => {
           )}
 
           {!bolehUbahDraf && (
-            <p role="note" className="text-[13px] text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
+            <p role="note" className="text-13 text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
               Hanya admin keluarga yang bisa mencatat atau membuang draf. Anda bisa melihatnya di sini.
             </p>
           )}
@@ -167,7 +168,7 @@ export const PerluDicekPage: React.FC = () => {
                 type="button"
                 onClick={() => setDipilih(new Set(siap.map((d) => d.id)))}
                 disabled={siap.length === 0}
-                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
+                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
               >
                 Pilih yang siap ({siap.length})
               </button>
@@ -177,7 +178,7 @@ export const PerluDicekPage: React.FC = () => {
                     type="button"
                     onClick={catatBanyak}
                     disabled={sibuk || terpilihSiap.length === 0}
-                    className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[13px] font-semibold cursor-pointer transition disabled:opacity-50"
+                    className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-13 font-semibold cursor-pointer transition disabled:opacity-50"
                   >
                     Catat {terpilihSiap.length} draf
                   </button>
@@ -185,12 +186,12 @@ export const PerluDicekPage: React.FC = () => {
                     type="button"
                     onClick={() => buang(terpilih.map((d) => d.id))}
                     disabled={sibuk}
-                    className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
+                    className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
                   >
                     Buang {terpilih.length}
                   </button>
                   {terpilih.length > terpilihSiap.length && (
-                    <span className="text-[12px] text-text-2">{terpilih.length - terpilihSiap.length} tanpa kategori tidak ikut dicatat.</span>
+                    <span className="text-12 text-text-2">{terpilih.length - terpilihSiap.length} tanpa kategori tidak ikut dicatat.</span>
                   )}
                 </>
               )}
@@ -205,7 +206,7 @@ export const PerluDicekPage: React.FC = () => {
               const masuk = d.jenis === "masuk";
               const dobel = duplikat.has(d.id);
               return (
-                <li key={d.id} className="bg-surface rounded-card border border-border p-4 space-y-3 shadow-[var(--shadow-card)]">
+                <Kartu as="li" varian="rapat" jarakIsi="3" key={d.id}>
                   <div className="flex items-start gap-3">
                     {bolehUbahDraf && (
                       <label className="w-11 h-11 -ml-2 -mt-1.5 shrink-0 flex items-center justify-center cursor-pointer">
@@ -219,14 +220,14 @@ export const PerluDicekPage: React.FC = () => {
                       </label>
                     )}
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="text-[14px] font-medium text-text break-words">{judul}</p>
-                      <p className="text-[12px] text-text-2">
+                      <p className="text-14 font-medium text-text break-words">{judul}</p>
+                      <p className="text-12 text-text-2">
                         {d.merchant ? `${d.penyedia} · ` : ""}
                         {formatIndonesianDate(d.tanggal)}
                         {d.jam ? ` · ${d.jam}` : ""} · {SUMBER[d.sumber]}
                       </p>
                     </div>
-                    <span className={`text-[14px] font-bold font-tabular shrink-0 ${masuk ? "text-primary-text" : "text-text"}`}>
+                    <span className={`text-14 font-bold font-tabular shrink-0 ${masuk ? "text-primary-text" : "text-text"}`}>
                       {masuk ? "+" : "−"}
                       {formatRupiah(d.nominal)}
                     </span>
@@ -235,13 +236,13 @@ export const PerluDicekPage: React.FC = () => {
                   {(dobel || d.keyakinan === "rendah") && (
                     <div className="flex flex-wrap gap-2">
                       {dobel && (
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2.5 py-1 rounded-full bg-warning-tint text-warning-text border border-warning/30">
+                        <span className="inline-flex items-center gap-1 text-12 font-medium px-2.5 py-1 rounded-full bg-warning-tint text-warning-text border border-warning/30">
                           <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
                           Kemungkinan duplikat
                         </span>
                       )}
                       {d.keyakinan === "rendah" && (
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 border border-border">
+                        <span className="inline-flex items-center gap-1 text-12 font-medium px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 border border-border">
                           Uraian kurang pasti
                         </span>
                       )}
@@ -249,7 +250,7 @@ export const PerluDicekPage: React.FC = () => {
                   )}
 
                   <div className="space-y-1">
-                    <label htmlFor={`kat-${d.id}`} className="text-[12px] font-medium text-text-2">
+                    <label htmlFor={`kat-${d.id}`} className="text-12 font-medium text-text-2">
                       Kategori
                     </label>
                     <select
@@ -258,7 +259,7 @@ export const PerluDicekPage: React.FC = () => {
                       value={kategori}
                       disabled={!bolehUbahDraf}
                       onChange={(e) => ubahKategoriUsulan(d.id, e.target.value)}
-                      className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                      className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                     >
                       <option value="" disabled>
                         Pilih kategori
@@ -273,7 +274,7 @@ export const PerluDicekPage: React.FC = () => {
 
                   {tampilAnak && d.jenis === "keluar" && (
                     <div className="space-y-1">
-                      <label htmlFor={`anak-${d.id}`} className="text-[12px] font-medium text-text-2">
+                      <label htmlFor={`anak-${d.id}`} className="text-12 font-medium text-text-2">
                         Untuk anak
                       </label>
                       <select
@@ -282,7 +283,7 @@ export const PerluDicekPage: React.FC = () => {
                         value={anakPilih[d.id] ?? ""}
                         disabled={!bolehUbahDraf}
                         onChange={(e) => setAnakPilih((p) => ({ ...p, [d.id]: e.target.value }))}
-                        className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                        className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                       >
                         <option value="">Biaya bersama (tanpa label)</option>
                         {daftarAnak.map((a) => (
@@ -312,7 +313,7 @@ export const PerluDicekPage: React.FC = () => {
                         }}
                       />
                       {pesanFoto[d.id] && (
-                        <p role="alert" className="text-[13px] text-danger-text font-medium">
+                        <p role="alert" className="text-13 text-danger-text font-medium">
                           {pesanFoto[d.id]}
                         </p>
                       )}
@@ -326,7 +327,7 @@ export const PerluDicekPage: React.FC = () => {
                         aria-label={`Catat ${judul}`}
                         onClick={() => catatSatu(d)}
                         disabled={!kategori || sibuk}
-                        className="flex-1 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[14px] font-semibold cursor-pointer transition inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        className="flex-1 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
                       >
                         <Check className="w-4 h-4" aria-hidden="true" />
                         <span>Catat</span>
@@ -336,15 +337,15 @@ export const PerluDicekPage: React.FC = () => {
                         aria-label={`Buang ${judul}`}
                         onClick={() => buang([d.id])}
                         disabled={sibuk}
-                        className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[14px] font-medium cursor-pointer hover:bg-surface-sunken transition inline-flex items-center gap-1.5 disabled:opacity-50"
+                        className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition inline-flex items-center gap-1.5 disabled:opacity-50"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                         <span>Buang</span>
                       </button>
                     </div>
                   )}
-                  {bolehUbahDraf && !kategori && <p className="text-[12px] text-text-2">Pilih kategori dulu supaya bisa dicatat.</p>}
-                </li>
+                  {bolehUbahDraf && !kategori && <p className="text-12 text-text-2">Pilih kategori dulu supaya bisa dicatat.</p>}
+                </Kartu>
               );
             })}
           </ul>
