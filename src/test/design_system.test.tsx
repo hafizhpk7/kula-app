@@ -142,6 +142,7 @@ describe("Field (DS2)", () => {
     expect(isian.tagName).toBe("INPUT");
     expect(isian).toHaveAttribute("id", "tx-note");
     expect(isian).not.toHaveAttribute("aria-invalid");
+    expect(isian.className).not.toContain("border-danger");
     expect(isian.className).toContain("min-h-[44px]");
   });
 
@@ -156,6 +157,8 @@ describe("Field (DS2)", () => {
     expect(isian.getAttribute("aria-describedby")?.split(" ")).toEqual([bantuanId("tx-amount"), errId("tx-amount")]);
     expect(screen.getByRole("alert")).toHaveTextContent("Nominal belum diisi.");
     expect(isian).toHaveAccessibleDescription("Tanpa titik Nominal belum diisi.");
+    // aturan global aria-invalid kalah spesifisitas; batas merah lewat kelas
+    expect(isian.className).toContain("border-danger");
   });
 
   it("aria-describedby milik kontrol digabung, bukan ditimpa", () => {

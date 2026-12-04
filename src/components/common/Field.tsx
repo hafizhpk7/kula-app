@@ -50,8 +50,10 @@ export const Field: React.FC<FieldProps> = ({ id, label, bantuan, galat, labelTe
 };
 
 const LATAR: Record<LatarIsian, string> = { biasa: "bg-surface", cekung: "bg-surface-sunken" };
-// Warna batas tidak diatur di sini: aturan global index.css memakai --field-border (>= 3:1) dan --danger-text bila aria-invalid.
+// Warna batas normal diatur aturan global index.css (--field-border, >= 3:1). Aturan global untuk aria-invalid
+// kalah spesifisitas dari aturan itu, jadi kolom bergalat diberi kelas border-danger (pola yang sama di halaman lain).
 const KONTROL = "w-full px-3 py-2 text-15 rounded-control border text-text";
+const kelasBatas = (invalid: unknown) => (invalid === true || invalid === "true" ? "border-danger" : "");
 
 /** Atribut dari Field; atribut yang dikirim langsung ke kontrol menang, aria-describedby digabung. */
 function useAtributField(props: { id?: string; "aria-invalid"?: React.AriaAttributes["aria-invalid"]; "aria-describedby"?: string }) {
@@ -69,7 +71,7 @@ interface IsianProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 export const Isian = React.forwardRef<HTMLInputElement, IsianProps>(({ latar = "biasa", className = "", ...rest }, ref) => {
   const aria = useAtributField(rest);
-  return <input ref={ref} {...rest} {...aria} className={`${KONTROL} min-h-[44px] ${LATAR[latar]} ${className}`.trim()} />;
+  return <input ref={ref} {...rest} {...aria} className={`${KONTROL} min-h-[44px] ${LATAR[latar]} ${kelasBatas(aria["aria-invalid"])} ${className}`.trim()} />;
 });
 Isian.displayName = "Isian";
 
@@ -78,7 +80,7 @@ interface PilihanProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 }
 export const Pilihan = React.forwardRef<HTMLSelectElement, PilihanProps>(({ latar = "biasa", className = "", ...rest }, ref) => {
   const aria = useAtributField(rest);
-  return <select ref={ref} {...rest} {...aria} className={`${KONTROL} min-h-[44px] ${LATAR[latar]} ${className}`.trim()} />;
+  return <select ref={ref} {...rest} {...aria} className={`${KONTROL} min-h-[44px] ${LATAR[latar]} ${kelasBatas(aria["aria-invalid"])} ${className}`.trim()} />;
 });
 Pilihan.displayName = "Pilihan";
 
@@ -88,7 +90,7 @@ interface IsianPanjangProps extends React.TextareaHTMLAttributes<HTMLTextAreaEle
 export const IsianPanjang = React.forwardRef<HTMLTextAreaElement, IsianPanjangProps>(
   ({ latar = "biasa", className = "", ...rest }, ref) => {
     const aria = useAtributField(rest);
-    return <textarea ref={ref} {...rest} {...aria} className={`${KONTROL} ${LATAR[latar]} ${className}`.trim()} />;
+    return <textarea ref={ref} {...rest} {...aria} className={`${KONTROL} ${LATAR[latar]} ${kelasBatas(aria["aria-invalid"])} ${className}`.trim()} />;
   }
 );
 IsianPanjang.displayName = "IsianPanjang";

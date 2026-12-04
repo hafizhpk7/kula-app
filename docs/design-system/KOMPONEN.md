@@ -177,7 +177,7 @@ interface IsianPanjangProps extends React.TextareaHTMLAttributes<HTMLTextAreaEle
 
 **Tata letak `Field`**: `space-y-1.5`; label `text-13 font-medium text-text` (82 dari 121 label sekarang); bantuan `text-12 text-text-2`; galat lewat `FieldError` di bawah kontrol.
 
-**Gaya kontrol**: `w-full px-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px]`; `latar="cekung"` mengganti `bg-surface` dengan `bg-surface-sunken`. `IsianPanjang` tanpa `min-h-[44px]` (pakai `rows`). Warna batas tidak diatur komponen: aturan global `index.css` sudah memakai `--field-border` (≥ 3:1) dan `--danger-text` bila `aria-invalid`. Ukuran 16px di layar sentuh juga sudah diurus aturan global.
+**Gaya kontrol**: `w-full px-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px]`; `latar="cekung"` mengganti `bg-surface` dengan `bg-surface-sunken`. `IsianPanjang` tanpa `min-h-[44px]` (pakai `rows`). Warna batas normal diatur aturan global `index.css` (`--field-border`, ≥ 3:1). **Koreksi saat implementasi**: aturan global untuk `aria-invalid` kalah spesifisitas dari aturan `--field-border`, jadi kolom bergalat diberi kelas `border-danger` oleh komponen (pola yang sama dengan halaman lain). Ukuran 16px di layar sentuh juga sudah diurus aturan global.
 
 **Perilaku**
 - `Field` membagikan `id`, `aria-invalid`, dan `aria-describedby` (galat + bantuan) ke kontrol lewat konteks React. Kontrol yang dipakai tanpa `Field` tetap jalan, tapi wajib diberi `aria-label` atau `<label>` sendiri.
