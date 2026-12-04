@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Plus, Trash2, Edit2 } from "lucide-react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { createNewProfile } from "../../../data/seed";
 import { JenisKelamin, Profile } from "../../../types";
 import { getChildAge, todayLocal } from "../../../utils/dates";
@@ -9,6 +8,7 @@ import { FEATURES } from "../../../config/features";
 import { FieldUsiaKehamilan } from "../tumbuhkembang/components/FieldUsiaKehamilan";
 import { FieldJenisKelamin } from "../tumbuhkembang/components/FieldJenisKelamin";
 import { parseUsiaKehamilan } from "../tumbuhkembang/logic/profil";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -269,41 +269,29 @@ export const ProfileModal: React.FC<Props> = ({
             </div>
           ) : (
             <form onSubmit={handleSave} className="space-y-4">
-              <div className="space-y-1">
-                <label htmlFor="profil-nama" className="text-13 font-medium text-text">
-                  Nama panggilan anak
-                </label>
-                <input
-                  id="profil-nama"
+              <Field id="profil-nama" label="Nama panggilan anak" galat={errorField === "panggilan" ? errorMsg : undefined}>
+                <Isian
                   ref={namaRef}
                   type="text"
                   required
                   value={panggilan}
                   maxLength={40}
-                  {...ariaField("profil-nama", errorField === "panggilan" ? errorMsg : undefined)}
                   onChange={(e) => {
                     setPanggilan(e.target.value);
                     if (errorField === "panggilan") limpaskanError();
                   }}
                   placeholder="Contoh: Kayla / Danis"
-                  className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
-                <FieldError id="profil-nama">{errorField === "panggilan" ? errorMsg : undefined}</FieldError>
-              </div>
+              </Field>
 
-              <div className="space-y-1">
-                <label htmlFor="profil-lahir" className="text-13 font-medium text-text">
-                  Tanggal lahir
-                </label>
-                <input
-                  id="profil-lahir"
+              <Field id="profil-lahir" label="Tanggal lahir">
+                <Isian
                   type="date"
                   required
                   value={tanggalLahir}
                   onChange={(e) => setTanggalLahir(e.target.value)}
-                  className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
-              </div>
+              </Field>
 
               {FEATURES.tumbuhKembang && <FieldJenisKelamin value={jenisKelamin} onChange={setJenisKelamin} />}
               {FEATURES.tumbuhKembang && <FieldUsiaKehamilan
