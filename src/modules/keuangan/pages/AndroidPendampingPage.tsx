@@ -9,7 +9,7 @@ import { adalahAppPendamping, HasilSalur, NotifikasiKeuangan, PaketIzin, PindahT
 import { useSalurAntrean } from "../android/useSalurAntrean";
 import { useFinance } from "../state/FinanceContext";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
-const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+import { Field, Isian } from "../../../components/common/Field";
 const tombolUtama = "px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolTepi = "px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -217,13 +217,15 @@ export const AndroidPendampingPage: React.FC = () => {
         {bolehUbahDraf && (
           <div className="space-y-2 pt-2">
             <div className="space-y-1">
-              <label htmlFor="pa-paket" className="text-13 font-medium text-text">Nama paket aplikasi</label>
-              <input id="pa-paket" value={paket} onChange={(e) => setPaket(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="nama.perusahaan.aplikasi" className={`${kelasInput} font-mono`} />
+              <Field id="pa-paket" label="Nama paket aplikasi">
+                <Isian value={paket} onChange={(e) => setPaket(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="nama.perusahaan.aplikasi" className="font-mono" />
+              </Field>
               <p className="text-12 text-text-2">Ambil dari link Google Play aplikasinya (bagian setelah id=). Kula tidak menebak nama paket.</p>
             </div>
             <div className="space-y-1">
-              <label htmlFor="pa-label" className="text-13 font-medium text-text">Label</label>
-              <input id="pa-label" value={label} maxLength={MAKS_LABEL} onChange={(e) => setLabel(e.target.value)} placeholder="Contoh: nama aplikasinya" className={kelasInput} />
+              <Field id="pa-label" label="Label">
+                <Isian value={label} maxLength={MAKS_LABEL} onChange={(e) => setLabel(e.target.value)} placeholder="Contoh: nama aplikasinya" />
+              </Field>
             </div>
             <p className="text-12 text-text-2">Kula akan membaca isi notifikasi aplikasi ini, hanya di HP ini.</p>
             <button type="button" className={tombolTepi} disabled={sibuk || !paket.trim() || !label.trim()} onClick={() => void tambah()}>
