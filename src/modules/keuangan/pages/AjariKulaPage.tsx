@@ -7,6 +7,7 @@ import { useFinance } from "../state/FinanceContext";
 import { buatTemplat, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { ambilBawaanAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
@@ -152,9 +153,9 @@ export const AjariKulaPage: React.FC = () => {
             <Link to="/keuangan-keluarga/tempel" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
               Tempel teks
             </Link>
-            <button type="button" onClick={() => setSelesai(false)} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition">
+            <Tombol nada="sekunder" onClick={() => setSelesai(false)}>
               Ajari lagi
-            </button>
+            </Tombol>
           </div>
         </Kartu>
       ) : (
@@ -175,14 +176,12 @@ export const AjariKulaPage: React.FC = () => {
               placeholder="Tempel satu notifikasi di sini."
               className={`${kelasInput} resize-y`}
             />
-            <button
-              type="button"
+            <Tombol
               onClick={baca}
               disabled={!teks.trim()}
-              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Lanjut
-            </button>
+            </Tombol>
           </Kartu>
 
           {contoh && (
@@ -262,14 +261,12 @@ export const AjariKulaPage: React.FC = () => {
                   <span>{galat}</span>
                 </p>
               )}
-              <button
-                type="button"
+              <Tombol ukuran="besar" penuh
                 onClick={() => void simpan()}
                 disabled={sibuk || !bolehUbahDraf || !nama.trim() || !pratinjau || !pratinjau.ok}
-                className="w-full px-5 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-15 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Simpan templat
-              </button>
+              </Tombol>
             </Kartu>
           )}
         </>
