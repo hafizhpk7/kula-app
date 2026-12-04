@@ -12,6 +12,7 @@ import { RiwayatKpsp } from "./RiwayatKpsp";
 import { PertumbuhanSection } from "./PertumbuhanSection";
 import { KartuStimulasi } from "./KartuStimulasi";
 import { PeranStimulasi } from "../logic/stimulasi";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -30,7 +31,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolUtama =
   "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
@@ -89,7 +89,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
       />
 
       {/* Umur dan formulir */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-umur">
+      <Kartu jarakIsi="3" aria-labelledby="tk-umur">
         <h2 id="tk-umur" className="font-display text-[16px] text-text">
           Umur untuk pemantauan perkembangan
         </h2>
@@ -133,7 +133,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
             )}
           </div>
         )}
-      </section>
+      </Kartu>
 
       {/* Pertumbuhan */}
       <PertumbuhanSection
@@ -151,7 +151,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
       )}
 
       {/* Skrining KPSP */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-kpsp">
+      <Kartu jarakIsi="3" aria-labelledby="tk-kpsp">
         <h2 id="tk-kpsp" className="font-display text-[16px] text-text">
           Skrining KPSP
         </h2>
@@ -179,20 +179,20 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
           <span>Lihat di Kunjungan</span>
           <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
-      </section>
+      </Kartu>
 
       {/* Milestone */}
       <PanelMilestone profile={profile} readOnly={readOnly} onUpdateProfile={onUpdateProfile} pilihan={pilihan} />
 
       {/* Riwayat */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-riwayat">
+      <Kartu jarakIsi="3" aria-labelledby="tk-riwayat">
         <h2 id="tk-riwayat" className="font-display text-[16px] text-text">
           Riwayat skrining
         </h2>
         <RiwayatKpsp profile={profile} readOnly={readOnly} onUpdateProfile={onUpdateProfile} />
-      </section>
+      </Kartu>
 
-      <section className={`${kartu} space-y-2`} aria-labelledby="tk-jurnal">
+      <Kartu jarakIsi="2" aria-labelledby="tk-jurnal">
         <h2 id="tk-jurnal" className="font-display text-[16px] text-text">
           Jurnal momen
         </h2>
@@ -203,9 +203,9 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
         <Link to="/bayi/jurnal" className={tombolSekunder}>
           Buka jurnal momen
         </Link>
-      </section>
+      </Kartu>
 
-      <section className={`${kartu} space-y-2`} aria-labelledby="tk-dokter">
+      <Kartu jarakIsi="2" aria-labelledby="tk-dokter">
         <h2 id="tk-dokter" className="font-display text-[16px] text-text">
           Ringkasan untuk dokter
         </h2>
@@ -213,7 +213,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
         <Link to="/bayi/ringkasan-dokter" className={tombolSekunder}>
           Buka ringkasan untuk dokter
         </Link>
-      </section>
+      </Kartu>
 
       <DisclaimerTumbuhKembang />
     </div>
