@@ -10,6 +10,7 @@ import { bacaOffsetGanti } from "../logic/stimulasi";
 import { penyimpananLokal } from "../logic/rayakan";
 import { teksUmur, umurKronologis, umurUntukPerkembangan } from "../logic/umur";
 import { SumberBatasan } from "./SumberBatasan";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -17,7 +18,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const ubin =
   "bg-surface rounded-card border border-border p-3 shadow-[var(--shadow-card)] flex flex-col gap-0.5 min-h-[88px] hover:border-border-strong transition";
 const tombolUtama =
@@ -89,7 +89,7 @@ export const HubTumbuhKembang: React.FC<Props> = ({ profile, sekarang }) => {
         </Link>
       </div>
 
-      <section className={`${kartu} space-y-3`} aria-labelledby="hub-stimulasi">
+      <Kartu jarakIsi="3" aria-labelledby="hub-stimulasi">
         <h2 id="hub-stimulasi" className="font-display text-[16px] text-text">
           Coba ini hari ini
         </h2>
@@ -114,7 +114,7 @@ export const HubTumbuhKembang: React.FC<Props> = ({ profile, sekarang }) => {
             </Link>
           </>
         )}
-      </section>
+      </Kartu>
 
       <SumberBatasan />
     </div>
