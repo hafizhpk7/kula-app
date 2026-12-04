@@ -137,7 +137,7 @@ export const BayiLayout: React.FC = () => {
         }
       >
         {isReadOnly && (
-          <div className="mb-4 rounded-control bg-surface-sunken px-4 py-2.5 text-center text-[13px] text-text-2 border border-border">
+          <div className="mb-4 rounded-control bg-surface-sunken px-4 py-2.5 text-center text-13 text-text-2 border border-border">
             Mode lihat saja: Hanya admin keluarga yang dapat mengubah data Bayi.
           </div>
         )}
