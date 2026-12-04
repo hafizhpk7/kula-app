@@ -4,6 +4,7 @@ import { Profile } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { StatusIndicator } from "../../../../components/common/Badges";
 import { kelompokkanKunjungan, labelWaktu, ringkasKunjungan } from "../logic/kunjungan";
+import { kelasKartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -25,7 +26,7 @@ export const KartuKunjunganBerikutnya: React.FC<Props> = ({ profile, onBuka, sek
     <button
       type="button"
       onClick={onBuka}
-      className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition"
+      className={`${kelasKartu()} w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition`}
     >
       <span className="flex-1 min-w-0 space-y-1.5">
         <span className="block font-display text-[16px] text-text">Kunjungan berikutnya</span>
