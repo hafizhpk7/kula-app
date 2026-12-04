@@ -10,6 +10,7 @@ import { Lipat } from "../../../components/common/Lipat";
 import { ZonaBahaya } from "../../../components/common/ZonaBahaya";
 import { FEATURES } from "../../../config/features";
 import { BATAS_FOTO_KELUARGA } from "../momen/foto/batas";
+import { Kartu } from "../../../components/common/Kartu";
 
 interface Props {
   /** Buka lembar kelola profil anak (daftar) */
@@ -18,7 +19,6 @@ interface Props {
   onAddChild?: () => void;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]";
 const tombol =
   "px-4 py-2.5 bg-surface hover:bg-surface-sunken text-text text-[14px] font-medium rounded-full border border-border-strong transition min-h-[44px] flex items-center gap-2 cursor-pointer";
 
@@ -49,7 +49,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
       <div className="space-y-4 min-w-0">
       {/* Anak */}
-      <section className={kartu} aria-labelledby="blok-anak">
+      <Kartu jarakIsi="3" aria-labelledby="blok-anak">
         <h2 id="blok-anak" className="font-display text-[16px] text-text">
           Anak
         </h2>
@@ -77,10 +77,10 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
             <span>Tambah anak</span>
           </button>
         )}
-      </section>
+      </Kartu>
 
       {/* Data */}
-      <section className={kartu} aria-labelledby="blok-data">
+      <Kartu jarakIsi="3" aria-labelledby="blok-data">
         <h2 id="blok-data" className="font-display text-[16px] text-text">
           Ekspor &amp; cadangan data imunisasi
         </h2>
@@ -104,7 +104,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
             </button>
           </div>
         )}
-      </section>
+      </Kartu>
 
       {FEATURES.fotoMomen && FEATURES.tumbuhKembang && <PemakaianFoto terpakai={fotoTerpakai} keluarga={mode === "family"} tamu={mode === "guest"} />}
       </div>
@@ -233,7 +233,7 @@ export const PemakaianFoto: React.FC<{ terpakai: number; keluarga: boolean; tamu
   const persen = Math.min(100, Math.round((terpakai / BATAS_FOTO_KELUARGA) * 100));
   const penuh = terpakai >= BATAS_FOTO_KELUARGA;
   return (
-    <section className={kartu} aria-labelledby="blok-foto">
+    <Kartu jarakIsi="3" aria-labelledby="blok-foto">
       <h2 id="blok-foto" className="font-display text-[16px] text-text">
         Foto momen
       </h2>
@@ -259,6 +259,6 @@ export const PemakaianFoto: React.FC<{ terpakai: number; keluarga: boolean; tamu
               ? "Batas ini dipakai bersama seluruh anggota keluarga, untuk semua anak."
               : "Batas ini untuk semua anak di akun ini."}
       </p>
-    </section>
+    </Kartu>
   );
 };
