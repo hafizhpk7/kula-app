@@ -16,9 +16,10 @@ import { InviteList } from "../components/InviteList";
 import { InviteSheet } from "../components/InviteSheet";
 import { RenameSheet } from "../components/RenameSheet";
 import { ConfirmSheet, ConfirmState } from "../components/ConfirmSheet";
+import { Tombol } from "../../../components/common/Tombol";
 
 const baris =
-  "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-[15px] text-text hover:bg-surface-sunken transition cursor-pointer text-left";
+  "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-15 text-text hover:bg-surface-sunken transition cursor-pointer text-left";
 
 /** Kerangka halaman Keluarga: memilih tampilan sesuai status, sheet-nya ada di components/. */
 export const FamilyPage: React.FC = () => {
@@ -54,7 +55,7 @@ export const FamilyPage: React.FC = () => {
         <div className="max-w-xl p-6 bg-surface border border-border rounded-card text-center space-y-3">
           <Users className="w-10 h-10 text-primary mx-auto" />
           <h2 className="text-lg font-bold">Akun diperlukan</h2>
-          <p className="text-[13px] text-text-2 max-w-sm mx-auto">
+          <p className="text-13 text-text-2 max-w-sm mx-auto">
             Mode tamu tidak dapat membuat atau bergabung ke keluarga. Masuk dengan akun terdaftar untuk berbagi catatan imunisasi dan keuangan.
           </p>
         </div>
@@ -71,16 +72,14 @@ export const FamilyPage: React.FC = () => {
           <h2 className="text-base font-bold">
             {notice === "family-deleted" ? "Keluarga ini sudah dihapus." : "Keanggotaan keluarga Anda tidak valid."}
           </h2>
-          <p className="text-[13px] text-text-2">
+          <p className="text-13 text-text-2">
             Status keanggotaan Anda perlu dibersihkan sebelum dapat membuat atau bergabung ke keluarga baru.
           </p>
-          <button
-            type="button"
+          <Tombol ukuran="besar"
             onClick={() => actions.cleanupOrphan()}
-            className="px-5 bg-primary text-primary-fg font-semibold rounded-full text-[14px] hover:bg-primary-hover transition min-h-[48px] cursor-pointer"
           >
             Bersihkan keanggotaan
-          </button>
+          </Tombol>
         </div>
       </AppShell>
     );
@@ -117,7 +116,7 @@ export const FamilyPage: React.FC = () => {
             <span className="flex items-center gap-1.5">
               <span>{isAdmin ? "Admin" : "Anggota"}</span>
               {isOwner && (
-                <span className="px-1.5 rounded-sm bg-primary-tint text-primary-text font-semibold text-[12px]">Pemilik</span>
+                <span className="px-1.5 rounded-sm bg-primary-tint text-primary-text font-semibold text-12">Pemilik</span>
               )}
             </span>
           }
@@ -135,13 +134,13 @@ export const FamilyPage: React.FC = () => {
         />
 
         {!isAdmin && (
-          <p className="text-[12px] text-text-2">Anda anggota biasa: hanya admin yang bisa mengundang dan mengelola anggota.</p>
+          <p className="text-12 text-text-2">Anda anggota biasa: hanya admin yang bisa mengundang dan mengelola anggota.</p>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-5 items-start">
           {/* Anggota */}
           <section aria-labelledby="blok-anggota" className="space-y-2">
-            <h2 id="blok-anggota" className="text-[12px] font-semibold uppercase tracking-wide text-text-2 px-1">
+            <h2 id="blok-anggota" className="text-12 font-semibold uppercase tracking-wide text-text-2 px-1">
               Anggota ({members.length})
             </h2>
             <MemberList
@@ -155,11 +154,11 @@ export const FamilyPage: React.FC = () => {
           {/* Undangan (admin) */}
           {isAdmin && (
             <section aria-labelledby="blok-undangan" className="space-y-2">
-              <h2 id="blok-undangan" className="text-[12px] font-semibold uppercase tracking-wide text-text-2 px-1">
+              <h2 id="blok-undangan" className="text-12 font-semibold uppercase tracking-wide text-text-2 px-1">
                 Undangan aktif ({invites.length})
               </h2>
               {penuh && (
-                <p className="text-[12px] text-warning-text bg-warning-tint p-2.5 rounded-control border border-warning/40">
+                <p className="text-12 text-warning-text bg-warning-tint p-2.5 rounded-control border border-warning/40">
                   Batas wajar anggota keluarga ({MAX_FAMILY_MEMBERS_SOFT} anggota) telah tercapai.
                 </p>
               )}
@@ -168,7 +167,7 @@ export const FamilyPage: React.FC = () => {
           )}
         </div>
 
-        <p className="text-[12px] text-text-2 bg-surface-sunken border border-border rounded-control p-3">
+        <p className="text-12 text-text-2 bg-surface-sunken border border-border rounded-control p-3">
           <span className="font-bold text-text">Catatan:</span> Data Bayi masih tersimpan per akun dan belum dibagikan ke keluarga.
         </p>
 
@@ -176,31 +175,31 @@ export const FamilyPage: React.FC = () => {
           {!isOwner ? (
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="font-semibold text-[14px]">Keluar dari keluarga</span>
-                <p className="text-[12px] text-text-2">Anda tidak akan bisa lagi melihat data keuangan keluarga ini.</p>
+                <span className="font-semibold text-14">Keluar dari keluarga</span>
+                <p className="text-12 text-text-2">Anda tidak akan bisa lagi melihat data keuangan keluarga ini.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setConfirm({ type: "leave" })}
-                className="px-4 bg-danger-tint text-danger-text hover:bg-danger/20 font-semibold rounded-full text-[13px] transition cursor-pointer shrink-0 min-h-[44px]"
+                className="px-4 bg-danger-tint text-danger-text hover:bg-danger/20 font-semibold rounded-full text-13 transition cursor-pointer shrink-0 min-h-[44px]"
               >
                 Keluar
               </button>
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-[12px] text-text-2">Pemilik tidak bisa keluar. Transfer kepemilikan atau hapus keluarga.</p>
+              <p className="text-12 text-text-2">Pemilik tidak bisa keluar. Transfer kepemilikan atau hapus keluarga.</p>
 
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <span className="font-semibold text-[14px]">Transfer kepemilikan</span>
-                  <p className="text-[12px] text-text-2">Alihkan hak pemilik ke anggota admin lain.</p>
+                  <span className="font-semibold text-14">Transfer kepemilikan</span>
+                  <p className="text-12 text-text-2">Alihkan hak pemilik ke anggota admin lain.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setConfirm({ type: "transfer" })}
                   disabled={members.length <= 1}
-                  className="px-4 bg-surface-sunken hover:bg-border text-text font-semibold rounded-full text-[13px] transition cursor-pointer shrink-0 disabled:opacity-50 min-h-[44px]"
+                  className="px-4 bg-surface-sunken hover:bg-border text-text font-semibold rounded-full text-13 transition cursor-pointer shrink-0 disabled:opacity-50 min-h-[44px]"
                 >
                   Transfer
                 </button>
@@ -208,15 +207,15 @@ export const FamilyPage: React.FC = () => {
 
               <div className="flex items-center justify-between gap-3 pt-3 border-t border-border">
                 <div>
-                  <span className="font-semibold text-[14px] text-danger-text">Hapus keluarga</span>
-                  <p className="text-[12px] text-text-2">
+                  <span className="font-semibold text-14 text-danger-text">Hapus keluarga</span>
+                  <p className="text-12 text-text-2">
                     Menghapus data keuangan, undangan, dan keanggotaan untuk SEMUA anggota.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setConfirm({ type: "delete" })}
-                  className="px-4 bg-danger text-white font-semibold rounded-full text-[13px] hover:bg-danger/90 transition cursor-pointer shrink-0 min-h-[44px]"
+                  className="px-4 bg-danger text-white font-semibold rounded-full text-13 hover:bg-danger/90 transition cursor-pointer shrink-0 min-h-[44px]"
                 >
                   Hapus
                 </button>
