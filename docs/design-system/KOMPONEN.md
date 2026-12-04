@@ -234,3 +234,14 @@ Kerangka isi halaman; usulan dan keputusan di `KERANGKA-HALAMAN.md`. Berkas: `sr
 Galat: kartu `role="alert"`, ikon, `pesan` (apa yang belum terjadi), `bantuan` (bawaan "Data Anda tetap aman. Periksa koneksi, lalu coba lagi."), tombol "Coba lagi" bila `ulangi` ada. Jangan memasukkan `err.message` mentah.
 
 Tes: `src/test/design_system.test.tsx` ("Halaman (DS6)", 7 tes). Katalog: bagian "Halaman". Migrasi (DS7): 34 halaman memakai `Halaman`; baseline `pembungkus-halaman` mencatat 5 sisa yang sengaja (lihat `DESIGN.md`, Status migrasi).
+
+## 9. `BarProgres`, `Banner`, `GelembungIkon` (DS9)
+
+Usulan dan keputusan: `KOMPONEN-TERTUNDA.md`. Tes: `src/test/design_system.test.tsx` (DS9). Katalog: bagian Banner, BarProgres, GelembungIkon.
+
+- **`BarProgres`** (`BarProgres.tsx`): `nilai`, `maks=100`, `label` (wajib), `nada` primer/peringatan/bahaya, `tinggi` sm (h-2)/md (h-2.5)/lg (h-3), `latar` track/kaca. Hanya `<span>`, sah di dalam tombol. `nilai` dipotong ke 0..`maks` (juga di `aria-valuenow`). Isi peringatan `bg-warning-bar`. Selalu `transition-all duration-300` (mati lewat aturan reduced-motion global).
+- **`Banner`** (`Banner.tsx`): `nada` info/peringatan/bahaya/primer, `ikon` (dekoratif), `aksi`, `peran` alert/status. Satu bentuk `rounded-control p-3.5 text-13`.
+- **`GelembungIkon`** (`GelembungIkon.tsx`): `warna` (kunci `WARNA` di `UbinFitur`), `ikon`, `ukuran` 9/10.
+- **Token** `--warning-bar` terang `#A86F0E`, gelap `#E0A73E`; utilitas `bg-warning-bar`.
+- **Penghapusan:** `GratisBadge` dan `ScheduleStatusBadge` (tanpa pemakai).
+- **Penjaga:** aturan `bar-manual` (baseline 0) dan `banner-manual` (baseline 17: panel hapus 6, ubin data, banner berbentuk tautan atau kompleks).

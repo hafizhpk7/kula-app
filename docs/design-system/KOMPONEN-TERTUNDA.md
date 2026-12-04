@@ -1,6 +1,6 @@
-# Komponen tertunda (DS9, usulan, menunggu persetujuan)
+# Komponen tertunda (DS9)
 
-> **STOP: belum ada kode.** Audit dan usulan untuk empat butir yang ditunda di `DESIGN.md` ("Dampak ke sesi berikutnya"): `BarProgres` + token `warning-bar`, `Banner`, gelembung ikon, dan penghapusan `GratisBadge`/`ScheduleStatusBadge`. Dibaca pada `main` setelah PR #58.
+> **Disetujui** (semua rekomendasi bagian 3 dan mockup) dan dikerjakan. Kontrak di `KOMPONEN.md` bagian 9. Audit dan usulan untuk empat butir yang ditunda di `DESIGN.md` ("Dampak ke sesi berikutnya"): `BarProgres` + token `warning-bar`, `Banner`, gelembung ikon, dan penghapusan `GratisBadge`/`ScheduleStatusBadge`. Dibaca pada `main` setelah PR #58.
 
 ## 1. Fakta
 
