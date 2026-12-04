@@ -6,6 +6,7 @@ import { LABEL_REAKSI, PeranStimulasi, riwayatDicoba } from "../logic/stimulasi"
 import { aktivitasDenganId } from "../stimulasiKonten";
 import { KartuStimulasi } from "./KartuStimulasi";
 import { SumberBatasan } from "./SumberBatasan";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -13,7 +14,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 export const MAKS_RIWAYAT_TAMPIL = 5;
 
 /** Halaman Stimulasi (SKEMA-REVISI 2.5): kartu hari ini (ganti dan sembunyikan ada di kartu), lalu riwayat. */
@@ -34,7 +34,7 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
       <PageHeader title="Stimulasi" subtitle={profile.panggilan} />
       <KartuStimulasi profile={profile} peran={stimulasi.peran} onSimpan={stimulasi.onSimpan} onHapus={stimulasi.onHapus} sekarang={sekarang} />
 
-      <section className={`${kartu} space-y-2`} aria-labelledby="stim-riwayat">
+      <Kartu jarakIsi="2" aria-labelledby="stim-riwayat">
         <h2 id="stim-riwayat" className="font-display text-[16px] text-text">
           Riwayat
         </h2>
@@ -53,7 +53,7 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
             )}
           </>
         )}
-      </section>
+      </Kartu>
 
       <SumberBatasan />
     </div>
