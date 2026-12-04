@@ -13,6 +13,7 @@ import { addMonths, monthLabel, monthRange } from "../utils/dates";
 import { laporanBiayaAnak } from "../utils/biayaAnak";
 import { buildBiayaAnakSheets, exportLaporanToExcel } from "../utils/export";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const Perubahan: React.FC<{ sekarang: number; sebelumnya: number; persen: number | null }> = ({ sekarang, sebelumnya, persen }) => {
   if (sekarang === sebelumnya) return <span className="inline-flex items-center gap-1 text-text-2"><Minus className="w-3.5 h-3.5" aria-hidden="true" />Sama dengan bulan lalu</span>;
@@ -58,15 +59,13 @@ export const BiayaAnakPage: React.FC = () => {
         title="Biaya per anak"
         subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
         action={
-          <button
-            type="button"
+          <Tombol nada="sekunder"
             onClick={ekspor}
             disabled={!siap || !l.adaData}
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Ekspor Excel</span>
-          </button>
+          </Tombol>
         }
       />
 
