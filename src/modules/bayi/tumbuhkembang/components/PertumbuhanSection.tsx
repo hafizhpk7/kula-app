@@ -7,6 +7,7 @@ import { hitungPengukuran, pengukuranTerbaru, titikAnak, urutkanPengukuran } fro
 import { angka, bandingkanDenganSebelumnya, barisHasil, indikatorTersedia, ringkasanGrafik } from "../logic/ringkasanPertumbuhan";
 import { FormUkurSheet } from "./FormUkurSheet";
 import { GrafikPertumbuhan } from "./GrafikPertumbuhan";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -19,7 +20,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolUtama =
   "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
@@ -60,7 +60,7 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
   const hapusTarget = urut.find((x) => x.id === hapusId);
 
   return (
-    <section className={`${kartu} space-y-4`} aria-labelledby="tk-pertumbuhan">
+    <Kartu jarakIsi="4" aria-labelledby="tk-pertumbuhan">
       <div className="space-y-1">
         <h2 id="tk-pertumbuhan" className="font-display text-[16px] text-text">
           Pertumbuhan
@@ -225,6 +225,6 @@ export const PertumbuhanSection: React.FC<Props> = ({ profile, readOnly, onUpdat
           sekarang={sekarang}
         />
       )}
-    </section>
+    </Kartu>
   );
 };
