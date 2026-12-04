@@ -19,7 +19,7 @@ interface Props {
 }
 
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
 const LABEL_VAKSIN: Record<ScheduleItemStatus, string> = {
   Selesai: "Selesai",
@@ -62,7 +62,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
       <div className="space-y-4 animate-fadeIn w-full">
         <PageHeader title="Kunjungan" />
         <Kartu as="div">
-          <p className="text-[14px] text-text-2">
+          <p className="text-14 text-text-2">
             Kunjungan belum bisa dihitung. Periksa tanggal lahir di pengaturan anak.
           </p>
         </Kartu>
@@ -79,23 +79,23 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
 
       {/* Kunjungan berikutnya */}
       <Kartu jarakIsi="3" aria-labelledby="kunj-berikutnya">
-        <h2 id="kunj-berikutnya" className="font-display text-[16px] text-text">
+        <h2 id="kunj-berikutnya" className="font-display text-16 text-text">
           Kunjungan berikutnya
         </h2>
         {berikutnya ? (
           <div className="space-y-2">
-            <p className="text-[18px] font-semibold text-text leading-snug">{berikutnya.label}</p>
-            <div className="flex items-center gap-x-2 gap-y-1 flex-wrap text-[13px] text-text-2">
+            <p className="text-18 font-semibold text-text leading-snug">{berikutnya.label}</p>
+            <div className="flex items-center gap-x-2 gap-y-1 flex-wrap text-13 text-text-2">
               <span className="font-medium text-text">{formatIndonesianDate(berikutnya.tanggalTarget, "d MMMM yyyy")}</span>
               <span aria-hidden="true">·</span>
               <StatusIndicator status={berikutnya.status} label={labelWaktu(berikutnya)} />
             </div>
           </div>
         ) : (
-          <p className="text-[14px] text-text-2">Tidak ada kunjungan yang akan datang di jadwal.</p>
+          <p className="text-14 text-text-2">Tidak ada kunjungan yang akan datang di jadwal.</p>
         )}
         {terlewat.length > 0 && (
-          <p className="text-[13px] text-text-2">
+          <p className="text-13 text-text-2">
             {terlewat.length} kunjungan sudah lewat jadwal dan masih ada yang belum dicatat. Lihat daftar di bawah.
           </p>
         )}
@@ -103,14 +103,14 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
 
       {/* Kalender */}
       <Kartu jarakIsi="3" aria-labelledby="kunj-kalender">
-        <h2 id="kunj-kalender" className="font-display text-[16px] text-text">
+        <h2 id="kunj-kalender" className="font-display text-16 text-text">
           Pengingat di kalender
         </h2>
-        <p className="text-[13px] text-text-2">
+        <p className="text-13 text-text-2">
           Unduh berkas kalender (.ics) lalu buka di aplikasi kalender di HP. Pengingat muncul 1 minggu dan 1 hari sebelum
           tanggal kunjungan.
         </p>
-        <label className="flex items-center gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+        <label className="flex items-center gap-3 min-h-[44px] text-14 text-text cursor-pointer">
           <input
             type="checkbox"
             checked={sembunyikanNama}
@@ -128,7 +128,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
           <CalendarPlus className="w-5 h-5" aria-hidden="true" />
           Tambah semua kunjungan mendatang
         </button>
-        {mendatang.length === 0 && <p className="text-[13px] text-text-2">Belum ada kunjungan mendatang untuk ditambahkan.</p>}
+        {mendatang.length === 0 && <p className="text-13 text-text-2">Belum ada kunjungan mendatang untuk ditambahkan.</p>}
       </Kartu>
 
       {/* Daftar kunjungan */}
@@ -144,7 +144,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
                     <h2 id={idJudul} className="font-display text-[17px] text-text leading-snug">
                       {k.label}
                     </h2>
-                    <p className="text-[13px] text-text-2">{formatIndonesianDate(k.tanggalTarget, "d MMMM yyyy")}</p>
+                    <p className="text-13 text-text-2">{formatIndonesianDate(k.tanggalTarget, "d MMMM yyyy")}</p>
                   </div>
                   <StatusIndicator status={k.status} label={labelWaktu(k)} />
                 </div>
@@ -155,7 +155,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
                       <button
                         type="button"
                         onClick={() => onOpenVaccineDetail(v.ref)}
-                        className="min-h-[44px] flex-1 text-left text-[15px] text-text hover:text-primary-text cursor-pointer"
+                        className="min-h-[44px] flex-1 text-left text-15 text-text hover:text-primary-text cursor-pointer"
                       >
                         {v.vaksin}
                       </button>
@@ -169,20 +169,20 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
                     <li>
                       <Link
                         to={`/bayi/tumbuh-kembang?kpsp=${k.bln}`}
-                        className="flex items-center justify-between gap-3 rounded-control border border-border-strong px-3 min-h-[44px] text-[14px] text-text hover:bg-surface-sunken transition"
+                        className="flex items-center justify-between gap-3 rounded-control border border-border-strong px-3 min-h-[44px] text-14 text-text hover:bg-surface-sunken transition"
                       >
                         <span>Skrining KPSP</span>
-                        <span className="text-[12px] text-text-2">{ringkasanKpsp(k.bln)}</span>
+                        <span className="text-12 text-text-2">{ringkasanKpsp(k.bln)}</span>
                       </Link>
                     </li>
                   )}
                   <li>
                     <Link
                       to="/bayi/tumbuh-kembang?ukur=1"
-                      className="flex items-center justify-between gap-3 rounded-control border border-border-strong px-3 min-h-[44px] text-[14px] text-text hover:bg-surface-sunken transition"
+                      className="flex items-center justify-between gap-3 rounded-control border border-border-strong px-3 min-h-[44px] text-14 text-text hover:bg-surface-sunken transition"
                     >
                       <span>Timbang &amp; ukur</span>
-                      <span className="text-[12px] text-text-2">Catat</span>
+                      <span className="text-12 text-text-2">Catat</span>
                     </Link>
                   </li>
                 </ul>
@@ -201,7 +201,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
 
       <Link
         to="/bayi/jadwal"
-        className="flex items-center justify-between gap-3 min-h-[48px] px-4 rounded-card border border-border bg-surface text-[14px] text-text hover:border-border-strong transition"
+        className="flex items-center justify-between gap-3 min-h-[48px] px-4 rounded-card border border-border bg-surface text-14 text-text hover:border-border-strong transition"
       >
         <span>Jadwal lengkap dan filter</span>
         <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
