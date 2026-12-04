@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { PemanduKura } from "../../../../components/common/PemanduKura";
 import { Profile } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
@@ -11,6 +10,7 @@ import { penyimpananLokal } from "../logic/rayakan";
 import { teksUmur, umurKronologis, umurUntukPerkembangan } from "../logic/umur";
 import { SumberBatasan } from "./SumberBatasan";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -37,21 +37,19 @@ export const HubTumbuhKembang: React.FC<Props> = ({ profile, sekarang }) => {
   );
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader
-        title="Tumbuh kembang"
-        subtitle={
-          kron ? (
-            <span>
-              {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
-              {koreksi?.dikoreksi && <> · umur koreksi {teksUmur(koreksi.umur)}</>}
-            </span>
-          ) : (
-            profile.panggilan
-          )
-        }
-      />
-
+    <Halaman
+      judul="Tumbuh kembang"
+      subjudul={
+        kron ? (
+          <span>
+            {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
+            {koreksi?.dikoreksi && <> · umur koreksi {teksUmur(koreksi.umur)}</>}
+          </span>
+        ) : (
+          profile.panggilan
+        )
+      }
+    >
       <div className="grid grid-cols-3 gap-2.5">
         <Link to="/bayi/milestone" className={ubin}>
           <span className="text-12 font-medium text-text-2">Milestone</span>
@@ -117,6 +115,6 @@ export const HubTumbuhKembang: React.FC<Props> = ({ profile, sekarang }) => {
       </Kartu>
 
       <SumberBatasan />
-    </div>
+    </Halaman>
   );
 };

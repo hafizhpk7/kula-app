@@ -1,15 +1,14 @@
 import React from "react";
 import { FEATURES } from "../../config/features";
 import { AppShell } from "../../shell/components/AppShell";
-import { PageHeader } from "../../components/common/PageHeader";
 import { WARNA } from "../../components/common/UbinFitur";
 import { formatIndonesianDate } from "../../utils/dates";
 import { CATATAN, butirTersedia, type BenderaRilis } from "./catatan";
 import { benderaRilis } from "./benderaRilis";
+import { Halaman } from "../../components/common/Halaman";
 
 export const RiwayatIsi: React.FC<{ bendera: BenderaRilis }> = ({ bendera }) => (
-  <div className="space-y-5 animate-fadeIn w-full max-w-[720px] mx-auto">
-    <PageHeader title="Riwayat pembaruan" />
+  <Halaman judul="Riwayat pembaruan" lebar="baca">
     {CATATAN.map((r) => {
       const butir = butirTersedia(r, bendera);
       if (butir.length === 0) return null;
@@ -41,7 +40,7 @@ export const RiwayatIsi: React.FC<{ bendera: BenderaRilis }> = ({ bendera }) => 
         </section>
       );
     })}
-  </div>
+  </Halaman>
 );
 
 /** Rute /pembaruan. */

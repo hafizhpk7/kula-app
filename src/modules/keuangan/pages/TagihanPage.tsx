@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
 import { formatIndonesianDate } from "../../../utils/dates";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
+import { Halaman } from "../../../components/common/Halaman";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { useFinance } from "../state/FinanceContext";
 import { StatusTagihan, TagihanItem } from "../utils/tagihan";
@@ -34,20 +33,16 @@ export const TagihanPage: React.FC = () => {
     setSibuk(null);
   };
 
-  const header = <PageHeader title="Tagihan" subtitle={tagihan.length > 0 ? `${tagihan.length} belum dibayar` : "Tidak ada yang menunggu"} />;
+  const kepala = { judul: "Tagihan", subjudul: tagihan.length > 0 ? `${tagihan.length} belum dibayar` : "Tidak ada yang menunggu" };
 
   if (loading) {
     return (
-      <div className="space-y-4 animate-pulse">
-        <div className="h-10 bg-surface-sunken rounded-control w-48" />
-        <div className="h-24 bg-surface-sunken rounded-card" />
-      </div>
+      <Halaman {...kepala} lebar="baca" status="memuat" />
     );
   }
 
   return (
-    <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
-      {header}
+    <Halaman {...kepala} lebar="baca">
 
       {tagihan.length === 0 ? (
         <EmptyState
@@ -109,6 +104,6 @@ export const TagihanPage: React.FC = () => {
           })}
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

@@ -2,8 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowUpRight, Download, Info, Minus } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { useFamily } from "../../../shell/family/context/FamilyContext";
 import { useDaftarAnak } from "../../bayi/public";
 import { MonthSelector } from "../components/MonthSelector";
@@ -14,6 +12,7 @@ import { laporanBiayaAnak } from "../utils/biayaAnak";
 import { buildBiayaAnakSheets, exportLaporanToExcel } from "../utils/export";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Halaman } from "../../../components/common/Halaman";
 
 const Perubahan: React.FC<{ sekarang: number; sebelumnya: number; persen: number | null }> = ({ sekarang, sebelumnya, persen }) => {
   if (sekarang === sebelumnya) return <span className="inline-flex items-center gap-1 text-text-2"><Minus className="w-3.5 h-3.5" aria-hidden="true" />Sama dengan bulan lalu</span>;
@@ -54,20 +53,20 @@ export const BiayaAnakPage: React.FC = () => {
   const ekspor = () => exportLaporanToExcel(buildBiayaAnakSheets(l), `biaya-per-anak-${selectedMonth}.xlsx`);
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader
-        title="Biaya per anak"
-        subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
-        action={
-          <Tombol nada="sekunder"
-            onClick={ekspor}
-            disabled={!siap || !l.adaData}
-          >
+    <Halaman
+      judul="Biaya per anak"
+      subjudul={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
+      aksi={
+        <Tombol nada="sekunder"
+          onClick={ekspor}
+          disabled={!siap || !l.adaData}
+    >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Ekspor Excel</span>
           </Tombol>
         }
-      />
+        lebar="baca"
+      >
 
       <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -165,6 +164,6 @@ export const BiayaAnakPage: React.FC = () => {
           )}
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

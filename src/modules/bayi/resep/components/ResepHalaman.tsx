@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Info, Pencil, Plus, ShieldAlert, Trash2 } from "lucide-react";
 import type { Profile, ResepSaya } from "../../../../types";
 import { BottomSheet } from "../../../../components/common/BottomSheet";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { KONTEN_MPASI, posisiTahap } from "../../mpasi/logika";
 import { bisaHapusMomen, bisaUbahMomen, KonteksPeran } from "../../tumbuhkembang/logic/jurnal";
 import { formatIndonesianDate } from "../../../../utils/dates";
@@ -22,6 +21,7 @@ import { HasilValidasiResepSaya, KELOMPOK_PILIHAN, bangunResepSaya, keResep, uru
 import { FormResepSayaSheet } from "./FormResepSayaSheet";
 import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
 import { Tombol } from "../../../../components/common/Tombol";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -112,8 +112,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
   const jumlahSaring = (tahapId ? 1 : 0) + (kata.trim() ? 1 : 0) + tanpa.length + (pakaiCatatan ? 1 : 0);
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Resep MPASI" subtitle={profile.panggilan} />
+    <Halaman judul="Resep MPASI" subjudul={profile.panggilan}>
 
       {posisi.jenis === "belum" && (
         <p className="text-14 text-text leading-relaxed">
@@ -409,6 +408,6 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
           onSimpan={simpanSaya}
         />
       )}
-    </div>
+    </Halaman>
   );
 };

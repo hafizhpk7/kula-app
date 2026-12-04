@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { Profile, StimulasiCatatan } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { LABEL_REAKSI, PeranStimulasi, riwayatDicoba } from "../logic/stimulasi";
@@ -7,6 +6,7 @@ import { aktivitasDenganId } from "../stimulasiKonten";
 import { KartuStimulasi } from "./KartuStimulasi";
 import { SumberBatasan } from "./SumberBatasan";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -30,8 +30,7 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
   );
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Stimulasi" subtitle={profile.panggilan} />
+    <Halaman judul="Stimulasi" subjudul={profile.panggilan}>
       <KartuStimulasi profile={profile} peran={stimulasi.peran} onSimpan={stimulasi.onSimpan} onHapus={stimulasi.onHapus} sekarang={sekarang} />
 
       <Kartu jarakIsi="2" aria-labelledby="stim-riwayat">
@@ -56,6 +55,6 @@ export const StimulasiHalaman: React.FC<Props> = ({ profile, stimulasi, sekarang
       </Kartu>
 
       <SumberBatasan />
-    </div>
+    </Halaman>
   );
 };

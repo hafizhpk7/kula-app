@@ -3,6 +3,7 @@ import { FileBarChart, Plus, Trash2 } from "lucide-react";
 import { Kartu } from "../../components/common/Kartu";
 import { Tombol, TautanTombol, NadaTombol } from "../../components/common/Tombol";
 import { Field, Isian, Pilihan, IsianPanjang } from "../../components/common/Field";
+import { Halaman } from "../../components/common/Halaman";
 import { useTheme } from "../../context/ThemeContext";
 
 /**
@@ -137,6 +138,24 @@ export default function KatalogKomponen() {
               <Isian disabled defaultValue="Tidak bisa diubah" />
             </Field>
           </Kartu>
+        </Bagian>
+
+        <Bagian judul="Halaman">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-card bg-bg border border-border p-3">
+              <Halaman judul="Ringkasan dokter" subjudul="Data untuk kunjungan" induk={{ to: "/dev/komponen", label: "Tumbuh kembang" }}>
+                <Kartu varian="rapat">
+                  <p className="text-13 text-text-2">siap, dengan induk</p>
+                </Kartu>
+              </Halaman>
+            </div>
+            <div className="rounded-card bg-bg border border-border p-3">
+              <Halaman judul="Tagihan" status="memuat" />
+            </div>
+            <div className="rounded-card bg-bg border border-border p-3">
+              <Halaman judul="Tagihan" status="galat" galat={{ pesan: "Tagihan belum bisa dimuat.", ulangi: () => undefined }} />
+            </div>
+          </div>
         </Bagian>
 
         <Bagian judul="Skala teks">

@@ -1,14 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, Info } from "lucide-react";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { useFinance } from "../state/FinanceContext";
 import { buatTemplat, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { ambilBawaanAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
 import { Field, Isian, IsianPanjang, Pilihan } from "../../../components/common/Field";
 import { Tombol } from "../../../components/common/Tombol";
+import { Halaman } from "../../../components/common/Halaman";
 
 
 type Mode = "nominal" | "merchant" | "arah";
@@ -129,8 +128,7 @@ export const AjariKulaPage: React.FC = () => {
   );
 
   return (
-    <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader title="Ajari Kula" subtitle="Dari satu notifikasi yang tidak terbaca benar" />
+    <Halaman judul="Ajari Kula" subjudul="Dari satu notifikasi yang tidak terbaca benar" lebar="baca">
 
       <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -265,6 +263,6 @@ export const AjariKulaPage: React.FC = () => {
           )}
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

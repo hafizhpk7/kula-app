@@ -2,14 +2,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, ClipboardPaste, Info } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { useFinance } from "../state/FinanceContext";
 import { buatBatchId, DrafUraian, HasilTangkap, keMasukanDraf, periksaDuplikat, RiwayatTangkap, tanggalJamWib, uraikanNotifikasi } from "../tangkap";
 import { ambilBagikan, bawaKeAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
 import { Field, Isian, IsianPanjang, Pilihan } from "../../../components/common/Field";
+import { Halaman } from "../../../components/common/Halaman";
 
 const MAKS_ITEM = 20;
 
@@ -147,8 +146,7 @@ export const TempelTeksPage: React.FC = () => {
   };
 
   return (
-    <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader title="Tempel teks" subtitle="Dari notifikasi atau pesan transaksi" />
+    <Halaman judul="Tempel teks" subjudul="Dari notifikasi atau pesan transaksi" lebar="baca">
 
       <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -227,7 +225,7 @@ export const TempelTeksPage: React.FC = () => {
           )}
         </>
       )}
-    </div>
+    </Halaman>
   );
 };
 

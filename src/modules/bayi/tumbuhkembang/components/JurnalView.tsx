@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Pencil, Plus, Sparkles, Trash2, Users } from "lucide-react";
 import { JurnalMomen, Profile } from "../../../../types";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { PemanduKura } from "../../../../components/common/PemanduKura";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { FORMULIR_KPSP } from "../konten";
 import { bangunMomen, bisaHapusMomen, bisaUbahMomen, HasilValidasiMomen, kelompokkanPerBulan, KonteksPeran } from "../logic/jurnal";
 import { AwalMomen, FormMomenSheet } from "./FormMomenSheet";
 import { Kartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -66,8 +66,7 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Jurnal momen" subtitle={profile.panggilan} />
+    <Halaman judul="Jurnal momen" subjudul={profile.panggilan}>
 
       <Kartu jarakIsi="3" aria-labelledby="jr-intro">
         <h2 id="jr-intro" className="font-display text-16 text-text">
@@ -184,6 +183,6 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
       )}
 
       <FormMomenSheet isOpen={terbuka} onClose={tutup} profile={profile} ubah={ubah ?? undefined} awal={awalDariMilestone} onSimpan={simpan} sekarang={sekarang} />
-    </div>
+    </Halaman>
   );
 };

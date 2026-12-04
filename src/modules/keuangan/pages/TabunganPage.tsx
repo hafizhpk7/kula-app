@@ -4,7 +4,6 @@ import { Plus, Trash2, Edit2, ArrowUpRight, ArrowDownRight, Calendar, Check, Mor
 import { formatRupiah } from "../../../utils/calc";
 import { formatIndonesianDate } from "../../../utils/dates";
 import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Kartu } from "../../../components/common/Kartu";
@@ -13,6 +12,7 @@ import { useFinance } from "../state/FinanceContext";
 import { SavingsGoal } from "../types";
 import { SavingsGoalModal } from "../components/SavingsGoalModal";
 import { ContributionModal } from "../components/ContributionModal";
+import { Halaman } from "../../../components/common/Halaman";
 
 const aksiBaris =
   "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-15 text-text hover:bg-surface-sunken transition cursor-pointer text-left";
@@ -84,21 +84,19 @@ export const TabunganPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader
-        title="Tabungan"
-        subtitle={
-          sortedGoals.length > 0
-            ? `Terkumpul ${formatRupiah(totalTerkumpul)} dari ${formatRupiah(totalTarget)}`
-            : "Pantau dana darurat, pendidikan, dan target keluarga."
-        }
-        action={
-          <Tombol nada="sekunder" ikon={Plus} onClick={bukaTargetBaru}>
-            <span>Target</span>
-          </Tombol>
-        }
-      />
-
+    <Halaman
+      judul="Tabungan"
+      subjudul={
+        sortedGoals.length > 0
+          ? `Terkumpul ${formatRupiah(totalTerkumpul)} dari ${formatRupiah(totalTarget)}`
+          : "Pantau dana darurat, pendidikan, dan target keluarga."
+      }
+      aksi={
+        <Tombol nada="sekunder" ikon={Plus} onClick={bukaTargetBaru}>
+          <span>Target</span>
+        </Tombol>
+      }
+    >
       {loading ? (
         <div className="py-12 text-center text-text-2 text-14">Memuat target tabungan...</div>
       ) : sortedGoals.length === 0 ? (
@@ -255,7 +253,7 @@ export const TabunganPage: React.FC = () => {
         mode={contribMode}
         onConfirm={adjustSavingsGoal}
       />
-    </div>
+    </Halaman>
   );
 };
 

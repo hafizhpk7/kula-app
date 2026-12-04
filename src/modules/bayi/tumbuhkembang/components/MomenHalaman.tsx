@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { CloudOff, ImageOff, Pencil, Sparkles, Trash2, Users } from "lucide-react";
 import { JurnalMomen, Profile } from "../../../../types";
 import { BottomSheet } from "../../../../components/common/BottomSheet";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { PemanduKura } from "../../../../components/common/PemanduKura";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { bangunMomen, bisaHapusMomen, bisaUbahMomen, HasilValidasiMomen, KonteksPeran } from "../logic/jurnal";
@@ -15,6 +14,7 @@ import type { HasilSimpanFoto } from "../../hooks/useBayiState";
 import { bolehTambahFoto, PESAN_FOTO } from "../../momen/foto/batas";
 import { lupakanFoto, StatusFoto, useFotoPenuh, useIdFoto, useThumbnail } from "../../momen/foto/useFotoMomen";
 import { kelasKartu } from "../../../../components/common/Kartu";
+import { Halaman } from "../../../../components/common/Halaman";
 
 /** Foto di Momen (R3b, flag fotoMomen). */
 export interface KonfigFotoHalaman {
@@ -142,8 +142,7 @@ export const MomenHalaman: React.FC<Props> = ({
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader title="Momen" subtitle={profile.panggilan} />
+    <Halaman judul="Momen" subjudul={profile.panggilan}>
 
       {keluarga && (
         <p className="flex items-start gap-2 text-13 text-text-2 leading-relaxed">
@@ -320,7 +319,7 @@ export const MomenHalaman: React.FC<Props> = ({
         tempatFoto
         foto={konfigForm}
       />
-    </div>
+    </Halaman>
   );
 };
 

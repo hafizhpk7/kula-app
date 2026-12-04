@@ -2,14 +2,13 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, Bell, Info, Smartphone, Trash2 } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { IconButton } from "../../../components/common/IconButton";
 import { adalahAppPendamping, HasilSalur, NotifikasiKeuangan, PaketIzin, PindahTertunda, putuskanPindah } from "../android";
 import { useSalurAntrean } from "../android/useSalurAntrean";
 import { useFinance } from "../state/FinanceContext";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Field, Isian } from "../../../components/common/Field";
+import { Halaman } from "../../../components/common/Halaman";
 const tombolUtama = "px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolTepi = "px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -59,8 +58,7 @@ export const AndroidPendampingPage: React.FC = () => {
 
   if (!native) {
     return (
-      <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX}`}>
-        <PageHeader title="Pendamping Android" subtitle="Baca notifikasi transaksi dari HP" />
+      <Halaman judul="Pendamping Android" subjudul="Baca notifikasi transaksi dari HP" lebar="baca">
         <p role="note" className={`${kelasKartu()} space-y-3 text-14 text-text flex items-start gap-2`}>
           <Smartphone className="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true" />
           <span>
@@ -68,7 +66,7 @@ export const AndroidPendampingPage: React.FC = () => {
             <Link to="/keuangan-keluarga/tempel" className="text-primary-text underline font-medium">Tempel teks</Link>.
           </span>
         </p>
-      </div>
+      </Halaman>
     );
   }
 
@@ -141,8 +139,7 @@ export const AndroidPendampingPage: React.FC = () => {
   };
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader title="Pendamping Android" subtitle="Baca notifikasi transaksi dari HP" />
+    <Halaman judul="Pendamping Android" subjudul="Baca notifikasi transaksi dari HP" lebar="baca">
 
       <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -300,6 +297,6 @@ export const AndroidPendampingPage: React.FC = () => {
           </div>
         )}
       </Kartu>
-    </div>
+    </Halaman>
   );
 };

@@ -178,6 +178,7 @@ Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen
 | `Kartu` (+ `kelasKartu`) | `components/common/Kartu.tsx` | Semua kartu di atas latar halaman | `biasa`, `rapat`, `tanpaPadding`, `sorot` (+ `modul`); `as` section/div/article/li; `judul`, `aksiJudul`, `jarakIsi` |
 | `Tombol`, `TautanTombol` (+ `kelasTombol`) | `components/common/Tombol.tsx` | Tombol dan tautan berbentuk tombol | nada `primer`/`sekunder`/`bahaya`/`modul`; ukuran 44 atau 48; `penuh`, `ikon`, `sibuk` |
 | `Field`, `Isian`, `Pilihan`, `IsianPanjang` | `components/common/Field.tsx` | Isian formulir berlabel | `bantuan`, `galat`, `labelTersembunyi`; latar `biasa`/`cekung` |
+| `Halaman` (+ `KerangkaMemuat`) | `components/common/Halaman.tsx` | Kerangka isi halaman: pembungkus berjarak dan berlebar baku, judul, tautan induk, keadaan memuat dan galat | `lebar` penuh/baca/duaKolom/sempit; `jarak` 4/5; `status` siap/memuat/galat |
 | `FieldError`, `ariaField` | `components/common/FieldError.tsx` | Galat isian yang dirangkai manual | |
 | `IconButton` | `components/common/IconButton.tsx` | Tombol ikon tunggal (label wajib) | |
 | `UbinFitur` | `components/common/UbinFitur.tsx` | Gelembung ikon berwarna (peta `WARNA`) | |
@@ -192,11 +193,11 @@ Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen
 ### Penjaga (`scripts/cek-desain.mjs`)
 
 - **Warna**: hex atau `rgb()`/`rgba()` di `.tsx` gagal, kecuali butir di `DAFTAR_PENGECUALIAN_WARNA` (logo Google, kanvas maskot, SVG ilustrasi, `theme-color`, sorot tur), tiap butir beralasan.
-- **Kartu dan tombol manual**: kelas kartu atau tombol yang ditulis ulang di luar komponennya dihitung per berkas dan dibandingkan dengan `scripts/cek-desain.baseline.json`. Hitungan tidak boleh naik. Sisa lama sengaja dibiarkan (kartu tanpa bayangan atau padding, kartu tint, kartu berupa tautan, tombol bahaya garis tepi, pil dan segmen); kurangi sedikit demi sedikit lalu kunci dengan `node scripts/cek-desain.mjs --perbarui`.
+- **Kartu, tombol, dan pembungkus halaman manual**: kelas kartu, tombol, atau pembungkus `space-y-N animate-fadeIn w-full` yang ditulis ulang di luar komponennya dihitung per berkas dan dibandingkan dengan `scripts/cek-desain.baseline.json`. Hitungan tidak boleh naik. Sisa lama sengaja dibiarkan (kartu tanpa bayangan atau padding, kartu tint, kartu berupa tautan, tombol bahaya garis tepi, pil dan segmen); kurangi sedikit demi sedikit lalu kunci dengan `node scripts/cek-desain.mjs --perbarui`.
 
 ### Status migrasi
 
-Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
+`Halaman` (DS7) dipakai 34 halaman. Sisa 5 pembungkus manual sengaja: `BerandaView` dan `DashboardTab` (kepala beranda sendiri), `ScheduleTab` (jarak 6, perlu keputusan), `ArtikelPage` (`article` dengan judul sendiri), `OnboardingModal` (modal, bukan halaman). Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
 
 ## Keputusan
 
@@ -219,4 +220,4 @@ Dijawab oleh Claude atas delegasi pemilik produk (2026-12-04). Prinsip pemilihan
 
 ### Dampak ke sesi berikutnya
 
-DS2 sampai DS5 selesai. Belum dikerjakan: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.
+DS2 sampai DS5 selesai; DS6 menambah komponen `Halaman`; DS7 memigrasikan 34 halaman. Belum dikerjakan: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.

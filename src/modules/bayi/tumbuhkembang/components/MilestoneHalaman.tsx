@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Profile } from "../../../../types";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { ATURAN, formulirUntukUmur } from "../konten";
 import { teksUmur, tentukanFormulir, titikRutinBerikutnya, umurKronologis, umurUntukPerkembangan } from "../logic/umur";
 import { kpspJatuhTempo } from "../../beranda/ringkasBeranda";
@@ -10,6 +9,7 @@ import { KpspFlow } from "./KpspFlow";
 import { PanelMilestone } from "./PanelMilestone";
 import { RiwayatKpsp } from "./RiwayatKpsp";
 import { SumberBatasan } from "./SumberBatasan";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -37,8 +37,7 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
   const formulirKpsp = kpspBulan !== null ? formulirUntukUmur(kpspBulan) : undefined;
   if (formulirKpsp) {
     return (
-      <div className="space-y-4 animate-fadeIn w-full">
-        <PageHeader title="Milestone" subtitle={profile.panggilan} />
+      <Halaman judul="Milestone" subjudul={profile.panggilan}>
         <KpspFlow
           key={formulirKpsp.id}
           formulir={formulirKpsp}
@@ -48,7 +47,7 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
           onSimpan={(s) => onUpdateProfile({ ...profile, kpsp: [...(profile.kpsp ?? []), s] })}
           onSelesai={() => onBukaKpsp(null)}
         />
-      </div>
+      </Halaman>
     );
   }
 
@@ -58,21 +57,19 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
   const jumlahRiwayat = profile.kpsp?.length ?? 0;
 
   return (
-    <div className="space-y-4 animate-fadeIn w-full">
-      <PageHeader
-        title="Milestone"
-        subtitle={
-          kron ? (
-            <span>
-              {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
-              {untukPerkembangan?.dikoreksi && <> · umur koreksi {teksUmur(untukPerkembangan.umur)}</>}
-            </span>
-          ) : (
-            profile.panggilan
-          )
-        }
-      />
-
+    <Halaman
+      judul="Milestone"
+      subjudul={
+        kron ? (
+          <span>
+            {profile.panggilan} · <strong className="font-semibold text-text">{teksUmur(kron)}</strong>
+            {untukPerkembangan?.dikoreksi && <> · umur koreksi {teksUmur(untukPerkembangan.umur)}</>}
+          </span>
+        ) : (
+          profile.panggilan
+        )
+      }
+    >
       {jatuhTempo !== null && (
         <section className="rounded-card border border-mod-bayi bg-mod-bayi-tint p-5 space-y-3" aria-labelledby="ms-kpsp-banner">
           <h2 id="ms-kpsp-banner" className="font-display text-16 text-text">
@@ -146,6 +143,6 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
       </details>
 
       <SumberBatasan />
-    </div>
+    </Halaman>
   );
 };

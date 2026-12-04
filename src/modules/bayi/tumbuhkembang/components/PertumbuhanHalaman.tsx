@@ -1,8 +1,8 @@
 import React from "react";
-import { PageHeader } from "../../../../components/common/PageHeader";
 import { Profile } from "../../../../types";
 import { PertumbuhanSection } from "./PertumbuhanSection";
 import { SumberBatasan } from "./SumberBatasan";
+import { Halaman } from "../../../../components/common/Halaman";
 
 interface Props {
   profile: Profile;
@@ -16,8 +16,7 @@ interface Props {
 
 /** Halaman Pertumbuhan (SKEMA-REVISI 2.6): grafik, catat ukuran, riwayat. Isinya `PertumbuhanSection` tanpa perubahan. */
 export const PertumbuhanHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateProfile, onBukaProfil, bukaUkur, onTutupUkur, sekarang }) => (
-  <div className="space-y-4 animate-fadeIn w-full">
-    <PageHeader title="Pertumbuhan" subtitle={profile.panggilan} />
+  <Halaman judul="Pertumbuhan" subjudul={profile.panggilan}>
     <PertumbuhanSection
       profile={profile}
       readOnly={readOnly}
@@ -28,5 +27,5 @@ export const PertumbuhanHalaman: React.FC<Props> = ({ profile, readOnly, onUpdat
       sekarang={sekarang}
     />
     <SumberBatasan />
-  </div>
+  </Halaman>
 );
