@@ -58,7 +58,7 @@ export const PaymentModeSelector: React.FC<Props> = ({
               key={mode}
               type="button"
               onClick={() => onChange(mode)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-chip text-[12px] sm:text-[13px] transition cursor-pointer min-h-[44px] ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-chip text-12 sm:text-13 transition cursor-pointer min-h-[44px] ${
                 isSelected
                   ? "bg-surface text-text font-semibold border border-border shadow-xs"
                   : "text-text-2 hover:text-text font-medium"
@@ -82,7 +82,7 @@ export const PaymentModeSelector: React.FC<Props> = ({
         <select
           value={paymentMode}
           onChange={(e) => onChange(e.target.value as PaymentMode)}
-          className="appearance-none bg-surface border border-border hover:border-border-strong rounded-chip pl-8 pr-8 py-1.5 min-h-[44px] text-[12px] sm:text-[13px] font-semibold text-text cursor-pointer shadow-xs focus:border-primary transition"
+          className="appearance-none bg-surface border border-border hover:border-border-strong rounded-chip pl-8 pr-8 py-1.5 min-h-[44px] text-12 sm:text-13 font-semibold text-text cursor-pointer shadow-xs focus:border-primary transition"
           aria-label="Mode Simulasi Biaya"
         >
           <option value="HYBRID">Mode: Hybrid (Puskesmas & Swasta)</option>
@@ -99,11 +99,11 @@ export const PaymentModeSelector: React.FC<Props> = ({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <label className="text-[14px] font-semibold text-text flex items-center gap-1.5">
+        <label className="text-14 font-semibold text-text flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-primary shrink-0" />
           <span>Skenario Mode Pembayaran (Simulasi Biaya)</span>
         </label>
-        <span className="text-[12px] text-text-2 font-medium">Pilih salah satu</span>
+        <span className="text-12 text-text-2 font-medium">Pilih salah satu</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -127,18 +127,18 @@ export const PaymentModeSelector: React.FC<Props> = ({
                 <div className="flex items-center justify-between gap-1 mb-1">
                   <div className="flex items-center gap-1.5">
                     <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-primary" : "text-text-2"}`} />
-                    <span className={`text-[13px] font-semibold ${isSelected ? "text-text" : "text-text-2"}`}>
+                    <span className={`text-13 font-semibold ${isSelected ? "text-text" : "text-text-2"}`}>
                       {info.title}
                     </span>
                   </div>
                 </div>
-                <p className="text-[12px] text-text-2 leading-relaxed">
+                <p className="text-12 text-text-2 leading-relaxed">
                   {info.description}
                 </p>
               </div>
 
               <div className="pt-1 flex items-center justify-between">
-                <span className={`inline-block px-2 py-0.5 rounded-[5px] text-[12px] font-medium ${
+                <span className={`inline-block px-2 py-0.5 rounded-[5px] text-12 font-medium ${
                   isSelected
                     ? "bg-primary-tint text-primary-text border border-primary/20"
                     : "bg-surface text-text-3 border border-border"
@@ -147,7 +147,7 @@ export const PaymentModeSelector: React.FC<Props> = ({
                 </span>
 
                 {isSelected && (
-                  <span className="text-[12px] font-semibold text-primary">
+                  <span className="text-12 font-semibold text-primary">
                     Aktif
                   </span>
                 )}
