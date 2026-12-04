@@ -3,6 +3,7 @@ import { LayoutGrid, Plus, Search, Table as TableIcon, X } from "lucide-react";
 import { PaymentMode } from "../../../types";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { PaymentModeSelector } from "./PaymentModeSelector";
+import { Tombol } from "../../../components/common/Tombol";
 
 export type Kategori = "all" | "program" | "pilihan";
 export type ViewMode = "timeline" | "table";
@@ -47,7 +48,7 @@ interface Props {
 }
 
 const chip = (aktif: boolean) =>
-  `px-3.5 py-2 rounded-full text-[13px] whitespace-nowrap transition cursor-pointer min-h-[44px] border ${
+  `px-3.5 py-2 rounded-full text-13 whitespace-nowrap transition cursor-pointer min-h-[44px] border ${
     aktif
       ? "bg-mod-bayi text-mod-bayi-fg border-mod-bayi font-semibold"
       : "bg-surface text-text-2 hover:text-text border-border font-medium"
@@ -77,20 +78,16 @@ export const JadwalFilterSheet: React.FC<Props> = ({
       titleId="jadwal-filter-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={() => onChange(FILTER_AWAL)}
-            className="px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] cursor-pointer hover:bg-surface-sunken transition"
           >
             Reset
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg font-semibold text-[15px] min-h-[48px] cursor-pointer transition"
+          </Tombol>
+          <Tombol ukuran="besar"
+            onClick={onClose} className="flex-1"
           >
             Lihat {hasil} jadwal
-          </button>
+          </Tombol>
         </div>
       }
     >
@@ -103,7 +100,7 @@ export const JadwalFilterSheet: React.FC<Props> = ({
             onChange={(e) => set({ searchQuery: e.target.value })}
             placeholder="Cari vaksin, usia, atau catatan..."
             aria-label="Cari jadwal"
-            className="w-full pl-10 pr-10 py-2 text-[14px] rounded-control border border-border bg-surface text-text min-h-[44px] focus:border-primary"
+            className="w-full pl-10 pr-10 py-2 text-14 rounded-control border border-border bg-surface text-text min-h-[44px] focus:border-primary"
           />
           {filters.searchQuery && (
             <button
@@ -118,7 +115,7 @@ export const JadwalFilterSheet: React.FC<Props> = ({
         </div>
 
         <div className="space-y-2">
-          <p className="text-[13px] font-medium text-text-2">Jenis</p>
+          <p className="text-13 font-medium text-text-2">Jenis</p>
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -143,7 +140,7 @@ export const JadwalFilterSheet: React.FC<Props> = ({
         </div>
 
         <div className="space-y-2">
-          <p className="text-[13px] font-medium text-text-2">Tahun</p>
+          <p className="text-13 font-medium text-text-2">Tahun</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => set({ selectedYear: "all" })} className={chip(filters.selectedYear === "all")}>
               Semua tahun
@@ -158,13 +155,13 @@ export const JadwalFilterSheet: React.FC<Props> = ({
 
         {tampilkanPilihTampilan && (
         <div className="space-y-2">
-          <p className="text-[13px] font-medium text-text-2">Tampilan</p>
+          <p className="text-13 font-medium text-text-2">Tampilan</p>
           <div className="flex bg-surface-sunken p-1 rounded-full border border-border">
             <button
               type="button"
               onClick={() => onViewModeChange("timeline")}
               title="Tampilan Garis Waktu"
-              className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-[13px] min-h-[44px] cursor-pointer transition ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-13 min-h-[44px] cursor-pointer transition ${
                 viewMode === "timeline" ? "bg-surface text-text font-semibold border border-border shadow-xs" : "text-text-2 font-medium"
               }`}
             >
@@ -175,7 +172,7 @@ export const JadwalFilterSheet: React.FC<Props> = ({
               type="button"
               onClick={() => onViewModeChange("table")}
               title="Tampilan Tabel"
-              className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-[13px] min-h-[44px] cursor-pointer transition ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full text-13 min-h-[44px] cursor-pointer transition ${
                 viewMode === "table" ? "bg-surface text-text font-semibold border border-border shadow-xs" : "text-text-2 font-medium"
               }`}
             >
@@ -187,21 +184,19 @@ export const JadwalFilterSheet: React.FC<Props> = ({
         )}
 
         <div className="space-y-2">
-          <p className="text-[13px] font-medium text-text-2">Perkiraan biaya</p>
+          <p className="text-13 font-medium text-text-2">Perkiraan biaya</p>
           <PaymentModeSelector paymentMode={paymentMode} onChange={onUpdatePaymentMode} variant="badge" />
         </div>
 
-        <button
-          type="button"
+        <Tombol nada="sekunder" ukuran="besar" penuh
           onClick={() => {
             onClose();
             onAddCustom();
           }}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
         >
           <Plus className="w-4 h-4 text-primary" />
           <span>Tambah vaksin lain (kustom)</span>
-        </button>
+        </Tombol>
       </div>
     </BottomSheet>
   );
