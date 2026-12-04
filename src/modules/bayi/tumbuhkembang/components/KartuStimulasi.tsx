@@ -25,6 +25,7 @@ import {
 } from "../logic/stimulasi";
 import { AKTIVITAS_STIMULASI, aktivitasDenganId, catatanKeselamatanUntukUmur } from "../stimulasiKonten";
 import { CatatanKeselamatanKartu } from "./CatatanKeselamatanKartu";
+import { Kartu } from "../../../../components/common/Kartu";
 
 const UMUR_MAKS_KONTEN = Math.max(...AKTIVITAS_STIMULASI.map((a) => a.umurMaxBulan));
 
@@ -39,7 +40,6 @@ interface Props {
   penyimpanan?: Storage | null;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolUtama =
@@ -112,7 +112,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
 
   return (
     <>
-    <section className={`${kartu} space-y-4`} aria-labelledby="tk-stimulasi">
+    <Kartu jarakIsi="4" aria-labelledby="tk-stimulasi">
       <div className="space-y-1">
         <h2 id="tk-stimulasi" className="font-display text-[16px] text-text">
           Coba ini hari ini
@@ -307,7 +307,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
           </ul>
         </details>
       )}
-    </section>
+    </Kartu>
     {catatanKeselamatan.map((c) => (
       <CatatanKeselamatanKartu key={c.id} catatan={c} />
     ))}
