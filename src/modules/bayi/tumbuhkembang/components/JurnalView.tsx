@@ -7,6 +7,7 @@ import { formatIndonesianDate } from "../../../../utils/dates";
 import { FORMULIR_KPSP } from "../konten";
 import { bangunMomen, bisaHapusMomen, bisaUbahMomen, HasilValidasiMomen, kelompokkanPerBulan, KonteksPeran } from "../logic/jurnal";
 import { AwalMomen, FormMomenSheet } from "./FormMomenSheet";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -68,7 +69,7 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
     <div className="space-y-4 animate-fadeIn w-full">
       <PageHeader title="Jurnal momen" subtitle={profile.panggilan} />
 
-      <section className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] space-y-3" aria-labelledby="jr-intro">
+      <Kartu jarakIsi="3" aria-labelledby="jr-intro">
         <h2 id="jr-intro" className="font-display text-[16px] text-text">
           Momen {profile.panggilan}
         </h2>
@@ -85,7 +86,7 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
             Tambah momen
           </button>
         </div>
-      </section>
+      </Kartu>
 
       {jumlah === 0 ? (
         <section className="bg-surface rounded-card border border-border p-5 text-center space-y-3">
