@@ -9,9 +9,9 @@ import { buatBatchId, DrafUraian, HasilTangkap, keMasukanDraf, periksaDuplikat, 
 import { ambilBagikan, bawaKeAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, IsianPanjang, Pilihan } from "../../../components/common/Field";
 
 const MAKS_ITEM = 20;
-const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 const PESAN_ABAIKAN: Record<string, string> = {
   kosong: "Teks kosong.",
@@ -184,21 +184,19 @@ export const TempelTeksPage: React.FC = () => {
       ) : (
         <>
           <Kartu jarakIsi="3">
-            <label htmlFor="tempel-teks" className="text-13 font-medium text-text">
-              Teks notifikasi
-            </label>
-            <textarea
-              id="tempel-teks"
-              value={teks}
-              onChange={(e) => {
-                setTeks(e.target.value);
-                setButir(null);
-              }}
-              rows={5}
-              maxLength={8000}
-              placeholder="Tempel di sini. Beberapa notifikasi boleh sekaligus, pisahkan dengan baris kosong."
-              className={`${kelasInput} resize-y`}
-            />
+            <Field id="tempel-teks" label="Teks notifikasi">
+              <IsianPanjang
+                value={teks}
+                onChange={(e) => {
+                  setTeks(e.target.value);
+                  setButir(null);
+                }}
+                rows={5}
+                maxLength={8000}
+                placeholder="Tempel di sini. Beberapa notifikasi boleh sekaligus, pisahkan dengan baris kosong."
+                className="resize-y"
+              />
+            </Field>
             <Tombol
               onClick={() => void baca(teks)}
               disabled={!teks.trim()}
@@ -292,35 +290,23 @@ const HasilButir: React.FC<{ b: Butir; bolehUbah: boolean; ubah: (p: Partial<But
       {!duplikat && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {d.arah === "pindah" && (
-            <div className="space-y-1 sm:col-span-2">
-              <label htmlFor={`${id}-arah`} className="text-12 font-medium text-text">
-                Kemungkinan pindah dana antar dompet sendiri. Catat sebagai
-              </label>
-              <select id={`${id}-arah`} value={b.arahPindah} disabled={!bolehUbah} onChange={(e) => ubah({ arahPindah: e.target.value as ArahPilihan, sertakan: e.target.value !== "" })} className={kelasInput}>
+            <Field id={`${id}-arah`} label="Kemungkinan pindah dana antar dompet sendiri. Catat sebagai" className="sm:col-span-2">
+              <Pilihan value={b.arahPindah} disabled={!bolehUbah} onChange={(e) => ubah({ arahPindah: e.target.value as ArahPilihan, sertakan: e.target.value !== "" })}>
                 <option value="">Lewati (tidak dicatat)</option>
                 <option value="keluar">Pengeluaran</option>
                 <option value="masuk">Pemasukan</option>
-              </select>
-            </div>
+              </Pilihan>
+            </Field>
           )}
-          <div className="space-y-1">
-            <label htmlFor={`${id}-merchant`} className="text-12 font-medium text-text">
-              Merchant atau pihak
-            </label>
-            <input id={`${id}-merchant`} value={b.merchant} maxLength={80} disabled={!bolehUbah} onChange={(e) => ubah({ merchant: e.target.value })} className={kelasInput} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor={`${id}-penyedia`} className="text-12 font-medium text-text">
-              Bank atau e-wallet
-            </label>
-            <input id={`${id}-penyedia`} value={b.penyedia} maxLength={40} disabled={!bolehUbah} onChange={(e) => ubah({ penyedia: e.target.value })} className={kelasInput} />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor={`${id}-tanggal`} className="text-12 font-medium text-text">
-              Tanggal
-            </label>
-            <input id={`${id}-tanggal`} type="date" value={b.tanggal} disabled={!bolehUbah} onChange={(e) => ubah({ tanggal: e.target.value })} className={kelasInput} />
-          </div>
+          <Field id={`${id}-merchant`} label="Merchant atau pihak">
+            <Isian value={b.merchant} maxLength={80} disabled={!bolehUbah} onChange={(e) => ubah({ merchant: e.target.value })} />
+          </Field>
+          <Field id={`${id}-penyedia`} label="Bank atau e-wallet">
+            <Isian value={b.penyedia} maxLength={40} disabled={!bolehUbah} onChange={(e) => ubah({ penyedia: e.target.value })} />
+          </Field>
+          <Field id={`${id}-tanggal`} label="Tanggal">
+            <Isian type="date" value={b.tanggal} disabled={!bolehUbah} onChange={(e) => ubah({ tanggal: e.target.value })} />
+          </Field>
         </div>
       )}
     </Kartu>
