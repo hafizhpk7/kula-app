@@ -26,8 +26,9 @@ service cloud.firestore {
     }
     function isAllowedAccount() {
       return request.auth.token.email is string
-        && (request.auth.token.email.lower() in ['keluargapuyoeci@growbang.app', 'kelpuci@growbang.app']
-            || request.auth.token.email.lower().matches('.*@' + 'growbang.app$'));
+        && (request.auth.token.email.lower() in ['keluargapuyoeci@growbang.app', 'kelpuci@growbang.app', 'kelpuci@kula.app']
+            || request.auth.token.email.lower().matches('.*@' + 'growbang.app$')
+            || request.auth.token.email.lower().matches('.*@' + 'kula.app$'));
     }
     function isSignedIn() {
       return request.auth != null && (!isPrivateMode() || isAllowedAccount());
