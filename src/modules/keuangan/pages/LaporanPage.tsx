@@ -22,6 +22,7 @@ import {
 } from "../utils/laporan";
 import { buildLaporanBulananSheets, buildLaporanTahunanSheets, exportLaporanToExcel } from "../utils/export";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 const TOOLTIP_STYLE = { backgroundColor: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "13px", color: "var(--text)" };
 const rb = (v: unknown) => formatRupiah(Number(v) || 0);
 const sumbuK = (v: number) => (Math.abs(v) >= 1_000_000 ? `${Math.round(v / 100_000) / 10}jt` : `${Math.round(v / 1000)}rb`);
@@ -325,15 +326,13 @@ export const LaporanPage: React.FC = () => {
         title="Laporan"
         subtitle={mode === "bulanan" ? "Bulanan, tren, dan anggaran" : "Setahun penuh"}
         action={
-          <button
-            type="button"
+          <Tombol nada="sekunder"
             onClick={ekspor}
             disabled={!siap || kosong}
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Ekspor Excel</span>
-          </button>
+          </Tombol>
         }
       />
 
