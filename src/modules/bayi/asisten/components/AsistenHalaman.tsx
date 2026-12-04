@@ -29,15 +29,15 @@ interface Props {
 /** Sama dengan halaman Resep, supaya pilihan "sembunyikan bahan yang pernah bereaksi" berlaku di kedua tempat. */
 const KUNCI_REAKSI = "kula_resep_sembunyi_reaksi";
 
-const kolom = "w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+const kolom = "w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const chip = (aktif: boolean) =>
-  `min-h-[44px] px-3 rounded-full border text-[14px] font-medium cursor-pointer transition ${
+  `min-h-[44px] px-3 rounded-full border text-14 font-medium cursor-pointer transition ${
     aktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
   }`;
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
 
 const NAMA_HALAMAN: Record<string, string> = {
   "/bayi/milestone": "Milestone",
@@ -61,15 +61,15 @@ const halamanTeks = (h: number[]) => (h.length ? `, hlm PDF ${h.join(", ")}` : "
 
 const KartuSumber: React.FC<{ p: Potongan; ruteAktif: (r: string) => boolean }> = ({ p, ruteAktif }) => (
   <Kartu as="li" jarakIsi="2" className="!p-4">
-    <p className="text-[12px] font-semibold text-text-2">{LABEL_JENIS[p.jenis]}</p>
-    <p className="text-[15px] font-semibold text-text break-words">{p.judul}</p>
-    <p className="text-[14px] text-text leading-relaxed break-words">{kutipan(p.teks)}</p>
-    <p className="text-[12px] text-text-2">
+    <p className="text-12 font-semibold text-text-2">{LABEL_JENIS[p.jenis]}</p>
+    <p className="text-15 font-semibold text-text break-words">{p.judul}</p>
+    <p className="text-14 text-text leading-relaxed break-words">{kutipan(p.teks)}</p>
+    <p className="text-12 text-text-2">
       Sumber: {p.sumber}
       {halamanTeks(p.halamanPdf)}.
     </p>
     {ruteAktif(p.rute) && NAMA_HALAMAN[p.rute] && (
-      <Link to={p.rute} className="inline-flex items-center gap-1 min-h-[44px] text-[14px] font-medium text-primary-text">
+      <Link to={p.rute} className="inline-flex items-center gap-1 min-h-[44px] text-14 font-medium text-primary-text">
         Buka {NAMA_HALAMAN[p.rute]}
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </Link>
@@ -193,7 +193,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               tanya(ketikCari);
             }}
           >
-            <label htmlFor={id("kueri")} className="text-[13px] font-medium text-text">
+            <label htmlFor={id("kueri")} className="text-13 font-medium text-text">
               Tanya atau cari
             </label>
             <div className="flex gap-2">
@@ -211,7 +211,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               </button>
             </div>
             {umurBulan !== null && (
-              <label className="flex items-center gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+              <label className="flex items-center gap-3 min-h-[44px] text-14 text-text cursor-pointer">
                 <input type="checkbox" checked={sesuaiUmur} onChange={(e) => setSesuaiUmur(e.target.checked)} className="w-5 h-5" />
                 <span>Sesuai umur {umurBulan} bulan</span>
               </label>
@@ -233,13 +233,13 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                 <PanduanReaksi pembuka="Bicarakan keadaan ini dengan bidan, dokter, atau perawat. Kula tidak bisa menilai penyebabnya." />
               )}
               {tanda.dosis && (
-                <p role="note" className="rounded-control border border-border-strong bg-surface-sunken p-3 text-[14px] text-text leading-relaxed">
+                <p role="note" className="rounded-control border border-border-strong bg-surface-sunken p-3 text-14 text-text leading-relaxed">
                   Kula tidak memberi dosis atau saran obat, vitamin, maupun suplemen. Tanyakan ke dokter atau apoteker.
                 </p>
               )}
               {tanda.diagnosis && (
                 <div role="note" className="rounded-control border border-border-strong bg-surface-sunken p-3 space-y-2">
-                  <p className="text-[14px] text-text leading-relaxed">
+                  <p className="text-14 text-text leading-relaxed">
                     Kula tidak bisa menilai atau mendiagnosis. Bicarakan dengan bidan, dokter, atau perawat. Catat pertanyaan Anda supaya tidak lupa saat periksa.
                   </p>
                   <button type="button" onClick={() => setTab("dokter")} className={tombolSekunder}>
@@ -248,11 +248,11 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                   </button>
                 </div>
               )}
-              <h2 id={id("hasil")} className="font-display text-[16px] text-text px-1">
+              <h2 id={id("hasil")} className="font-display text-16 text-text px-1">
                 {hasilCari.length > 0 ? `${hasilCari.length} hasil dari isi Kula` : "Belum ada di isi Kula"}
               </h2>
               {hasilCari.length === 0 ? (
-                <p className="text-[14px] text-text-2 leading-relaxed px-1">
+                <p className="text-14 text-text-2 leading-relaxed px-1">
                   {sesuaiUmur && umurBulan !== null ? "Coba kata lain, atau matikan pilihan sesuai umur. " : "Coba kata lain. "}
                   Untuk hal yang tidak ada di sini, tanyakan ke bidan, dokter, atau perawat.
                 </p>
@@ -271,7 +271,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
       {tab === "masak" && (
         <div role="tabpanel" id={id("panel-masak")} aria-labelledby={id("tab-masak")} className="space-y-4">
           <Kartu jarakIsi="3" aria-labelledby={id("bahan-judul")}>
-            <h2 id={id("bahan-judul")} className="font-display text-[16px] text-text">
+            <h2 id={id("bahan-judul")} className="font-display text-16 text-text">
               Bahan yang ada di rumah
             </h2>
             {punya.length > 0 && (
@@ -281,7 +281,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                     <button
                       type="button"
                       onClick={() => setPunya((x) => x.filter((y) => y !== b))}
-                      className="min-h-[44px] pl-3 pr-2 rounded-full bg-primary-tint text-primary-text border border-primary/40 text-[14px] inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[44px] pl-3 pr-2 rounded-full bg-primary-tint text-primary-text border border-primary/40 text-14 inline-flex items-center gap-1 cursor-pointer"
                       aria-label={`Hapus ${b}`}
                     >
                       {b}
@@ -334,7 +334,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               type="button"
               aria-expanded={saringBuka}
               onClick={() => setSaringBuka((x) => !x)}
-              className="min-h-[44px] px-1 text-[14px] font-medium text-primary-text cursor-pointer"
+              className="min-h-[44px] px-1 text-14 font-medium text-primary-text cursor-pointer"
             >
               {saringBuka ? "Tutup penyaring bahan" : jumlahSaring > 0 ? `Penyaring bahan (${jumlahSaring} aktif)` : "Penyaring bahan"}
             </button>
@@ -354,7 +354,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                   ))}
                 </div>
                 {berreaksi.length > 0 && (
-                  <label className="flex items-start gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+                  <label className="flex items-start gap-3 min-h-[44px] text-14 text-text cursor-pointer">
                     <input type="checkbox" checked={pakaiCatatan} onChange={(e) => setPakaiCatatan(e.target.checked)} className="w-5 h-5 mt-0.5" />
                     <span>Sembunyikan resep dengan bahan yang pernah ditandai ada reaksi tidak biasa di catatan makan</span>
                   </label>
@@ -364,11 +364,11 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
           </Kartu>
 
           <section aria-labelledby={id("masak-hasil")} className="space-y-3">
-            <h2 id={id("masak-hasil")} className="font-display text-[16px] text-text px-1">
+            <h2 id={id("masak-hasil")} className="font-display text-16 text-text px-1">
               {punya.length === 0 ? "Tambahkan bahan untuk melihat resep" : hasilMasak.cocok.length > 0 ? `${hasilMasak.cocok.length} resep cocok` : "Belum ada resep yang cocok"}
             </h2>
             {punya.length > 0 && hasilMasak.cocok.length === 0 && (
-              <p className="text-[14px] text-text-2 leading-relaxed px-1">
+              <p className="text-14 text-text-2 leading-relaxed px-1">
                 Coba tambah bahan lain atau ubah penyaring. Asisten hanya memilih dari resep Buku KIA dan Resep saya, tidak membuat resep baru.
               </p>
             )}
@@ -377,18 +377,18 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                 <Kartu as="li" key={r.id} className="!p-4">
                   <details>
                     <summary className="cursor-pointer min-h-[44px] list-none space-y-1">
-                      <span className="block text-[15px] font-semibold text-text break-words">{r.judul}</span>
-                      <span className="block text-[13px] text-text">
+                      <span className="block text-15 font-semibold text-text break-words">{r.judul}</span>
+                      <span className="block text-13 text-text">
                         Ada {cocok.length} dari {cocok.length + kurang.length} bahan utama
                       </span>
-                      <span className="block text-[12px] text-text-2">
+                      <span className="block text-12 text-text-2">
                         {idSaya.has(r.id) ? "Resep keluarga" : `Umur ${r.umurMinBulan}-${r.umurMaxBulan} bulan`}
                         {kurang.length > 0 ? ` · Kurang: ${kurang.join(", ")}` : " · Semua bahan utama ada"}
                       </span>
                     </summary>
-                    <div className="mt-3 space-y-3 text-[14px] text-text leading-relaxed">
+                    <div className="mt-3 space-y-3 text-14 text-text leading-relaxed">
                       <div>
-                        <p className="text-[13px] font-semibold">Bahan</p>
+                        <p className="text-13 font-semibold">Bahan</p>
                         <ul className="list-disc pl-5">
                           {r.bahan.map((b) => (
                             <li key={b.nama}>
@@ -399,7 +399,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                         </ul>
                       </div>
                       <div>
-                        <p className="text-[13px] font-semibold">Langkah</p>
+                        <p className="text-13 font-semibold">Langkah</p>
                         <ol className="list-decimal pl-5">
                           {r.langkah.map((l, i) => (
                             <li key={i}>{l}</li>
@@ -407,14 +407,14 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                         </ol>
                       </div>
                       <div className="rounded-control border border-border-strong bg-surface-sunken p-3">
-                        <p className="text-[13px] font-semibold">Keselamatan</p>
+                        <p className="text-13 font-semibold">Keselamatan</p>
                         <ul className="list-disc pl-5">
                           {r.keselamatan.map((k) => (
                             <li key={k}>{k}</li>
                           ))}
                         </ul>
                       </div>
-                      <p className="text-[12px] text-text-2">
+                      <p className="text-12 text-text-2">
                         Sumber: {r.sumber}
                         {halamanTeks(r.halamanPdf)}.
                       </p>
@@ -424,7 +424,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               ))}
             </ul>
             {hasilMasak.disembunyikan.length > 0 && punya.length > 0 && (
-              <p className="text-[13px] text-text-2 leading-relaxed px-1" role="status">
+              <p className="text-13 text-text-2 leading-relaxed px-1" role="status">
                 {hasilMasak.disembunyikan.length} resep disembunyikan karena memuat bahan dari catatan makan (
                 {[...new Set(hasilMasak.disembunyikan.flatMap((d) => d.karena))].join(", ")}).
               </p>
@@ -436,17 +436,17 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
       {tab === "dokter" && (
         <div role="tabpanel" id={id("panel-dokter")} aria-labelledby={id("tab-dokter")} className="space-y-4">
           <Kartu jarakIsi="3" aria-labelledby={id("tanya-judul")}>
-            <h2 id={id("tanya-judul")} className="font-display text-[16px] text-text">
+            <h2 id={id("tanya-judul")} className="font-display text-16 text-text">
               Pertanyaan untuk dokter
             </h2>
-            <p className="text-[13px] text-text-2 leading-relaxed">
+            <p className="text-13 text-text-2 leading-relaxed">
               Hanya disimpan di perangkat ini dan ikut tercetak di Ringkasan untuk dokter. Tulis seperlunya.
             </p>
             {daftarTanya.length > 0 && (
               <ol className="space-y-2">
                 {daftarTanya.map((t, i) => (
                   <li key={`${i}-${t}`} className="flex items-start gap-2 rounded-control border border-border p-3">
-                    <span className="flex-1 min-w-0 text-[14px] text-text break-words">
+                    <span className="flex-1 min-w-0 text-14 text-text break-words">
                       {i + 1}. {t}
                     </span>
                     <button
@@ -462,7 +462,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               </ol>
             )}
             <form onSubmit={tambahTanya} className="space-y-2" noValidate>
-              <label htmlFor={id("tanya")} className="text-[13px] font-medium text-text">
+              <label htmlFor={id("tanya")} className="text-13 font-medium text-text">
                 Pertanyaan baru
               </label>
               <textarea
@@ -474,11 +474,11 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                 aria-describedby={id("tanya-bantu")}
                 className={kolom}
               />
-              <p id={id("tanya-bantu")} className="text-[12px] text-text-2">
+              <p id={id("tanya-bantu")} className="text-12 text-text-2">
                 {daftarTanya.length} dari {BATAS_TANYA_DOKTER.maks} pertanyaan. {ketikTanya.trim().length} dari {BATAS_TANYA_DOKTER.panjang} karakter.
               </p>
               {galatTanya && (
-                <p role="alert" className="text-[13px] text-danger-text">
+                <p role="alert" className="text-13 text-danger-text">
                   {galatTanya}
                 </p>
               )}
@@ -494,12 +494,12 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
               Buka Ringkasan untuk dokter
             </Link>
           ) : (
-            <p className="text-[13px] text-text-2 leading-relaxed px-1">Ringkasan untuk dokter tersedia saat fitur Tumbuh kembang menyala.</p>
+            <p className="text-13 text-text-2 leading-relaxed px-1">Ringkasan untuk dokter tersedia saat fitur Tumbuh kembang menyala.</p>
           )}
         </div>
       )}
 
-      <p className="flex items-start gap-2 text-[12px] text-text-2 leading-relaxed px-1">
+      <p className="flex items-start gap-2 text-12 text-text-2 leading-relaxed px-1">
         <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
         <span>Semua pencarian berjalan di perangkat ini. Tidak ada pertanyaan yang dikirim ke server.</span>
       </p>
