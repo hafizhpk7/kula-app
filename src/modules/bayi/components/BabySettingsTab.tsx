@@ -20,7 +20,7 @@ interface Props {
 }
 
 const tombol =
-  "px-4 py-2.5 bg-surface hover:bg-surface-sunken text-text text-[14px] font-medium rounded-full border border-border-strong transition min-h-[44px] flex items-center gap-2 cursor-pointer";
+  "px-4 py-2.5 bg-surface hover:bg-surface-sunken text-text text-14 font-medium rounded-full border border-border-strong transition min-h-[44px] flex items-center gap-2 cursor-pointer";
 
 export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild }) => {
   const { appState, activeProfile, resetSchedule, clearAllBabyData, isReadOnly, fotoTerpakai, mode } = useBayi();
@@ -50,7 +50,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
       <div className="space-y-4 min-w-0">
       {/* Anak */}
       <Kartu jarakIsi="3" aria-labelledby="blok-anak">
-        <h2 id="blok-anak" className="font-display text-[16px] text-text">
+        <h2 id="blok-anak" className="font-display text-16 text-text">
           Anak
         </h2>
         {activeProfile && (
@@ -59,12 +59,12 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
             onClick={onManageProfiles}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-control border border-border hover:border-border-strong text-left min-h-[56px] cursor-pointer transition"
           >
-            <span className="w-9 h-9 rounded-full bg-mod-bayi text-mod-bayi-fg flex items-center justify-center text-[13px] font-semibold shrink-0">
+            <span className="w-9 h-9 rounded-full bg-mod-bayi text-mod-bayi-fg flex items-center justify-center text-13 font-semibold shrink-0">
               {activeProfile.panggilan.slice(0, 1).toUpperCase()}
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-semibold text-text truncate">{activeProfile.panggilan}</span>
-              <span className="block text-[12px] text-text-2">
+              <span className="block text-15 font-semibold text-text truncate">{activeProfile.panggilan}</span>
+              <span className="block text-12 text-text-2">
                 {getChildAge(activeProfile.tanggalLahir).text} · {appState.profiles.length} profil
               </span>
             </span>
@@ -81,10 +81,10 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
 
       {/* Data */}
       <Kartu jarakIsi="3" aria-labelledby="blok-data">
-        <h2 id="blok-data" className="font-display text-[16px] text-text">
+        <h2 id="blok-data" className="font-display text-16 text-text">
           Ekspor &amp; cadangan data imunisasi
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Menyimpan {appState.profiles.length} profil anak dengan {activeProfile?.schedule.length || 0} jadwal vaksin. Unduh
           data dalam format Excel, Kalender (.ics), atau JSON.
         </p>
@@ -115,21 +115,21 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {ASSUMPTIONS_AND_NOTES.map((item, idx) => (
-              <div key={idx} className="p-3.5 rounded-control bg-surface-sunken/60 border border-border text-[13px] space-y-1">
+              <div key={idx} className="p-3.5 rounded-control bg-surface-sunken/60 border border-border text-13 space-y-1">
                 <div className="font-semibold text-text">{item.topik}</div>
                 <p className="text-text-2 leading-relaxed">{item.keterangan}</p>
               </div>
             ))}
           </div>
           <div className="pt-2 border-t border-border flex flex-wrap items-center gap-2">
-            <span className="text-[12px] text-text-2">Sumber rujukan:</span>
+            <span className="text-12 text-text-2">Sumber rujukan:</span>
             {OFFICIAL_SOURCES.map((source, idx) => (
               <a
                 key={idx}
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-chip bg-surface-sunken hover:bg-border text-text text-[12px] border border-border transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-chip bg-surface-sunken hover:bg-border text-text text-12 border border-border transition"
               >
                 <span>{source.nama}</span>
                 <ExternalLink className="w-3 h-3 text-text-2" />
@@ -142,8 +142,8 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
       {/* Zona bahaya: selalu terakhir dan terlipat */}
       <ZonaBahaya summary="Reset jadwal dan hapus data modul Bayi">
         <div className="space-y-2">
-          <h3 className="text-[15px] font-semibold text-text">Reset jadwal imunisasi</h3>
-          <p className="text-[13px] text-text-2 leading-relaxed">
+          <h3 className="text-15 font-semibold text-text">Reset jadwal imunisasi</h3>
+          <p className="text-13 text-text-2 leading-relaxed">
             Mengembalikan daftar jadwal vaksin ke setelan bawaan rekomendasi IDAI tanpa menghapus riwayat pemberian yang telah
             dicatat.
           </p>
@@ -154,11 +154,11 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
         </div>
 
         <div className="space-y-2 pt-3 border-t border-border">
-          <h3 className="flex items-center gap-2 text-[15px] font-semibold text-danger-text">
+          <h3 className="flex items-center gap-2 text-15 font-semibold text-danger-text">
             <Trash2 className="w-4 h-4" />
             <span>Hapus semua data Bayi</span>
           </h3>
-          <p className="text-[13px] text-text-2 leading-relaxed">
+          <p className="text-13 text-text-2 leading-relaxed">
             Tindakan ini akan mengosongkan data profil dan jadwal anak pada modul Bayi. Data akun dan modul lainnya tidak akan
             terhapus.
           </p>
@@ -167,7 +167,7 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
             <button
               type="button"
               onClick={() => setDeleteStep(1)}
-              className="px-4 py-2.5 bg-surface hover:bg-danger-tint text-danger-text text-[14px] font-medium rounded-full border border-danger/40 transition min-h-[44px] cursor-pointer"
+              className="px-4 py-2.5 bg-surface hover:bg-danger-tint text-danger-text text-14 font-medium rounded-full border border-danger/40 transition min-h-[44px] cursor-pointer"
             >
               Hapus semua data Bayi
             </button>
@@ -175,21 +175,21 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
 
           {deleteStep === 1 && (
             <div className="p-3.5 bg-surface rounded-control border border-danger/40 space-y-2">
-              <p className="text-[13px] font-semibold text-danger-text">
+              <p className="text-13 font-semibold text-danger-text">
                 Hapus semua data Bayi? Profil, jadwal, dan catatan imunisasi semua anak akan hilang. Unduh ekspor di atas dulu kalau perlu.
               </p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setDeleteStep(0)}
-                  className="px-4 py-2 text-text bg-surface-sunken rounded-full text-[13px] min-h-[44px] cursor-pointer"
+                  className="px-4 py-2 text-text bg-surface-sunken rounded-full text-13 min-h-[44px] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmDelete}
-                  className="px-4 py-2 bg-danger text-white font-medium rounded-full text-[13px] min-h-[44px] cursor-pointer"
+                  className="px-4 py-2 bg-danger text-white font-medium rounded-full text-13 min-h-[44px] cursor-pointer"
                 >
                   Lanjut
                 </button>
@@ -199,21 +199,21 @@ export const BabySettingsTab: React.FC<Props> = ({ onManageProfiles, onAddChild 
 
           {deleteStep === 2 && (
             <div className="p-3.5 bg-surface rounded-control border border-danger space-y-2">
-              <p className="text-[13px] font-semibold text-danger-text">
+              <p className="text-13 font-semibold text-danger-text">
                 Terakhir: data Bayi yang sudah dihapus tidak bisa dikembalikan.
               </p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setDeleteStep(0)}
-                  className="px-4 py-2 text-text bg-surface-sunken rounded-full text-[13px] min-h-[44px] cursor-pointer"
+                  className="px-4 py-2 text-text bg-surface-sunken rounded-full text-13 min-h-[44px] cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmDelete}
-                  className="px-4 py-2 bg-danger text-white font-medium rounded-full text-[13px] min-h-[44px] cursor-pointer"
+                  className="px-4 py-2 bg-danger text-white font-medium rounded-full text-13 min-h-[44px] cursor-pointer"
                 >
                   Hapus semua data Bayi
                 </button>
@@ -234,10 +234,10 @@ export const PemakaianFoto: React.FC<{ terpakai: number; keluarga: boolean; tamu
   const penuh = terpakai >= BATAS_FOTO_KELUARGA;
   return (
     <Kartu jarakIsi="3" aria-labelledby="blok-foto">
-      <h2 id="blok-foto" className="font-display text-[16px] text-text">
+      <h2 id="blok-foto" className="font-display text-16 text-text">
         Foto momen
       </h2>
-      <p className="text-[15px] font-semibold text-text font-tabular">
+      <p className="text-15 font-semibold text-text font-tabular">
         {terpakai} dari {BATAS_FOTO_KELUARGA} foto
       </p>
       <span
@@ -250,7 +250,7 @@ export const PemakaianFoto: React.FC<{ terpakai: number; keluarga: boolean; tamu
       >
         <span className={`block h-full rounded-full ${penuh ? "bg-danger" : "bg-primary"}`} style={{ width: `${persen}%` }} />
       </span>
-      <p className="text-[13px] text-text-2 leading-relaxed">
+      <p className="text-13 text-text-2 leading-relaxed">
         {penuh
           ? `Batas sudah tercapai. Hapus foto lama di Momen untuk menambah yang baru.`
           : tamu
