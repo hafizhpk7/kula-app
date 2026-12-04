@@ -50,6 +50,8 @@ import { TurKeuangan } from "../../tur/TurKeuangan";
 import { Lipat } from "../../../components/common/Lipat";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
+import { BarProgres } from "../../../components/common/BarProgres";
+import { Banner } from "../../../components/common/Banner";
 
 const TOOLTIP_STYLE = {
   backgroundColor: "var(--surface)",
@@ -163,7 +165,7 @@ export const RingkasanPage: React.FC = () => {
   const isMonthEmpty = summary.count === 0;
 
   /* ── Blok 1: hero — sisa anggaran (atau total keluar kalau belum ada anggaran) ── */
-  const warnaBar = persenTerpakai > 100 ? "bg-danger" : persenTerpakai >= 80 ? "bg-warning" : "bg-primary";
+  const nadaBar = persenTerpakai > 100 ? "bahaya" : persenTerpakai >= 80 ? "peringatan" : "primer";
   const blokSisa = (
     <Kartu varian="sorot" modul="uang" jarakIsi="4" aria-labelledby="blok-sisa">
       {/* hiasan: dua lingkaran koin di sudut, tidak membawa informasi */}
@@ -202,16 +204,7 @@ export const RingkasanPage: React.FC = () => {
 
       {adaAnggaran && (
         <div className="relative space-y-1">
-          <div
-            className="w-full h-3 bg-surface/70 border border-field rounded-full overflow-hidden"
-            role="progressbar"
-            aria-valuenow={persenTerpakai}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Anggaran terpakai"
-          >
-            <div className={`h-full rounded-full ${warnaBar}`} style={{ width: `${Math.min(100, persenTerpakai)}%` }} />
-          </div>
+          <BarProgres nilai={persenTerpakai} nada={nadaBar} tinggi="lg" latar="kaca" label="Anggaran terpakai" />
           <p className="text-13 text-text-2 font-tabular">
             Terpakai {formatPersen(persenTerpakai)} dari {formatRupiah(budgetSummary.totalBudget)}
           </p>
@@ -294,19 +287,11 @@ export const RingkasanPage: React.FC = () => {
                   {formatPersen(persen)}{lewat ? " · lewat batas" : hampir ? " · hampir habis" : ""}
                 </span>
               </div>
-              <div
-                className="w-full h-2.5 bg-track border border-field rounded-full overflow-hidden"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.min(100, persen)}
-                aria-label={`Anggaran ${resolveCategoryName(config, row.categoryId)} terpakai`}
-              >
-                <div
-                  className={`h-full rounded-full ${lewat ? "bg-danger" : hampir ? "bg-warning" : "bg-primary"}`}
-                  style={{ width: `${Math.min(100, persen)}%` }}
-                />
-              </div>
+              <BarProgres
+                nilai={persen}
+                nada={lewat ? "bahaya" : hampir ? "peringatan" : "primer"}
+                label={`Anggaran ${resolveCategoryName(config, row.categoryId)} terpakai`}
+              />
             </li>
           );
         })}
@@ -488,18 +473,20 @@ export const RingkasanPage: React.FC = () => {
       <TurKeuangan />
 
       {config.includeVaccineCosts && pendingClaims.count > 0 && (
-        <div className="p-3.5 bg-info-tint/60 border border-info/30 rounded-card flex items-center justify-between gap-3 text-text">
-          <span className="flex items-center gap-2 text-13 font-medium min-w-0">
-            <ShieldAlert className="w-5 h-5 text-info shrink-0" />
-            <span>
-              Klaim asuransi belum cair: {pendingClaims.count} klaim · {formatRupiah(pendingClaims.total)}
-            </span>
+        <Banner
+          nada="info"
+          ikon={ShieldAlert}
+          aksi={
+            <Link to={bayiBiayaPath} className="text-12 font-medium text-info hover:underline inline-flex items-center gap-1 min-h-[44px]">
+              <span>Lihat di Biaya vaksin</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          }
+        >
+          <span className="font-medium">
+            Klaim asuransi belum cair: {pendingClaims.count} klaim · {formatRupiah(pendingClaims.total)}
           </span>
-          <Link to={bayiBiayaPath} className="text-12 font-medium text-info hover:underline inline-flex items-center gap-1 shrink-0">
-            <span>Lihat di Biaya vaksin</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+        </Banner>
       )}
 
       {FEATURES.drafTransaksi && draf.length > 0 && (

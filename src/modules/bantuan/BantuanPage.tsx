@@ -7,7 +7,7 @@ import { formatIndonesianDate } from "../../utils/dates";
 import { PemanduKura } from "../../components/common/PemanduKura";
 import { FEATURES } from "../../config/features";
 import { EmptyState } from "../../components/common/EmptyState";
-import { WARNA } from "../../components/common/UbinFitur";
+import { GelembungIkon } from "../../components/common/GelembungIkon";
 import { NAMA_MODUL, artikelTersedia, cariPanduan, type Artikel, type BenderaBantuan, type ModulBantuan } from "./artikel";
 import { benderaBantuan } from "./bantuan";
 import { Halaman } from "../../components/common/Halaman";
@@ -23,9 +23,7 @@ const BarisPanduan: React.FC<{ a: Artikel; dari?: string }> = ({ a, dari }) => {
       state={{ dari }}
       className="flex items-center gap-3 px-4 py-3 min-h-[56px] hover:bg-surface-sunken transition"
     >
-      <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${WARNA[a.warna]}`}>
-        <Ikon className="w-5 h-5" aria-hidden="true" />
-      </span>
+      <GelembungIkon warna={a.warna} ikon={Ikon} />
       <span className="flex-1 min-w-0 text-[15px] font-semibold text-text [overflow-wrap:anywhere]">{a.judul}</span>
       <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
     </Link>

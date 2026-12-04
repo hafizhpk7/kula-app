@@ -22,6 +22,7 @@ import { buildLaporanBulananSheets, buildLaporanTahunanSheets, exportLaporanToEx
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
 import { Halaman } from "../../../components/common/Halaman";
+import { BarProgres } from "../../../components/common/BarProgres";
 const TOOLTIP_STYLE = { backgroundColor: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "13px", color: "var(--text)" };
 const rb = (v: unknown) => formatRupiah(Number(v) || 0);
 const sumbuK = (v: number) => (Math.abs(v) >= 1_000_000 ? `${Math.round(v / 100_000) / 10}jt` : `${Math.round(v / 1000)}rb`);
@@ -107,16 +108,12 @@ const TabelKategori: React.FC<{ baris: BarisKategori[]; bandingkan: boolean; ket
                   <div className="text-text tabular-nums">
                     {formatRupiah(k.total)} dari {formatRupiah(k.anggaran)}
                   </div>
-                  <div
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.min(100, Math.round((k.statusAnggaran?.ratio ?? 0) * 100))}
-                    aria-label={`Anggaran ${k.nama} terpakai`}
-                    className="h-2 rounded-full bg-surface-sunken overflow-hidden border border-border"
-                  >
-                    <div className={`h-full ${k.statusAnggaran?.state === "over" ? "bg-danger" : k.statusAnggaran?.state === "warning" ? "bg-warning" : "bg-primary"}`} style={{ width: `${Math.min(100, Math.round((k.statusAnggaran?.ratio ?? 0) * 100))}%` }} />
-                  </div>
+                  <BarProgres
+                    nilai={Math.round((k.statusAnggaran?.ratio ?? 0) * 100)}
+                    nada={k.statusAnggaran?.state === "over" ? "bahaya" : k.statusAnggaran?.state === "warning" ? "peringatan" : "primer"}
+                    tinggi="sm"
+                    label={`Anggaran ${k.nama} terpakai`}
+                  />
                   <div className="text-12 text-text-2">
                     {Math.round((k.statusAnggaran?.ratio ?? 0) * 100)}% · {NAMA_STATUS[k.statusAnggaran?.state ?? "none"]}
                     {k.statusAnggaran && k.statusAnggaran.remaining < 0 && ` (lebih ${formatRupiah(-k.statusAnggaran.remaining)})`}

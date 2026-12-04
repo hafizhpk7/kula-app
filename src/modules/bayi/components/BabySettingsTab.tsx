@@ -10,6 +10,7 @@ import { FEATURES } from "../../../config/features";
 import { BATAS_FOTO_KELUARGA } from "../momen/foto/batas";
 import { Kartu } from "../../../components/common/Kartu";
 import { Halaman } from "../../../components/common/Halaman";
+import { BarProgres } from "../../../components/common/BarProgres";
 
 interface Props {
   /** Buka lembar kelola profil anak (daftar) */
@@ -238,16 +239,7 @@ export const PemakaianFoto: React.FC<{ terpakai: number; keluarga: boolean; tamu
       <p className="text-15 font-semibold text-text font-tabular">
         {terpakai} dari {BATAS_FOTO_KELUARGA} foto
       </p>
-      <span
-        className="block w-full bg-track border border-field rounded-full h-2 overflow-hidden"
-        role="progressbar"
-        aria-valuenow={terpakai}
-        aria-valuemin={0}
-        aria-valuemax={BATAS_FOTO_KELUARGA}
-        aria-label="Pemakaian foto momen"
-      >
-        <span className={`block h-full rounded-full ${penuh ? "bg-danger" : "bg-primary"}`} style={{ width: `${persen}%` }} />
-      </span>
+      <BarProgres nilai={terpakai} maks={BATAS_FOTO_KELUARGA} nada={penuh ? "bahaya" : "primer"} tinggi="sm" label="Pemakaian foto momen" />
       <p className="text-13 text-text-2 leading-relaxed">
         {penuh
           ? `Batas sudah tercapai. Hapus foto lama di Momen untuk menambah yang baru.`

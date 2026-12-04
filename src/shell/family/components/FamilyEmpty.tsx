@@ -4,6 +4,7 @@ import { KuraBerenang } from "../../../components/common/LautKura";
 import { CreateFamilySheet } from "./CreateFamilySheet";
 import { JoinCodeSheet } from "./JoinCodeSheet";
 import { kelasKartu } from "../../../components/common/Kartu";
+import { Banner } from "../../../components/common/Banner";
 
 interface Props {
   notice: string | null | undefined;
@@ -20,20 +21,22 @@ export const FamilyEmpty: React.FC<Props> = ({ notice, onDismissNotice }) => {
   return (
     <div className="space-y-5 max-w-xl animate-fadeIn">
       {notice && (
-        <div className="p-4 rounded-card border border-warning/40 bg-warning-tint text-text text-13 flex items-center justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <AlertTriangle className="w-5 h-5 text-warning-text shrink-0 mt-0.5" />
-            <p>{notice === "removed" ? "Anda tidak lagi tergabung di keluarga ini." : "Keluarga ini sudah dihapus."}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onDismissNotice}
-            className="min-h-[44px] min-w-[44px] -my-2 -mr-2 flex items-center justify-center rounded-md text-text-2 hover:text-text transition cursor-pointer"
-            aria-label="Tutup pemberitahuan"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+        <Banner
+          nada="peringatan"
+          ikon={AlertTriangle}
+          aksi={
+            <button
+              type="button"
+              onClick={onDismissNotice}
+              className="min-h-[44px] min-w-[44px] -my-2 -mr-2 flex items-center justify-center rounded-md text-text-2 hover:text-text transition cursor-pointer"
+              aria-label="Tutup pemberitahuan"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          }
+        >
+          {notice === "removed" ? "Anda tidak lagi tergabung di keluarga ini." : "Keluarga ini sudah dihapus."}
+        </Banner>
       )}
 
       <div className="text-center space-y-2 pt-2">

@@ -21,6 +21,7 @@ import { ButirHariIni, butirHariIni, labelAksiUtama, teksBulanHari, teksUlang, u
 import { ubinBeranda } from "./fitur";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { kelasTombol } from "../../../components/common/Tombol";
+import { BarProgres } from "../../../components/common/BarProgres";
 
 interface Props {
   profile: Profile;
@@ -207,16 +208,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
           <span className="block text-18 font-semibold text-text font-tabular">
             {selesai} dari {totalJadwal}
           </span>
-          <span
-            className="block w-full bg-track border border-field rounded-full h-2 overflow-hidden"
-            role="progressbar"
-            aria-valuenow={persen}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Kemajuan imunisasi"
-          >
-            <span className="block bg-primary h-full rounded-full" style={{ width: `${persen}%` }} />
-          </span>
+          <BarProgres nilai={persen} tinggi="sm" label="Kemajuan imunisasi" />
         </Link>
         {tumbuhKembang ? <KartuMomenTerakhir profile={profile} /> : <KartuBiaya profile={profile} paymentMode={paymentMode} />}
       </div>

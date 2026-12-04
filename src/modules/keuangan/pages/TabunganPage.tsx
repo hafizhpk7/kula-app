@@ -13,6 +13,7 @@ import { SavingsGoal } from "../types";
 import { SavingsGoalModal } from "../components/SavingsGoalModal";
 import { ContributionModal } from "../components/ContributionModal";
 import { Halaman } from "../../../components/common/Halaman";
+import { BarProgres } from "../../../components/common/BarProgres";
 
 const aksiBaris =
   "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-15 text-text hover:bg-surface-sunken transition cursor-pointer text-left";
@@ -145,16 +146,7 @@ export const TabunganPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <div
-                    className="w-full bg-track h-2.5 rounded-full overflow-hidden border border-field"
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={goal.targetAmount}
-                    aria-valuenow={Math.min(goal.currentAmount, goal.targetAmount)}
-                    aria-label={`Progres tabungan ${goal.name}`}
-                  >
-                    <div className="bg-primary h-full transition-all duration-300 rounded-full" style={{ width: `${pct}%` }} />
-                  </div>
+                  <BarProgres nilai={goal.currentAmount} maks={goal.targetAmount} label={`Progres tabungan ${goal.name}`} />
                   <div className="flex items-center justify-between text-12 font-medium text-text-2">
                     <span>{pct}% tercapai</span>
                     {!tercapai && <span>{formatRupiah(Math.max(0, goal.targetAmount - goal.currentAmount))} lagi</span>}

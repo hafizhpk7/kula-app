@@ -17,6 +17,7 @@ import { getAllCategories } from "../utils/categories";
 import { budgetStatus, summarizeMonth } from "../utils/calculations";
 import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
 import { Halaman } from "../../../components/common/Halaman";
+import { BarProgres } from "../../../components/common/BarProgres";
 
 type Segmen = "anggaran" | "kategori";
 
@@ -76,7 +77,7 @@ export const AnggaranPage: React.FC = () => {
 
   const Baris: React.FC<{ r: (typeof berbatas)[number] }> = ({ r }) => {
     const { cat, spent, budget, st } = r;
-    const warna = st.state === "over" ? "bg-danger" : st.state === "warning" ? "bg-warning" : "bg-primary";
+    const nada = st.state === "over" ? "bahaya" : st.state === "warning" ? "peringatan" : "primer";
     return (
       <li>
         <button
@@ -95,19 +96,7 @@ export const AnggaranPage: React.FC = () => {
                 {formatRupiah(spent)} / {formatRupiah(budget || 0)}
               </span>
             </span>
-            <span
-              className="block w-full h-2.5 bg-track border border-field rounded-full overflow-hidden"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.min(100, Math.round(st.ratio * 100))}
-              aria-label={`Anggaran ${cat.name} terpakai`}
-            >
-              <span
-                className={`block h-full rounded-full transition-all duration-300 ${warna}`}
-                style={{ width: `${Math.min(100, Math.round(st.ratio * 100))}%` }}
-              />
-            </span>
+            <BarProgres nilai={Math.round(st.ratio * 100)} nada={nada} label={`Anggaran ${cat.name} terpakai`} />
             <span
               className={`block text-12 font-semibold ${
                 st.state === "over" ? "text-danger-text" : st.state === "warning" ? "text-warning-text" : "text-primary-text"
