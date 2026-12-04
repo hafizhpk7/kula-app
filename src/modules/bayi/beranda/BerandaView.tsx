@@ -19,6 +19,7 @@ import { bacaOffsetGanti } from "../tumbuhkembang/logic/stimulasi";
 import { penyimpananLokal } from "../tumbuhkembang/logic/rayakan";
 import { ButirHariIni, butirHariIni, labelAksiUtama, teksBulanHari, teksUlang, ulangBerikutnya } from "./ringkasBeranda";
 import { ubinBeranda } from "./fitur";
+import { Kartu } from "../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -31,7 +32,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolUtama =
   "w-full sm:w-auto px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
 
@@ -121,7 +121,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
       </section>
 
       {FEATURES.tur && statusTur === null && !turBuka && (
-        <section className={`${kartu} space-y-3`} aria-labelledby="beranda-ajakan-tur">
+        <Kartu jarakIsi="3" aria-labelledby="beranda-ajakan-tur">
           <h2 id="beranda-ajakan-tur" className="sr-only">
             Tur Bayi
           </h2>
@@ -139,11 +139,11 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
             </button>
           </div>
           {FEATURES.bantuan && <p className="text-[13px] text-text-2">Bisa diulang kapan saja dari Lainnya, lalu Bantuan.</p>}
-        </section>
+        </Kartu>
       )}
 
       {/* Hari ini */}
-      <section data-tur="hari-ini" className={`${kartu} space-y-3`} aria-labelledby="beranda-hari-ini">
+      <Kartu jarakIsi="3" data-tur="hari-ini" aria-labelledby="beranda-hari-ini">
         <h2 id="beranda-hari-ini" className="font-display text-[16px] text-text">
           Hari ini
         </h2>
@@ -178,7 +178,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
             )}
           </>
         )}
-      </section>
+      </Kartu>
 
       {/* Grid ubin */}
       <div data-tur="ubin">
@@ -201,7 +201,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
 
       {/* Kartu ringkas (RV3) */}
       <div data-tur="ringkas" className="grid grid-cols-2 gap-3">
-        <Link to={jalurImunisasi} className={`${kartu} !p-4 space-y-2 hover:border-border-strong transition`}>
+        <Link to={jalurImunisasi} className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-2 hover:border-border-strong transition`}>
           <span className="block text-[13px] font-medium text-text-2">Imunisasi</span>
           <span className="block text-[18px] font-semibold text-text font-tabular">
             {selesai} dari {totalJadwal}
@@ -227,7 +227,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
 const KartuMomenTerakhir: React.FC<{ profile: Profile }> = ({ profile }) => {
   const terakhir = urutkanJurnal(profile.jurnal)[0];
   return (
-    <Link to="/bayi/momen" className={`${kartu} !p-4 space-y-1 hover:border-border-strong transition`}>
+    <Link to="/bayi/momen" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
       <span className="flex items-center gap-1.5 text-[13px] font-medium text-text-2">
         <Smile className="w-4 h-4" aria-hidden="true" />
         Momen terakhir
@@ -248,7 +248,7 @@ const KartuBiaya: React.FC<{ profile: Profile; paymentMode: PaymentMode }> = ({ 
   const estimasi = useMemo(() => calculateCostSummary(profile.schedule, undefined, paymentMode).total.tanggungSendiriMax, [profile.schedule, paymentMode]);
   const realisasi = profile.records.filter((r) => r.diberikan).reduce((s, r) => s + (r.biayaAktual || 0), 0);
   return (
-    <Link to="/bayi/biaya" className={`${kartu} !p-4 space-y-1 hover:border-border-strong transition`}>
+    <Link to="/bayi/biaya" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
       <span className="block text-[13px] font-medium text-text-2">Biaya vaksin</span>
       <span className="block text-[18px] font-semibold text-text font-tabular">{formatRupiah(realisasi)}</span>
       <span className="block text-[12px] text-text-2 font-tabular">dari estimasi maks. {formatRupiah(estimasi)}</span>
