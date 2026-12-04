@@ -1,6 +1,6 @@
 # DESIGN.md · Kula
 
-> **Status: DRAF (DS1), keputusan sudah diisi.** Dokumen ini **mencatat yang sudah berlaku** di kode dan di `docs/ux/`. Tiap aturan menyebut sumbernya. Butir yang tadinya "Perlu diputuskan" sudah dijawab di bagian "Keputusan"; pemilik produk mendelegasikan jawabannya ke Claude (2026-12-04), jadi semuanya **bisa diubah** saat review. Keputusan baru berlaku di kode setelah DS2 sampai DS5; sampai itu, nilai lama di bagian atas yang masih berlaku.
+> **Status: berlaku (DS5).** Dokumen ini mencatat yang berlaku di kode dan di `docs/ux/`. Komponen `Kartu`, `Tombol`, `Field` sudah ada dan dipakai; bagian "Komponen" di bawah memuat daftar dan status migrasinya. Keputusan di bagian "Keputusan" dijawab Claude atas delegasi pemilik produk (2026-12-04) dan **bisa diubah** saat review. Penjaga `scripts/cek-desain.mjs` (di `npm run lint`) menjaga warna dan kartu/tombol agar tidak kembali ditulis manual.
 >
 > Sumber utama: `src/index.css` (token), `src/components/common/` dan `src/shell/components/` (komponen), `docs/ux/UX-REDESIGN.md`, `docs/ux/GLOSSARY.md`, `docs/ux/CONTRAST-SESI2.md`, `docs/ux/CONTRAST-SESI6.md`, `docs/ux/DEVIATIONS.md`, `docs/design-system/AUDIT.md`.
 
@@ -109,7 +109,7 @@ Minimum 44px untuk semua yang bisa diketuk. *(UX-REDESIGN; prinsip target ≥ 44
 
 ### Kartu
 
-`bg-surface rounded-card border border-border` + `shadow-[var(--shadow-card)]` + padding `p-5` (isi terpadu). Varian terlihat: tanpa padding (kartu yang berisi daftar baris, `overflow-hidden`), `space-y-3` (isi bertumpuk), kompak `p-4` (1 berkas), versi cetak tanpa border (`print:border-0`). Kartu sorot Ringkasan Keuangan: `bg-mod-uang-tint` + `border-border`, lingkaran hiasan `bg-mod-uang/40`. *(praktik di 28 berkas, AUDIT.md temuan 1; `RingkasanPage`)*
+**Pakai `<Kartu>`** (`src/components/common/Kartu.tsx`); jangan menulis ulang kelasnya. Isinya: `bg-surface rounded-card border border-border` + `shadow-[var(--shadow-card)]` + padding `p-5`. Varian: `biasa`, `rapat`, `tanpaPadding`, `sorot` (lihat "Komponen"). Bentuk yang dulu terlihat: tanpa padding (kartu yang berisi daftar baris, `overflow-hidden`), `space-y-3` (isi bertumpuk), kompak `p-4` (1 berkas), versi cetak tanpa border (`print:border-0`). Kartu sorot Ringkasan Keuangan: `bg-mod-uang-tint` + `border-border`, lingkaran hiasan `bg-mod-uang/40`. *(praktik di 28 berkas, AUDIT.md temuan 1; `RingkasanPage`)*
 
 ### Daftar
 
@@ -142,11 +142,11 @@ Baris dalam kartu dipisah `divide-y divide-border`. Baris yang bisa diketuk: sel
 
 ### Tombol
 
-Bentuk pil (`rounded-full`) untuk tombol; `min-h-[44px]`/`48px`; `font-semibold`. Primer `bg-primary text-primary-fg hover:bg-primary-hover`; aksi utama modul memakai `bg-mod-*` + `text-mod-*-fg`; sekunder `border border-border-strong bg-surface text-text hover:bg-surface-sunken`; bahaya `bg-danger text-white`. Tombol bahaya berlabel **kata kerja + objek**, tombol sekunder dialog **"Batal"**. *(praktik di 346 `<button>`, AUDIT.md; GLOSSARY "Tombol dan konfirmasi")* Satu aksi utama per layar; di HP berupa pil mengambang kanan-bawah di atas nav bawah. *(UX-REDESIGN keputusan 8)*
+**Pakai `<Tombol>`/`<TautanTombol>`** (`src/components/common/Tombol.tsx`); jangan menulis ulang kelasnya. Bentuk pil (`rounded-full`) untuk tombol; `min-h-[44px]`/`48px`; `font-semibold`. Primer `bg-primary text-primary-fg hover:bg-primary-hover`; aksi utama modul memakai `bg-mod-*` + `text-mod-*-fg`; sekunder `border border-border-strong bg-surface text-text hover:bg-surface-sunken`; bahaya `bg-danger text-danger-fg` (bukan `text-white`; Keputusan 1). Tombol bahaya berlabel **kata kerja + objek**, tombol sekunder dialog **"Batal"**. *(praktik di 346 `<button>`, AUDIT.md; GLOSSARY "Tombol dan konfirmasi")* Satu aksi utama per layar; di HP berupa pil mengambang kanan-bawah di atas nav bawah. *(UX-REDESIGN keputusan 8)*
 
 ### Formulir
 
-Isian `w-full px-3 py-2 text-[15px] rounded-control border bg-surface text-text min-h-[44px]`; batas diatur global (`--field-border`). Label di atas isian; galat di bawah isian lewat `FieldError`. Modal di HP selalu `BottomSheet`; jadi dialog tengah di ≥ sm. *(UX-REDESIGN keputusan 12; praktik; `index.css`)*
+**Pakai `<Field>` + `<Isian>`/`<Pilihan>`/`<IsianPanjang>`** (`src/components/common/Field.tsx`): label, bantuan, galat, `aria-invalid` dan `aria-describedby` terpasang otomatis. Isinya `w-full px-3 py-2 text-[15px] rounded-control border bg-surface text-text min-h-[44px]`; batas diatur global (`--field-border`). Label di atas isian; galat di bawah isian lewat `FieldError`. Modal di HP selalu `BottomSheet`; jadi dialog tengah di ≥ sm. *(UX-REDESIGN keputusan 12; praktik; `index.css`)*
 
 ### Navigasi dan shell
 
@@ -169,6 +169,35 @@ Ikuti `docs/ux/GLOSSARY.md` apa adanya: kata kerja (Catat/Tambah/Buat/Ubah/Hapus
 - Mode tamu, baca-saja (`isReadOnly`), terang/gelap, `prefers-reduced-motion`, lebar 320 sampai 430px tetap jalan.
 - Tes yang mengunci teks/label diperbarui dan dilaporkan saat label berubah; tidak dihapus atau di-skip. *(UX-REDESIGN bagian 0)*
 
+## Komponen
+
+Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen.tsx`). Kontrak props: `docs/design-system/KOMPONEN.md`. Tes: `src/test/design_system.test.tsx`.
+
+| Komponen | Berkas | Pakai untuk | Varian utama |
+|---|---|---|---|
+| `Kartu` (+ `kelasKartu`) | `components/common/Kartu.tsx` | Semua kartu di atas latar halaman | `biasa`, `rapat`, `tanpaPadding`, `sorot` (+ `modul`); `as` section/div/article/li; `judul`, `aksiJudul`, `jarakIsi` |
+| `Tombol`, `TautanTombol` (+ `kelasTombol`) | `components/common/Tombol.tsx` | Tombol dan tautan berbentuk tombol | nada `primer`/`sekunder`/`bahaya`/`modul`; ukuran 44 atau 48; `penuh`, `ikon`, `sibuk` |
+| `Field`, `Isian`, `Pilihan`, `IsianPanjang` | `components/common/Field.tsx` | Isian formulir berlabel | `bantuan`, `galat`, `labelTersembunyi`; latar `biasa`/`cekung` |
+| `FieldError`, `ariaField` | `components/common/FieldError.tsx` | Galat isian yang dirangkai manual | |
+| `IconButton` | `components/common/IconButton.tsx` | Tombol ikon tunggal (label wajib) | |
+| `UbinFitur` | `components/common/UbinFitur.tsx` | Gelembung ikon berwarna (peta `WARNA`) | |
+| `Lipat`, `BottomSheet`, `EmptyState` | `components/common/` | Bagian terlipat, lembar bawah, keadaan kosong | |
+
+### Aturan komponen baru
+
+1. Buat komponen baru hanya bila polanya muncul di **≥ 2 tempat** dan komponen yang ada tidak bisa diperluas lewat props atau varian.
+2. Daftarkan di katalog, di `docs/design-system/KOMPONEN.md`, dan di tabel ini; tambahkan tes.
+3. Satu pemakaian tetap ditulis di tempatnya; jangan membuat komponen "untuk jaga-jaga".
+
+### Penjaga (`scripts/cek-desain.mjs`)
+
+- **Warna**: hex atau `rgb()`/`rgba()` di `.tsx` gagal, kecuali butir di `DAFTAR_PENGECUALIAN_WARNA` (logo Google, kanvas maskot, SVG ilustrasi, `theme-color`, sorot tur), tiap butir beralasan.
+- **Kartu dan tombol manual**: kelas kartu atau tombol yang ditulis ulang di luar komponennya dihitung per berkas dan dibandingkan dengan `scripts/cek-desain.baseline.json`. Hitungan tidak boleh naik. Sisa lama sengaja dibiarkan (kartu tanpa bayangan atau padding, kartu tint, kartu berupa tautan, tombol bahaya garis tepi, pil dan segmen); kurangi sedikit demi sedikit lalu kunci dengan `node scripts/cek-desain.mjs --perbarui`.
+
+### Status migrasi
+
+Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
+
 ## Keputusan
 
 Dijawab oleh Claude atas delegasi pemilik produk (2026-12-04). Prinsip pemilihan: **ikuti praktik yang sudah dominan**, ubah tampilan sesedikit mungkin, dan perbaiki hanya yang melanggar aksesibilitas. Nilai kontras di bawah dihitung dengan rumus luminance WCAG 2.1 dan **dicek ulang dengan alat kontras sebelum token dibuat**.
@@ -190,5 +219,4 @@ Dijawab oleh Claude atas delegasi pemilik produk (2026-12-04). Prinsip pemilihan
 
 ### Dampak ke sesi berikutnya
 
-- **DS2** (kontrak, masih menunggu persetujuan Anda): `Kartu` (4 varian), `Tombol` (primer, sekunder, bahaya; 44 dan 48; memakai `danger-fg`), `Field`; token `danger-fg`, `radius-badge`, skala teks; pembersihan `.card-elevated`, `accent-hover`, `chart-insurance`.
-- **Tidak termasuk DS2**: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon, dan penghapusan `GratisBadge`/`ScheduleStatusBadge`.
+DS2 sampai DS5 selesai. Belum dikerjakan: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.
