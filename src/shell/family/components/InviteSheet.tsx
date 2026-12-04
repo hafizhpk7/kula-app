@@ -9,8 +9,9 @@ import { buildInviteLink, defaultRoleForRelation, formatInviteCode } from "../ut
 import * as familyService from "../service/family";
 import { belum, pesanPengguna } from "../../../utils/pesanError";
 import { useCopy } from "./useCopy";
+import { Tombol } from "../../../components/common/Tombol";
 
-const sel = "w-full px-3 py-2 bg-surface-sunken border border-border rounded-control text-[14px] min-h-[48px]";
+const sel = "w-full px-3 py-2 bg-surface-sunken border border-border rounded-control text-14 min-h-[48px]";
 
 /** Buat undangan baru; setelah jadi tampilkan kode + salin/bagikan. */
 export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
@@ -61,37 +62,31 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
       footer={
         !createdInvite ? (
           <div className="flex gap-2">
-            <button
-              type="button"
+            <Tombol nada="sekunder" ukuran="besar"
               onClick={onClose}
-              className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
             >
               Batal
-            </button>
-            <button
-              type="button"
+            </Tombol>
+            <Tombol ukuran="besar"
               onClick={handleCreateInvite}
-              disabled={creatingInvite}
-              className="flex-1 rounded-full bg-primary text-primary-fg text-[15px] font-semibold min-h-[48px] cursor-pointer disabled:opacity-60"
+              disabled={creatingInvite} className="flex-1 disabled:opacity-60"
             >
               {creatingInvite ? "Membuat..." : "Buat undangan"}
-            </button>
+            </Tombol>
           </div>
         ) : (
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar" penuh
             onClick={onClose}
-            className="w-full rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Selesai
-          </button>
+          </Tombol>
         )
       }
     >
       {!createdInvite ? (
         <div className="space-y-4">
           <div className="space-y-1">
-            <label htmlFor="invite-relation" className="text-[12px] font-semibold text-text-2">
+            <label htmlFor="invite-relation" className="text-12 font-semibold text-text-2">
               Hubungan
             </label>
             <select
@@ -115,7 +110,7 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="invite-role" className="text-[12px] font-semibold text-text-2">
+            <label htmlFor="invite-role" className="text-12 font-semibold text-text-2">
               Peran
             </label>
             <select
@@ -132,7 +127,7 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
             </select>
           </div>
 
-          <p className="text-[12px] text-text-2">
+          <p className="text-12 text-text-2">
             Kode undangan akan berlaku selama 48 jam dan hanya dapat digunakan sekali.
           </p>
         </div>
@@ -142,9 +137,9 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
             <Check className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[12px] text-text-2">Kode Undangan:</span>
+            <span className="text-12 text-text-2">Kode Undangan:</span>
             <p className="text-2xl font-mono font-bold tracking-widest text-text">{formatInviteCode(createdInvite.code)}</p>
-            <p className="text-[12px] text-text-2 mt-1">
+            <p className="text-12 text-text-2 mt-1">
               Berlaku sampai{" "}
               {new Date(createdInvite.expiresAt).toLocaleDateString("id-ID", {
                 day: "numeric",
@@ -156,18 +151,16 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
           </div>
 
           <div className="space-y-2 pt-2">
-            <button
-              type="button"
+            <Tombol ukuran="besar" penuh
               onClick={() => copyToClipboard(formatInviteCode(createdInvite.code))}
-              className="w-full bg-primary text-primary-fg rounded-full text-[14px] font-semibold flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
               <Copy className="w-4 h-4" />
               <span>Salin kode</span>
-            </button>
+            </Tombol>
             <button
               type="button"
               onClick={() => copyToClipboard(buildInviteLink(createdInvite.code), "Tautan disalin.")}
-              className="w-full bg-surface-sunken text-text hover:bg-border rounded-full text-[14px] font-semibold flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
+              className="w-full bg-surface-sunken text-text hover:bg-border rounded-full text-14 font-semibold flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Salin tautan</span>
@@ -186,7 +179,7 @@ export const InviteSheet: React.FC<{ isOpen: boolean; onClose: () => void }> = (
                     // dibatalkan atau tidak didukung
                   }
                 }}
-                className="w-full text-text-2 hover:text-text rounded-full text-[13px] font-semibold flex items-center justify-center gap-2 min-h-[44px] cursor-pointer"
+                className="w-full text-text-2 hover:text-text rounded-full text-13 font-semibold flex items-center justify-center gap-2 min-h-[44px] cursor-pointer"
               >
                 <Share2 className="w-4 h-4" />
                 <span>Bagikan</span>
