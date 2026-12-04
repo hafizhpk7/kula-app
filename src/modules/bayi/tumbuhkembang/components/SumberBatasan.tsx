@@ -11,7 +11,7 @@ export const SumberBatasan: React.FC = () => {
       <button
         type="button"
         onClick={() => setBuka(true)}
-        className="w-full flex items-center gap-2 min-h-[44px] px-1 text-[14px] text-text-2 hover:text-text cursor-pointer text-left"
+        className="w-full flex items-center gap-2 min-h-[44px] px-1 text-14 text-text-2 hover:text-text cursor-pointer text-left"
       >
         <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="flex-1">Sumber dan batasan</span>
