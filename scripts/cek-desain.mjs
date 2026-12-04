@@ -5,9 +5,9 @@
 //   1. warna: hex atau rgb()/rgba() ditulis langsung. Warna harus lewat token
 //      (`bg-primary`, `var(--…)`). Pengecualian hanya di DAFTAR_PENGECUALIAN_WARNA,
 //      tiap butir wajib punya alasan tertulis.
-//   2. kartu-manual dan tombol-manual: string kelas kartu atau tombol yang ditulis
-//      ulang di luar komponennya (Kartu.tsx, Tombol.tsx). Pakai <Kartu>, <Tombol>,
-//      <TautanTombol>. Sisa lama dicatat di scripts/cek-desain.baseline.json
+//   2. kartu-manual, tombol-manual, dan pembungkus-halaman: string kelas yang ditulis
+//      ulang di luar komponennya (Kartu, Tombol, Halaman). Pakai <Kartu>, <Tombol>,
+//      <TautanTombol>, <Halaman>. Sisa lama dicatat di scripts/cek-desain.baseline.json
 //      (hitungan per berkas); hitungan tidak boleh naik. Turun itu bagus: jalankan
 //      `node scripts/cek-desain.mjs --perbarui` untuk mengunci angka baru.
 //
@@ -28,6 +28,7 @@ const KOMPONEN_PEMILIK = new Set([
   "src/components/common/Kartu.tsx",
   "src/components/common/Tombol.tsx",
   "src/components/common/Field.tsx",
+  "src/components/common/Halaman.tsx", // blok KerangkaMemuat meniru bentuk kartu
 ]);
 
 // Warna literal yang sah. `pola` (opsional) membatasi pada baris yang memuat teks itu;
@@ -50,7 +51,10 @@ const POLA_TOMBOL = (b) =>
   /\bbg-(primary|danger|mod-bayi|mod-uang)\b(?!-)/.test(b) &&
   /\b(text-primary-fg|text-white|text-danger-fg|text-mod-(bayi|uang)-fg)\b/.test(b);
 
+const POLA_PEMBUNGKUS = (b) => /\bspace-y-[0-9]\b/.test(b) && /\banimate-fadeIn\b/.test(b) && /\bw-full\b/.test(b);
+
 const ATURAN_KELAS = [
+  { id: "pembungkus-halaman", uji: POLA_PEMBUNGKUS, saran: "pakai <Halaman> (src/components/common/Halaman.tsx)" },
   { id: "kartu-manual", uji: POLA_KARTU, saran: "pakai <Kartu> (src/components/common/Kartu.tsx)" },
   { id: "tombol-manual", uji: POLA_TOMBOL, saran: "pakai <Tombol> atau <TautanTombol> (src/components/common/Tombol.tsx)" },
 ];
