@@ -10,6 +10,7 @@ import { useFinance } from "../state/FinanceContext";
 import { StatusTagihan, TagihanItem } from "../utils/tagihan";
 import { TagihanStatus } from "../components/TagihanStatus";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const KELOMPOK: { status: StatusTagihan; judul: string }[] = [
   { status: "terlewat", judul: "Terlewat" },
@@ -90,16 +91,14 @@ export const TagihanPage: React.FC = () => {
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <TagihanStatus status={t.status} hariKe={t.hariKe} />
                         {bolehUbahTagihan && (
-                          <button
-                            type="button"
+                          <Tombol
                             aria-label={`Sudah dibayar: ${t.nama}, ${formatIndonesianDate(t.tanggal)}`}
                             onClick={() => bayar(t)}
                             disabled={sibuk !== null}
-                            className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center gap-1.5 disabled:opacity-50"
                           >
                             <Check className="w-4 h-4" aria-hidden="true" />
                             <span>Sudah dibayar</span>
-                          </button>
+                          </Tombol>
                         )}
                       </div>
                     </Kartu>
