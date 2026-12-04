@@ -20,6 +20,7 @@ import {
 } from "../logika";
 import { HasilValidasiResepSaya, KELOMPOK_PILIHAN, bangunResepSaya, keResep, urutkanResepSaya } from "../saya";
 import { FormResepSayaSheet } from "./FormResepSayaSheet";
+import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -36,7 +37,6 @@ interface Props {
 const KUNCI_REAKSI = "kula_resep_sembunyi_reaksi";
 const chipSekunder =
   "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const chip = (aktif: boolean) =>
   `min-h-[44px] px-3 rounded-full border text-[14px] font-medium cursor-pointer transition ${
     aktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
@@ -132,7 +132,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       )}
 
       {/* Penyaring */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="resep-saring">
+      <Kartu jarakIsi="3" aria-labelledby="resep-saring">
         <div className="flex items-center justify-between gap-2">
           <h2 id="resep-saring" className="font-display text-[16px] text-text">
             Saring resep
@@ -195,7 +195,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
             </label>
           </div>
         )}
-      </section>
+      </Kartu>
 
       {/* Daftar */}
       <section aria-labelledby="resep-daftar" className="space-y-3">
@@ -218,12 +218,12 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
           <p className="text-[12px] text-text-2 leading-relaxed px-1">Resep buatan sendiri, bukan dari sumber resmi dan belum ditinjau tenaga kesehatan. Resep dibagikan ke anggota keluarga bila kamu memakai mode keluarga.</p>
         )}
         {hasil.tampil.length === 0 && bagian === "saya" && sayaAsli.length === 0 ? (
-          <div className={`${kartu} space-y-2`}>
+          <Kartu as="div" jarakIsi="2">
             <p className="text-[14px] text-text">Belum ada resep buatan sendiri.</p>
             <p className="text-[13px] text-text-2">Ketuk Tambah resep untuk menyimpan resep keluarga kamu.</p>
-          </div>
+          </Kartu>
         ) : hasil.tampil.length === 0 ? (
-          <div className={`${kartu} space-y-3`}>
+          <Kartu as="div" jarakIsi="3">
             <p className="text-[14px] text-text">Tidak ada resep yang cocok dengan penyaring ini.</p>
             {jumlahSaring > 0 && (
               <button
@@ -239,7 +239,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                 Hapus semua penyaring
               </button>
             )}
-          </div>
+          </Kartu>
         ) : (
           <ul className="space-y-3">
             {hasil.tampil.map((r) => {
@@ -249,7 +249,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                   <button
                     type="button"
                     onClick={() => setBuka(r.id)}
-                    className={`${kartu} w-full text-left flex items-center gap-3 hover:border-border-strong transition cursor-pointer !p-4 min-h-[44px]`}
+                    className={`${kelasKartu()} w-full text-left flex items-center gap-3 hover:border-border-strong transition cursor-pointer !p-4 min-h-[44px]`}
                   >
                     <span className="flex-1 min-w-0 space-y-1">
                       <span className="block text-[15px] font-semibold text-text break-words">{r.judul}</span>
