@@ -106,7 +106,7 @@ export const Tur: React.FC<Props> = ({ langkah, onTutup, aksen = "bayi" }) => {
   }, []);
 
   const diBawah = kotak ? kotak.top + kotak.height / 2 > window.innerHeight * 0.55 : false;
-  const tombol = "min-h-[44px] px-5 rounded-full text-[14px] font-semibold cursor-pointer transition";
+  const tombol = "min-h-[44px] px-5 rounded-full text-14 font-semibold cursor-pointer transition";
 
   return createPortal(
     <div className="fixed inset-0 z-[90]">
@@ -135,7 +135,7 @@ export const Tur: React.FC<Props> = ({ langkah, onTutup, aksen = "bayi" }) => {
       >
         <div className="flex items-center gap-3">
           <KuraBerenang className="w-14 h-auto shrink-0" />
-          <p className="flex-1 text-[13px] text-text-2" aria-live="polite">
+          <p className="flex-1 text-13 text-text-2" aria-live="polite">
             Langkah {i + 1} dari {langkah.length}
           </p>
           <span aria-hidden="true" className="flex items-center gap-1.5">
@@ -144,10 +144,10 @@ export const Tur: React.FC<Props> = ({ langkah, onTutup, aksen = "bayi" }) => {
             ))}
           </span>
         </div>
-        <h2 id="tur-judul" className="font-display text-[20px] leading-tight text-text">
+        <h2 id="tur-judul" className="font-display text-20 leading-tight text-text">
           {ini.judul}
         </h2>
-        <p id="tur-isi" className="text-[15px] text-text-2 leading-relaxed">
+        <p id="tur-isi" className="text-15 text-text-2 leading-relaxed">
           {ini.isi}
         </p>
         <div className="flex items-center gap-2 pt-1">
