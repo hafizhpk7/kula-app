@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { AlertCircle, ChevronDown, FileUp, Info } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
 import { formatIndonesianDate } from "../../../utils/dates";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { useFinance } from "../state/FinanceContext";
 import { analisisBerkas, AnalisisBerkas, BATAS_UKURAN_BYTE } from "../impor/analisis";
 import { ArahAngka, FormatAngka } from "../impor/angka";
@@ -16,6 +14,7 @@ import { bacaProfil, cocokkanProfil, hapusProfil, ProfilCsv, simpanProfil, tanda
 import { Kartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
 import { Field, Isian, Pilihan } from "../../../components/common/Field";
+import { Halaman } from "../../../components/common/Halaman";
 
 const JUMLAH_PRATINJAU = 10;
 const PEMISAH_PILIHAN: [string, string][] = [["auto", "Otomatis"], [",", "Koma ( , )"], [";", "Titik koma ( ; )"], ["\t", "Tab"], ["|", "Garis tegak ( | )"]];
@@ -174,8 +173,7 @@ export const ImporCsvPage: React.FC = () => {
   const belumArah = baris.filter((b) => b.arah === "perlu-ditanya");
 
   return (
-    <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader title="Impor CSV" subtitle="Mutasi rekening atau riwayat e-wallet" />
+    <Halaman judul="Impor CSV" subjudul="Mutasi rekening atau riwayat e-wallet" lebar="baca">
 
       <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
@@ -486,6 +484,6 @@ export const ImporCsvPage: React.FC = () => {
           )}
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

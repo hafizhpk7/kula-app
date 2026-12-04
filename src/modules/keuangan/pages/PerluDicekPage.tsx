@@ -4,8 +4,7 @@ import { AlertCircle, Check, ClipboardPaste, FileUp, Trash2 } from "lucide-react
 import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
 import { formatIndonesianDate } from "../../../utils/dates";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
+import { Halaman } from "../../../components/common/Halaman";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { useFinance } from "../state/FinanceContext";
 import { DrafTransaksi, SumberDraf } from "../types";
@@ -94,11 +93,10 @@ export const PerluDicekPage: React.FC = () => {
     });
   };
 
-  const header = (
-    <PageHeader
-      title="Perlu dicek"
-      subtitle={daftar.length > 0 ? `${daftar.length} draf menunggu konfirmasi` : "Tidak ada yang menunggu"}
-      action={
+  const kepala = {
+    judul: "Perlu dicek",
+    subjudul: daftar.length > 0 ? `${daftar.length} draf menunggu konfirmasi` : "Tidak ada yang menunggu",
+    aksi: (
         FEATURES.imporCsv || FEATURES.tangkapTeks ? (
           <div className="flex flex-wrap gap-2 justify-end">
             {FEATURES.tangkapTeks && (
@@ -121,23 +119,17 @@ export const PerluDicekPage: React.FC = () => {
             )}
           </div>
         ) : undefined
-      }
-    />
-  );
+    ),
+  };
 
   if (loading) {
     return (
-      <div className="space-y-4 animate-pulse">
-        <div className="h-10 bg-surface-sunken rounded-control w-48" />
-        <div className="h-28 bg-surface-sunken rounded-card" />
-        <div className="h-28 bg-surface-sunken rounded-card" />
-      </div>
+      <Halaman {...kepala} lebar="baca" status="memuat" />
     );
   }
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX}`}>
-      {header}
+    <Halaman {...kepala} lebar="baca">
 
       {daftar.length === 0 ? (
         <EmptyState
@@ -333,6 +325,6 @@ export const PerluDicekPage: React.FC = () => {
           </ul>
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

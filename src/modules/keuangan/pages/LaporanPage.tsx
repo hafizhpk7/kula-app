@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Download, Minus } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { IconButton } from "../../../components/common/IconButton";
 import { MonthSelector } from "../components/MonthSelector";
 import { useFinance } from "../state/FinanceContext";
@@ -23,6 +21,7 @@ import {
 import { buildLaporanBulananSheets, buildLaporanTahunanSheets, exportLaporanToExcel } from "../utils/export";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Halaman } from "../../../components/common/Halaman";
 const TOOLTIP_STYLE = { backgroundColor: "var(--surface)", border: "1px solid var(--border)", borderRadius: "10px", fontSize: "13px", color: "var(--text)" };
 const rb = (v: unknown) => formatRupiah(Number(v) || 0);
 const sumbuK = (v: number) => (Math.abs(v) >= 1_000_000 ? `${Math.round(v / 100_000) / 10}jt` : `${Math.round(v / 1000)}rb`);
@@ -321,20 +320,20 @@ export const LaporanPage: React.FC = () => {
   );
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX}`}>
-      <PageHeader
-        title="Laporan"
-        subtitle={mode === "bulanan" ? "Bulanan, tren, dan anggaran" : "Setahun penuh"}
-        action={
-          <Tombol nada="sekunder"
-            onClick={ekspor}
-            disabled={!siap || kosong}
-          >
+    <Halaman
+      judul="Laporan"
+      subjudul={mode === "bulanan" ? "Bulanan, tren, dan anggaran" : "Setahun penuh"}
+      aksi={
+        <Tombol nada="sekunder"
+          onClick={ekspor}
+          disabled={!siap || kosong}
+    >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Ekspor Excel</span>
           </Tombol>
         }
-      />
+        lebar="baca"
+      >
 
       <div className="flex flex-wrap items-center gap-3">
         <div role="radiogroup" aria-label="Jenis laporan" className="flex gap-2">
@@ -429,6 +428,6 @@ export const LaporanPage: React.FC = () => {
           </Kartu>
         </>
       )}
-    </div>
+    </Halaman>
   );
 };

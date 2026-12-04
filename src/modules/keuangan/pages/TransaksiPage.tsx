@@ -4,8 +4,6 @@ import { Link } from "react-router-dom";
 import { Camera, ExternalLink, Search, SlidersHorizontal } from "lucide-react";
 import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
@@ -26,6 +24,7 @@ import { TxType } from "../types";
 import { getAllCategories, resolveCategoryName } from "../utils/categories";
 import { filterEntries, groupByDate } from "../utils/calculations";
 import { formatDayHeader, monthKeyOf, todayLocal } from "../utils/dates";
+import { Halaman } from "../../../components/common/Halaman";
 
 const SEGMEN: { id: TxType | "all"; label: string }[] = [
   { id: "all", label: "Semua" },
@@ -96,12 +95,12 @@ export const TransaksiPage: React.FC = () => {
   const isMonthEmpty = monthEntries.length === 0;
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX} lg:max-w-[1200px]`}>
-      <PageHeader
-        title="Transaksi"
-        subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
-      />
-
+    <Halaman
+      judul="Transaksi"
+      subjudul={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
+      lebar="baca"
+      className="lg:max-w-[1200px]"
+    >
       {isMonthEmpty ? (
         <EmptyState
           title="Belum ada transaksi di bulan ini"
@@ -330,6 +329,6 @@ export const TransaksiPage: React.FC = () => {
         hasil={filteredList.length}
         tanpaCari
       />
-    </div>
+    </Halaman>
   );
 };

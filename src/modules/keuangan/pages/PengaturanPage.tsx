@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { Download, Trash2, UploadCloud } from "lucide-react";
-import { LEBAR_DUA_KOLOM, READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { Lipat } from "../../../components/common/Lipat";
 import { ZonaBahaya } from "../../../components/common/ZonaBahaya";
 import { BottomSheet } from "../../../components/common/BottomSheet";
@@ -21,6 +19,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Halaman } from "../../../components/common/Halaman";
 
 export const PengaturanPage: React.FC = () => {
   const {
@@ -60,8 +59,7 @@ export const PengaturanPage: React.FC = () => {
     "flex-1 rounded-full bg-danger hover:bg-danger/90 text-white text-15 font-semibold min-h-[48px] transition cursor-pointer";
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX} ${LEBAR_DUA_KOLOM}`}>
-      <PageHeader title="Pengaturan Keuangan" subtitle="Dompet, transaksi berulang, integrasi, dan ekspor." />
+    <Halaman judul="Pengaturan Keuangan" subjudul="Dompet, transaksi berulang, integrasi, dan ekspor." lebar="duaKolom">
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
       <div className="space-y-4 min-w-0">
@@ -356,6 +354,6 @@ export const PengaturanPage: React.FC = () => {
           Data keuangan tamu di perangkat ini akan hilang tanpa diunggah ke akun Anda, dan tidak bisa dikembalikan. Pilih Unggah ke akun kalau data itu ingin disimpan.
         </p>
       </BottomSheet>
-    </div>
+    </Halaman>
   );
 };

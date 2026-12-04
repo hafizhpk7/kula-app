@@ -2,8 +2,6 @@ import React, { useMemo, useState } from "react";
 import { useRadioGroup } from "../../../hooks/useRadioGroup";
 import { ChevronRight, AlertTriangle } from "lucide-react";
 import { formatRupiah } from "../../../utils/calc";
-import { READING_MAX } from "../../../config/layout";
-import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { Lipat } from "../../../components/common/Lipat";
 import { kelasKartu } from "../../../components/common/Kartu";
@@ -18,6 +16,7 @@ import { Category } from "../types";
 import { getAllCategories } from "../utils/categories";
 import { budgetStatus, summarizeMonth } from "../utils/calculations";
 import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
+import { Halaman } from "../../../components/common/Halaman";
 
 type Segmen = "anggaran" | "kategori";
 
@@ -178,12 +177,11 @@ export const AnggaranPage: React.FC = () => {
   );
 
   return (
-    <div className={`space-y-4 animate-fadeIn w-full ${lebar ? "" : READING_MAX}`}>
-      <PageHeader
-        title="Anggaran"
-        subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
-      />
-
+    <Halaman
+      judul="Anggaran"
+      subjudul={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
+      lebar={lebar ? "penuh" : "baca"}
+    >
       {!lebar && (
         <div
           className="flex items-center gap-1 bg-surface-sunken p-1 rounded-full border border-border w-fit"
@@ -270,6 +268,6 @@ export const AnggaranPage: React.FC = () => {
           </div>
         </form>
       </BottomSheet>
-    </div>
+    </Halaman>
   );
 };
