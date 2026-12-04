@@ -14,6 +14,7 @@ import { uraikanData } from "../impor/uraikan";
 import { BATAS_BARIS_IMPOR, buatBatchId, keMasukanDraf, sertakanBawaan } from "../impor/keDraf";
 import { bacaProfil, cocokkanProfil, hapusProfil, ProfilCsv, simpanProfil, tandaJudul } from "../impor/profil";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const JUMLAH_PRATINJAU = 10;
 const PEMISAH_PILIHAN: [string, string][] = [["auto", "Otomatis"], [",", "Koma ( , )"], [";", "Titik koma ( ; )"], ["\t", "Tab"], ["|", "Garis tegak ( | )"]];
@@ -201,23 +202,21 @@ export const ImporCsvPage: React.FC = () => {
             <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
               Buka Perlu dicek
             </Link>
-            <button type="button" onClick={ulang} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition">
+            <Tombol nada="sekunder" onClick={ulang}>
               Impor berkas lain
-            </button>
+            </Tombol>
           </div>
         </Kartu>
       ) : (
         <>
           <Kartu jarakIsi="3">
             <input ref={inputBerkas} id="berkas-csv" type="file" accept=".csv,text/csv,text/plain,.txt" className="sr-only" onChange={pilihBerkas} aria-label="Pilih berkas CSV" />
-            <button
-              type="button"
+            <Tombol
               onClick={() => inputBerkas.current?.click()}
-              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center gap-2"
             >
               <FileUp className="w-4 h-4" aria-hidden="true" />
               <span>{buf ? "Pilih berkas lain" : "Pilih berkas CSV"}</span>
-            </button>
+            </Tombol>
             {namaBerkas && <p className="text-12 text-text-2 break-all">{namaBerkas}</p>}
             {galat && (
               <p role="alert" className="flex items-start gap-1.5 text-13 text-danger-text font-medium">
@@ -481,14 +480,12 @@ export const ImporCsvPage: React.FC = () => {
                   {tanpaArah > 0 && <p className="text-12 text-text-2">{tanpaArah} baris belum dipilih arahnya.</p>}
                   {!penyedia.trim() && <p className="text-12 text-text-2">Isi nama bank atau e-wallet dulu.</p>}
 
-                  <button
-                    type="button"
+                  <Tombol ukuran="besar" penuh
                     onClick={impor}
                     disabled={!bisaImpor}
-                    className="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-15 font-semibold cursor-pointer transition disabled:opacity-50"
                   >
                     {sibuk ? "Mengimpor..." : `Impor ${masukan.length} ke Perlu dicek`}
-                  </button>
+                  </Tombol>
                 </Kartu>
               )}
             </>
