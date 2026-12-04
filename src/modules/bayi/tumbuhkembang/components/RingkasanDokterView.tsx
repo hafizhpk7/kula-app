@@ -19,8 +19,8 @@ interface Props {
 }
 
 const kartu = "bg-surface rounded-card border border-border p-5 print:border-0 print:p-0 print:shadow-none";
-const sel = "text-left align-top py-1.5 pr-3 text-[13px] border-b border-border";
-const kepala = "text-left py-1.5 pr-3 text-[12px] font-semibold text-text-2 border-b border-border-strong";
+const sel = "text-left align-top py-1.5 pr-3 text-13 border-b border-border";
+const kepala = "text-left py-1.5 pr-3 text-12 font-semibold text-text-2 border-b border-border-strong";
 
 /** Halaman cetak untuk dokter: profil, imunisasi, hasil KPSP, ukuran dan posisi pertumbuhan, grafik, sumber, tanggal cetak. */
 export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCetak, pertanyaan }) => {
@@ -33,7 +33,7 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       <div className="no-print flex items-center gap-2 flex-wrap">
         <Link
           to="/bayi/tumbuh-kembang"
-          className="px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center gap-2 hover:bg-surface-sunken transition"
+          className="px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center gap-2 hover:bg-surface-sunken transition"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Kembali ke Tumbuh kembang
@@ -41,7 +41,7 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
         <button
           type="button"
           onClick={() => (onCetak ? onCetak() : window.print())}
-          className="px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
+          className="px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
         >
           <Printer className="w-5 h-5" aria-hidden="true" />
           Cetak
@@ -51,10 +51,10 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       <PageHeader title="Ringkasan untuk dokter" subtitle={`Dicetak ${r.tanggalCetak}`} />
 
       <section className={`${kartu} space-y-2`} aria-labelledby="rd-profil">
-        <h2 id="rd-profil" className="font-display text-[16px] text-text">
+        <h2 id="rd-profil" className="font-display text-16 text-text">
           Profil anak
         </h2>
-        <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-[14px]">
+        <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-14">
           <dt className="text-text-2">Nama panggilan</dt>
           <dd className="text-text">{r.nama}</dd>
           <dt className="text-text-2">Tanggal lahir</dt>
@@ -79,10 +79,10 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       </section>
 
       <section className={`${kartu} space-y-2`} aria-labelledby="rd-imunisasi">
-        <h2 id="rd-imunisasi" className="font-display text-[16px] text-text">
+        <h2 id="rd-imunisasi" className="font-display text-16 text-text">
           Imunisasi
         </h2>
-        <p className="text-[13px] text-text-2">
+        <p className="text-13 text-text-2">
           {r.imunisasi.selesai.length} dari {r.imunisasi.total} jadwal tercatat sudah diberikan; {r.imunisasi.belum} belum tercatat.
         </p>
         {r.imunisasi.selesai.length > 0 && (
@@ -109,11 +109,11 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       </section>
 
       <section className={`${kartu} space-y-2`} aria-labelledby="rd-kpsp">
-        <h2 id="rd-kpsp" className="font-display text-[16px] text-text">
+        <h2 id="rd-kpsp" className="font-display text-16 text-text">
           Hasil KPSP
         </h2>
         {r.kpsp.length === 0 ? (
-          <p className="text-[13px] text-text-2">Belum ada hasil KPSP yang disimpan.</p>
+          <p className="text-13 text-text-2">Belum ada hasil KPSP yang disimpan.</p>
         ) : (
           <table className="w-full">
             <caption className="sr-only">Riwayat hasil KPSP</caption>
@@ -140,15 +140,15 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
             </tbody>
           </table>
         )}
-        <p className="text-[12px] text-text-2">KPSP di aplikasi adalah panduan mandiri, bukan skrining resmi.</p>
+        <p className="text-12 text-text-2">KPSP di aplikasi adalah panduan mandiri, bukan skrining resmi.</p>
       </section>
 
       <section className={`${kartu} space-y-2`} aria-labelledby="rd-ukur">
-        <h2 id="rd-ukur" className="font-display text-[16px] text-text">
+        <h2 id="rd-ukur" className="font-display text-16 text-text">
           Pertumbuhan
         </h2>
         {r.pengukuran.length === 0 ? (
-          <p className="text-[13px] text-text-2">Belum ada ukuran yang dicatat.</p>
+          <p className="text-13 text-text-2">Belum ada ukuran yang dicatat.</p>
         ) : (
           <table className="w-full">
             <caption className="sr-only">Riwayat ukuran dan posisinya terhadap standar</caption>
@@ -195,10 +195,10 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
 
       {pertanyaan && pertanyaan.length > 0 && (
         <section className={`${kartu} space-y-2`} aria-labelledby="rd-tanya">
-          <h2 id="rd-tanya" className="font-display text-[16px] text-text">
+          <h2 id="rd-tanya" className="font-display text-16 text-text">
             Pertanyaan dari orang tua
           </h2>
-          <ol className="list-decimal pl-5 text-[14px] text-text space-y-1">
+          <ol className="list-decimal pl-5 text-14 text-text space-y-1">
             {pertanyaan.map((t, i) => (
               <li key={i} className="break-words">
                 {t}
@@ -209,10 +209,10 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
       )}
 
       <section className={`${kartu} space-y-1.5`} aria-labelledby="rd-sumber">
-        <h2 id="rd-sumber" className="font-display text-[16px] text-text">
+        <h2 id="rd-sumber" className="font-display text-16 text-text">
           Sumber
         </h2>
-        <ul className="list-disc pl-5 text-[12px] text-text-2 space-y-1">
+        <ul className="list-disc pl-5 text-12 text-text-2 space-y-1">
           {r.sumber.map((s) => (
             <li key={s}>{s}</li>
           ))}
