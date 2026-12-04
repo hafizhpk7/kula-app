@@ -42,15 +42,15 @@ export const TurKeuangan: React.FC = () => {
             <button
               type="button"
               onClick={() => setBuka(true)}
-              className="flex-1 sm:flex-none px-5 min-h-[48px] rounded-full bg-mod-uang text-mod-uang-fg text-[15px] font-semibold hover:brightness-95 transition cursor-pointer"
+              className="flex-1 sm:flex-none px-5 min-h-[48px] rounded-full bg-mod-uang text-mod-uang-fg text-15 font-semibold hover:brightness-95 transition cursor-pointer"
             >
               Mulai tur
             </button>
-            <button type="button" onClick={() => tutup("lewati")} className="min-h-[44px] px-4 rounded-full text-[14px] font-semibold text-text-2 hover:text-text cursor-pointer">
+            <button type="button" onClick={() => tutup("lewati")} className="min-h-[44px] px-4 rounded-full text-14 font-semibold text-text-2 hover:text-text cursor-pointer">
               Nanti saja
             </button>
           </div>
-          {FEATURES.bantuan && <p className="text-[13px] text-text-2">Bisa diulang kapan saja dari Bantuan.</p>}
+          {FEATURES.bantuan && <p className="text-13 text-text-2">Bisa diulang kapan saja dari Bantuan.</p>}
         </Kartu>
       )}
       {buka && <Tur aksen="uang" langkah={langkahTurKeuangan({ bantuan: FEATURES.bantuan })} onTutup={tutup} />}
