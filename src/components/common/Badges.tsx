@@ -104,11 +104,3 @@ export const StatusBadge: React.FC<{ status: Status; size?: "sm" | "md" }> = ({ 
     </span>
   );
 };
-
-export const GratisBadge: React.FC<{ gratis: Gratis; size?: "sm" | "md" }> = ({ gratis }) => {
-  return <CategoryTag gratis={gratis} />;
-};
-
-export const ScheduleStatusBadge: React.FC<{ status: ScheduleItemStatus; size?: "sm" | "md" }> = ({ status }) => {
-  return <StatusIndicator status={status} />;
-};

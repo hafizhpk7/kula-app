@@ -1,9 +1,12 @@
 import React, { useState } from "react";
-import { FileBarChart, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileBarChart, Info, Plus, Trash2 } from "lucide-react";
 import { Kartu } from "../../components/common/Kartu";
 import { Tombol, TautanTombol, NadaTombol } from "../../components/common/Tombol";
 import { Field, Isian, Pilihan, IsianPanjang } from "../../components/common/Field";
 import { Halaman } from "../../components/common/Halaman";
+import { BarProgres } from "../../components/common/BarProgres";
+import { Banner } from "../../components/common/Banner";
+import { GelembungIkon } from "../../components/common/GelembungIkon";
 import { useTheme } from "../../context/ThemeContext";
 
 /**
@@ -156,6 +159,35 @@ export default function KatalogKomponen() {
               <Halaman judul="Tagihan" status="galat" galat={{ pesan: "Tagihan belum bisa dimuat.", ulangi: () => undefined }} />
             </div>
           </div>
+        </Bagian>
+
+        <Bagian judul="Banner">
+          <div className="space-y-3 max-w-xl">
+            <Banner nada="info" ikon={Info}>Berkas dibaca di perangkat ini, tidak diunggah.</Banner>
+            <Banner nada="peringatan" ikon={AlertTriangle} aksi={<a href="#/dev/komponen" className="font-medium underline min-h-[44px] inline-flex items-center">Periksa</a>}>3 transaksi perlu dicek.</Banner>
+            <Banner nada="bahaya" peran="alert" ikon={AlertTriangle}>Kode undangan tidak berlaku. Minta kode baru.</Banner>
+            <Banner nada="primer" ikon={CheckCircle2} aksi={<a href="#/dev/komponen" className="font-medium underline min-h-[44px] inline-flex items-center">Pasang</a>}>Pasang Kula di layar utama agar cepat dibuka.</Banner>
+          </div>
+        </Bagian>
+
+        <Bagian judul="BarProgres">
+          <Kartu jarakIsi="4" aria-label="BarProgres">
+            <div className="space-y-1"><p className="text-12 text-text-2">primer · 45% · md</p><BarProgres nilai={45} label="Contoh primer" /></div>
+            <div className="space-y-1"><p className="text-12 text-text-2">peringatan · 93% · warning-bar</p><BarProgres nilai={93} nada="peringatan" label="Contoh peringatan" /></div>
+            <div className="space-y-1"><p className="text-12 text-text-2">bahaya · 117% (dipotong 100%) · sm</p><BarProgres nilai={117} nada="bahaya" tinggi="sm" label="Contoh bahaya" /></div>
+            <div className="space-y-1"><p className="text-12 text-text-2">tinggi lg · maks sendiri (250 dari 1000)</p><BarProgres nilai={250} maks={1000} tinggi="lg" label="Contoh lg" /></div>
+          </Kartu>
+        </Bagian>
+
+        <Bagian judul="GelembungIkon">
+          <Kartu jarakIsi="3" aria-label="GelembungIkon">
+            <div className="flex items-center gap-3">
+              {(["hijau", "coral", "langit", "kuning", "ungu", "toska"] as const).map((w) => (
+                <GelembungIkon key={w} warna={w} ikon={Info} />
+              ))}
+              <GelembungIkon warna="hijau" ikon={Info} ukuran="9" />
+            </div>
+          </Kartu>
         </Bagian>
 
         <Bagian judul="Skala teks">
