@@ -7,13 +7,15 @@ import { READING_MAX } from "../../../config/layout";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { BottomSheet } from "../../../components/common/BottomSheet";
+import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 import { useFinance } from "../state/FinanceContext";
 import { SavingsGoal } from "../types";
 import { SavingsGoalModal } from "../components/SavingsGoalModal";
 import { ContributionModal } from "../components/ContributionModal";
 
 const aksiBaris =
-  "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-[15px] text-text hover:bg-surface-sunken transition cursor-pointer text-left";
+  "w-full flex items-center gap-3 px-3 min-h-[52px] rounded-control text-15 text-text hover:bg-surface-sunken transition cursor-pointer text-left";
 
 export const TabunganPage: React.FC = () => {
   const { savingsGoals, loading, upsertSavingsGoal, deleteSavingsGoal, adjustSavingsGoal } = useFinance();
@@ -91,32 +93,22 @@ export const TabunganPage: React.FC = () => {
             : "Pantau dana darurat, pendidikan, dan target keluarga."
         }
         action={
-          <button
-            type="button"
-            onClick={bukaTargetBaru}
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer hover:bg-surface-sunken transition"
-          >
-            <Plus className="w-4 h-4 shrink-0" />
+          <Tombol nada="sekunder" ikon={Plus} onClick={bukaTargetBaru}>
             <span>Target</span>
-          </button>
+          </Tombol>
         }
       />
 
       {loading ? (
-        <div className="py-12 text-center text-text-2 text-[14px]">Memuat target tabungan...</div>
+        <div className="py-12 text-center text-text-2 text-14">Memuat target tabungan...</div>
       ) : sortedGoals.length === 0 ? (
         <EmptyState
           title="Belum ada target tabungan"
           description="Tambah target, misalnya Dana darurat, lalu setor sedikit demi sedikit."
           action={
-            <button
-              type="button"
-              onClick={bukaTargetBaru}
-              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[14px] font-semibold cursor-pointer transition"
-            >
-              <Plus className="w-4 h-4" />
+            <Tombol ikon={Plus} onClick={bukaTargetBaru}>
               <span>Tambah target</span>
-            </button>
+            </Tombol>
           }
         />
       ) : (
@@ -128,22 +120,19 @@ export const TabunganPage: React.FC = () => {
             const monthlyNeeded = getMonthlyNeeded(goal);
 
             return (
-              <div
-                key={goal.id}
-                className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]"
-              >
+              <Kartu as="div" key={goal.id} jarakIsi="3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="font-display text-[17px] text-text break-words" title={goal.name}>{goal.name}</h2>
+                    <h2 className="font-display text-18 text-text break-words" title={goal.name}>{goal.name}</h2>
                     {goal.deadline && !tercapai && (
-                      <div className="flex items-center gap-1.5 text-[12px] text-text-2 mt-0.5">
+                      <div className="flex items-center gap-1.5 text-12 text-text-2 mt-0.5">
                         <Calendar className="w-3.5 h-3.5" />
                         <span>Tenggat: {formatIndonesianDate(goal.deadline)}</span>
                       </div>
                     )}
                   </div>
                   <span
-                    className={`text-[12px] font-medium px-2.5 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${deadlineStatus.tone}`}
+                    className={`text-12 font-medium px-2.5 py-1 rounded-full shrink-0 inline-flex items-center gap-1 ${deadlineStatus.tone}`}
                   >
                     {tercapai && <Check className="w-3 h-3" aria-hidden="true" />}
                     {deadlineStatus.text}
@@ -154,7 +143,7 @@ export const TabunganPage: React.FC = () => {
                   <p className="font-display text-[22px] leading-none font-tabular text-text">
                     {formatRupiah(goal.currentAmount)}
                   </p>
-                  <p className="text-[13px] text-text-2 font-tabular">dari {formatRupiah(goal.targetAmount)}</p>
+                  <p className="text-13 text-text-2 font-tabular">dari {formatRupiah(goal.targetAmount)}</p>
                 </div>
 
                 <div className="space-y-1">
@@ -168,27 +157,22 @@ export const TabunganPage: React.FC = () => {
                   >
                     <div className="bg-primary h-full transition-all duration-300 rounded-full" style={{ width: `${pct}%` }} />
                   </div>
-                  <div className="flex items-center justify-between text-[12px] font-medium text-text-2">
+                  <div className="flex items-center justify-between text-12 font-medium text-text-2">
                     <span>{pct}% tercapai</span>
                     {!tercapai && <span>{formatRupiah(Math.max(0, goal.targetAmount - goal.currentAmount))} lagi</span>}
                   </div>
                 </div>
 
                 {monthlyNeeded !== null && monthlyNeeded > 0 && (
-                  <p className="text-[12px] text-text-2">
+                  <p className="text-12 text-text-2">
                     Sekitar <span className="font-semibold text-text">{formatRupiah(monthlyNeeded)}</span> per bulan agar tepat waktu.
                   </p>
                 )}
 
                 <div className="pt-1 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => bukaKontribusi(goal, "deposit")}
-                    className="flex-1 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg font-semibold text-[14px] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
+                  <Tombol ukuran="besar" ikon={ArrowUpRight} onClick={() => bukaKontribusi(goal, "deposit")} className="flex-1">
                     <span>Setor</span>
-                  </button>
+                  </Tombol>
                   <button
                     type="button"
                     onClick={() => setMenuGoal(goal)}
@@ -199,7 +183,7 @@ export const TabunganPage: React.FC = () => {
                     <MoreHorizontal className="w-5 h-5" />
                   </button>
                 </div>
-              </div>
+              </Kartu>
             );
           })}
         </div>
