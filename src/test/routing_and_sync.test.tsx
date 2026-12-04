@@ -201,13 +201,14 @@ describe("6E: Routing, Integration, & UI Tests (R1-R17)", () => {
     });
   });
 
-  it("R17 Theme toggle works from Launcher and persists choice", async () => {
+  // Diubah sengaja: switch tema dicabut dari bilah atas Launcher dan tampilan terang menjadi bawaan.
+  it("R17 Launcher tanpa switch tema di bilah atas dan tampil terang secara bawaan", async () => {
+    localStorage.removeItem("imunisasi_theme");
     window.location.hash = "#/";
     render(<App />);
 
-    const darkBtn = await screen.findByRole("button", { name: /Tema Gelap/i });
-    fireEvent.click(darkBtn);
-
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    await screen.findByRole("button", { name: /Menu akun/i });
+    expect(screen.queryByRole("button", { name: /^Tema (Terang|Gelap|Sistem)$/i })).toBeNull();
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });
