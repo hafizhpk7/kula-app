@@ -4,6 +4,7 @@ import { Lipat } from "../../../components/common/Lipat";
 import { todayLocal } from "../../../utils/dates";
 import { ClaimStatus, FacilityType, ScheduleRow, VaccineRecord } from "../../../types";
 import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 
 interface Props {
   row: ScheduleRow;
@@ -117,28 +118,18 @@ export const RecordModal: React.FC<Props> = ({
           <>
             {/* Wajib: tanggal dan tempat */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label htmlFor="rec-tanggal" className="text-13 font-medium text-text">
-                  Tanggal diberikan
-                </label>
-                <input
-                  id="rec-tanggal"
+              <Field id="rec-tanggal" label="Tanggal diberikan">
+                <Isian
                   type="date"
                   required
                   value={tanggalDiberikan}
                   onChange={(e) => setTanggalDiberikan(e.target.value)}
-                  className={inputCls}
                 />
-              </div>
-              <div className="space-y-1">
-                <label htmlFor="rec-tempat" className="text-13 font-medium text-text">
-                  Tempat faskes
-                </label>
-                <select
-                  id="rec-tempat"
+              </Field>
+              <Field id="rec-tempat" label="Tempat faskes">
+                <Pilihan
                   value={tempat}
                   onChange={(e) => setTempat(e.target.value as FacilityType)}
-                  className={inputCls}
                 >
                   <option value="Puskesmas">Puskesmas</option>
                   <option value="Posyandu">Posyandu</option>
@@ -146,8 +137,8 @@ export const RecordModal: React.FC<Props> = ({
                   <option value="Rumah Sakit">Rumah Sakit</option>
                   <option value="Dokter Praktik">Dokter Praktik</option>
                   <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
+                </Pilihan>
+              </Field>
             </div>
 
             {/* Detail lain: biaya, merek/batch, catatan */}
@@ -182,33 +173,23 @@ export const RecordModal: React.FC<Props> = ({
                   </p>
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="rec-merek" className="text-13 font-medium text-text">
-                    Merek / No. Batch (opsional)
-                  </label>
-                  <input
-                    id="rec-merek"
+                <Field id="rec-merek" label="Merek / No. Batch (opsional)">
+                  <Isian
                     type="text"
                     value={merekBatch}
                     onChange={(e) => setMerekBatch(e.target.value)}
                     placeholder="Contoh: Bio Farma, Sanofi, Hexaxim #B123"
-                    className={inputCls}
                   />
-                </div>
+                </Field>
 
-                <div className="space-y-1">
-                  <label htmlFor="rec-catatan" className="text-13 font-medium text-text">
-                    Catatan dokter / reaksi (opsional)
-                  </label>
-                  <input
-                    id="rec-catatan"
+                <Field id="rec-catatan" label="Catatan dokter / reaksi (opsional)">
+                  <Isian
                     type="text"
                     value={catatan}
                     onChange={(e) => setCatatan(e.target.value)}
                     placeholder="Contoh: Demam ringan 1 hari, kompres hangat"
-                    className={inputCls}
                   />
-                </div>
+                </Field>
               </div>
             </Lipat>
           </>
