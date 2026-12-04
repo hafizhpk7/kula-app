@@ -21,6 +21,7 @@ import {
   urutkanTerakhirDulu
 } from "../utils/kategoriTerakhir";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Tombol } from "../../../components/common/Tombol";
 
@@ -193,11 +194,6 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const walletName = config.wallets?.[walletId]?.name ?? "Dompet";
   const tanggalLabel = date === todayLocal() ? "Hari ini" : formatDayHeader(date);
 
-  const inputCls = (err?: string) =>
-    `w-full px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
-      err ? "border-danger" : "border-border hover:border-border-strong"
-    }`;
-
   return (
     <BottomSheet
       isOpen={isOpen}
@@ -318,11 +314,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
         {/* Untuk anak (K7), opsional */}
         {tampilAnak && type === "expense" && (
-          <div className="space-y-1">
-            <label htmlFor="tx-anak" className="text-13 font-medium text-text">
-              Untuk anak
-            </label>
-            <select id="tx-anak" value={anakId} onChange={(e) => setAnakId(e.target.value)} className={inputCls(undefined)}>
+          <Field id="tx-anak" label="Untuk anak">
+            <Pilihan value={anakId} onChange={(e) => setAnakId(e.target.value)}>
               <option value="">Biaya bersama (tanpa label)</option>
               {daftarAnak.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -330,8 +323,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </option>
               ))}
               {anakId && !daftarAnak.some((a) => a.id === anakId) && <option value={anakId}>{NAMA_ANAK_HILANG}</option>}
-            </select>
-          </div>
+            </Pilihan>
+          </Field>
         )}
 
         {/* Foto struk (L1), opsional */}
@@ -371,12 +364,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
 
           {detailOpen && (
             <div className="px-3.5 pb-3.5 space-y-3">
-              <div className="space-y-1">
-                <label htmlFor="tx-date" className="text-13 font-medium text-text">
-                  Tanggal
-                </label>
-                <input
-                  id="tx-date"
+              <Field id="tx-date" label="Tanggal" galat={errors.date}>
+                <Isian
                   type="date"
                   value={date}
                   max={todayLocal()}
@@ -384,33 +373,25 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setDate(e.target.value);
                     setErrors((prev) => ({ ...prev, date: undefined }));
                   }}
-                  {...ariaField("tx-date", errors.date)}
-                  className={inputCls(errors.date)}
                 />
-                <FieldError id="tx-date">{errors.date}</FieldError>
-              </div>
+              </Field>
 
               <div className="space-y-1">
-                <label htmlFor="tx-wallet" className="text-13 font-medium text-text">
-                  Dompet
-                </label>
-                <select
-                  id="tx-wallet"
-                  value={walletId}
-                  onChange={(e) => {
-                    setWalletId(e.target.value);
-                    setErrors((prev) => ({ ...prev, walletId: undefined }));
-                  }}
-                  {...ariaField("tx-wallet", errors.walletId)}
-                  className={inputCls(errors.walletId)}
-                >
-                  {wallets.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.name} {w.archived ? "(Diarsipkan)" : ""}
-                    </option>
-                  ))}
-                </select>
-                <FieldError id="tx-wallet">{errors.walletId}</FieldError>
+                <Field id="tx-wallet" label="Dompet" galat={errors.walletId}>
+                  <Pilihan
+                    value={walletId}
+                    onChange={(e) => {
+                      setWalletId(e.target.value);
+                      setErrors((prev) => ({ ...prev, walletId: undefined }));
+                    }}
+                  >
+                    {wallets.map((w) => (
+                      <option key={w.id} value={w.id}>
+                        {w.name} {w.archived ? "(Diarsipkan)" : ""}
+                      </option>
+                    ))}
+                  </Pilihan>
+                </Field>
                 <Link
                   to="/keuangan-keluarga/pengaturan"
                   onClick={onClose}
@@ -420,12 +401,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 </Link>
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="tx-note" className="text-13 font-medium text-text">
-                  Catatan (opsional)
-                </label>
-                <input
-                  id="tx-note"
+              <Field id="tx-note" label="Catatan (opsional)" galat={errors.note}>
+                <Isian
                   type="text"
                   maxLength={500}
                   value={note}
@@ -434,11 +411,8 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     setErrors((prev) => ({ ...prev, note: undefined }));
                   }}
                   placeholder="Contoh: Belanja mingguan di pasar"
-                  {...ariaField("tx-note", errors.note)}
-                  className={inputCls(errors.note)}
                 />
-                <FieldError id="tx-note">{errors.note}</FieldError>
-              </div>
+              </Field>
             </div>
           )}
         </div>
