@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { AnimasiTumbuh } from "../../../components/three/tumbuh/AnimasiTumbuh";
 import { GERAKAN } from "../../../components/three/tumbuh/gerakan";
+import { Kartu } from "../../../components/common/Kartu";
 
 /**
  * Pratinjau spike R4a (flag animasiTumbuh): tiga gerakan contoh. Belum dipakai di Milestone atau Stimulasi (R4b).
@@ -36,7 +37,7 @@ export const PratinjauGerakanPage: React.FC = () => {
         ))}
       </div>
 
-      <section aria-labelledby="gerakan-judul" className="bg-surface rounded-card border border-border p-4 space-y-3 shadow-[var(--shadow-card)]">
+      <Kartu varian="rapat" jarakIsi="3" aria-labelledby="gerakan-judul">
         <h2 id="gerakan-judul" className="font-display text-[17px] text-text">
           {g.judul}
         </h2>
@@ -61,7 +62,7 @@ export const PratinjauGerakanPage: React.FC = () => {
           </label>
         )}
         <p className="text-[12px] text-text-2">Gambar ini perlu dicek tenaga kesehatan sebelum dipakai.</p>
-      </section>
+      </Kartu>
     </div>
   );
 };
