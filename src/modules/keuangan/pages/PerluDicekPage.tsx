@@ -16,6 +16,7 @@ import { FEATURES as FITUR } from "../../../config/features";
 import { kemungkinanDuplikat } from "../draf/duplikat";
 import { jenisKeTipe } from "../draf/normalisasi";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const SUMBER: Record<SumberDraf, string> = { csv: "CSV", tempel: "Ditempel", bagikan: "Dibagikan", android: "Android" };
 
@@ -164,32 +165,26 @@ export const PerluDicekPage: React.FC = () => {
 
           {bolehUbahDraf && (
             <div className="flex flex-wrap items-center gap-2" aria-label="Aksi banyak sekaligus">
-              <button
-                type="button"
+              <Tombol nada="sekunder"
                 onClick={() => setDipilih(new Set(siap.map((d) => d.id)))}
                 disabled={siap.length === 0}
-                className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
               >
                 Pilih yang siap ({siap.length})
-              </button>
+              </Tombol>
               {terpilih.length > 0 && (
                 <>
-                  <button
-                    type="button"
+                  <Tombol
                     onClick={catatBanyak}
                     disabled={sibuk || terpilihSiap.length === 0}
-                    className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-13 font-semibold cursor-pointer transition disabled:opacity-50"
                   >
                     Catat {terpilihSiap.length} draf
-                  </button>
-                  <button
-                    type="button"
+                  </Tombol>
+                  <Tombol nada="sekunder"
                     onClick={() => buang(terpilih.map((d) => d.id))}
                     disabled={sibuk}
-                    className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50"
                   >
                     Buang {terpilih.length}
-                  </button>
+                  </Tombol>
                   {terpilih.length > terpilihSiap.length && (
                     <span className="text-12 text-text-2">{terpilih.length - terpilihSiap.length} tanpa kategori tidak ikut dicatat.</span>
                   )}
@@ -322,26 +317,22 @@ export const PerluDicekPage: React.FC = () => {
 
                   {bolehUbahDraf && (
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
+                      <Tombol
                         aria-label={`Catat ${judul}`}
                         onClick={() => catatSatu(d)}
-                        disabled={!kategori || sibuk}
-                        className="flex-1 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                        disabled={!kategori || sibuk} className="flex-1"
                       >
                         <Check className="w-4 h-4" aria-hidden="true" />
                         <span>Catat</span>
-                      </button>
-                      <button
-                        type="button"
+                      </Tombol>
+                      <Tombol nada="sekunder"
                         aria-label={`Buang ${judul}`}
                         onClick={() => buang([d.id])}
                         disabled={sibuk}
-                        className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-14 font-medium cursor-pointer hover:bg-surface-sunken transition inline-flex items-center gap-1.5 disabled:opacity-50"
                       >
                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                         <span>Buang</span>
-                      </button>
+                      </Tombol>
                     </div>
                   )}
                   {bolehUbahDraf && !kategori && <p className="text-12 text-text-2">Pilih kategori dulu supaya bisa dicatat.</p>}
