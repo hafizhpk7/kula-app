@@ -5,6 +5,7 @@ import { Invite, RELATION_LABELS, ROLE_LABELS } from "../types";
 import { buildInviteLink, formatInviteCode } from "../utils";
 import * as familyService from "../service/family";
 import { useCopy } from "./useCopy";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 /** Undangan aktif: salin kode, salin tautan, cabut. */
 export const InviteList: React.FC<{ invites: Invite[] }> = ({ invites }) => {
@@ -16,7 +17,7 @@ export const InviteList: React.FC<{ invites: Invite[] }> = ({ invites }) => {
   }
 
   return (
-    <ul className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+    <ul className={`${kelasKartu("tanpaPadding")} divide-y divide-border`}>
       {invites.map((inv) => (
         <li key={inv.code} className="px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
