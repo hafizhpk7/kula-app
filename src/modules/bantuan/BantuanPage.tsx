@@ -2,7 +2,6 @@ import React from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ChevronRight, Search, X } from "lucide-react";
 import { AppShell } from "../../shell/components/AppShell";
-import { PageHeader } from "../../components/common/PageHeader";
 import { CATATAN } from "../rilis/catatan";
 import { formatIndonesianDate } from "../../utils/dates";
 import { PemanduKura } from "../../components/common/PemanduKura";
@@ -11,6 +10,7 @@ import { EmptyState } from "../../components/common/EmptyState";
 import { WARNA } from "../../components/common/UbinFitur";
 import { NAMA_MODUL, artikelTersedia, cariPanduan, type Artikel, type BenderaBantuan, type ModulBantuan } from "./artikel";
 import { benderaBantuan } from "./bantuan";
+import { Halaman } from "../../components/common/Halaman";
 
 const kartu = "bg-surface rounded-card border border-border shadow-[var(--shadow-card)]";
 
@@ -49,8 +49,7 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
   };
 
   return (
-    <div className="space-y-5 animate-fadeIn w-full max-w-[720px] mx-auto">
-      <PageHeader title="Bantuan" />
+    <Halaman judul="Bantuan" lebar="baca">
 
       <div className="space-y-1.5">
         <label htmlFor="bantuan-cari" className="sr-only">
@@ -170,7 +169,7 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
       )}
 
       <p className="text-center text-[13px] text-text-2">Panduan ada di dalam aplikasi, jadi tetap bisa dibuka tanpa internet.</p>
-    </div>
+    </Halaman>
   );
 };
 
