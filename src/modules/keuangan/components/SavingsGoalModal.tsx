@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SavingsGoal } from "../types";
 import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian } from "../../../components/common/Field";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Lipat } from "../../../components/common/Lipat";
@@ -76,11 +76,6 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
     }
   };
 
-  const inp = (err?: string) =>
-    `w-full px-3 py-2 text-15 rounded-control border bg-surface text-text min-h-[44px] ${
-      err ? "border-danger" : "border-border hover:border-border-strong"
-    }`;
-
   return (
     <BottomSheet
       isOpen={isOpen}
@@ -105,12 +100,8 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
       }
     >
       <form id="goal-form" onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1">
-          <label htmlFor="goal-name" className="text-13 font-medium text-text">
-            Nama Target
-          </label>
-          <input
-            id="goal-name"
+        <Field id="goal-name" label="Nama Target" galat={errors.name}>
+          <Isian
             ref={nameInputRef}
             type="text"
             maxLength={100}
@@ -120,20 +111,13 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
               setErrors((prev) => ({ ...prev, name: undefined }));
             }}
             placeholder="Contoh: Dana Darurat, Pendidikan Anak"
-            {...ariaField("goal-name", errors.name)}
-            className={inp(errors.name)}
           />
-          <FieldError id="goal-name">{errors.name}</FieldError>
-        </div>
+        </Field>
 
-        <div className="space-y-1">
-          <label htmlFor="goal-target" className="text-13 font-medium text-text">
-            Target Nominal (Rp)
-          </label>
+        <Field id="goal-target" label="Target Nominal (Rp)" galat={errors.targetAmount}>
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">Rp</span>
-            <input
-              id="goal-target"
+            <Isian
               type="text"
               inputMode="numeric"
               value={targetStr}
@@ -143,12 +127,10 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                 setErrors((prev) => ({ ...prev, targetAmount: undefined }));
               }}
               placeholder="Contoh: 50.000"
-              {...ariaField("goal-target", errors.targetAmount)}
-              className={`${inp(errors.targetAmount)} pl-10`}
+              className="pl-10"
             />
           </div>
-          <FieldError id="goal-target">{errors.targetAmount}</FieldError>
-        </div>
+        </Field>
 
         <Lipat
           title="Detail lain"
@@ -156,23 +138,16 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           defaultOpen={Boolean(deadline || errors.deadline)}
           forceOpen={Boolean(errors.deadline)}
         >
-          <div className="space-y-1">
-            <label htmlFor="goal-deadline" className="text-13 font-medium text-text">
-              Tenggat Waktu (Opsional)
-            </label>
-            <input
-              id="goal-deadline"
+          <Field id="goal-deadline" label="Tenggat Waktu (Opsional)" galat={errors.deadline}>
+            <Isian
               type="date"
               value={deadline}
               onChange={(e) => {
                 setDeadline(e.target.value);
                 setErrors((prev) => ({ ...prev, deadline: undefined }));
               }}
-              {...ariaField("goal-deadline", errors.deadline)}
-              className={inp(errors.deadline)}
             />
-            <FieldError id="goal-deadline">{errors.deadline}</FieldError>
-          </div>
+          </Field>
         </Lipat>
       </form>
     </BottomSheet>
