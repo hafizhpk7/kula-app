@@ -1,6 +1,6 @@
 # Kerangka halaman (DS6)
 
-> **Disetujui** (semua rekomendasi bagian 4, dan mockup memuat/galat/induk). Komponen `Halaman` sudah ada dan terdaftar di katalog; kontrak di `KOMPONEN.md` bagian 8. **Migrasi 40 pembungkus belum dikerjakan** (sesi berikutnya). Sumber: pembacaan `src/modules/*/pages`, `src/modules/bayi/**/*Halaman|*View`, `src/shell/**`, `src/config/layout.ts` pada `main` setelah PR #56.
+> **Disetujui** (semua rekomendasi bagian 4, dan mockup memuat/galat/induk). Komponen `Halaman` sudah ada dan terdaftar di katalog; kontrak di `KOMPONEN.md` bagian 8. **Migrasi (DS7) selesai untuk 34 halaman**; 5 pembungkus sengaja tertinggal. Sumber: pembacaan `src/modules/*/pages`, `src/modules/bayi/**/*Halaman|*View`, `src/shell/**`, `src/config/layout.ts` pada `main` setelah PR #56.
 
 ## 1. Yang sudah seragam
 

@@ -233,4 +233,4 @@ Kerangka isi halaman; usulan dan keputusan di `KERANGKA-HALAMAN.md`. Berkas: `sr
 
 Galat: kartu `role="alert"`, ikon, `pesan` (apa yang belum terjadi), `bantuan` (bawaan "Data Anda tetap aman. Periksa koneksi, lalu coba lagi."), tombol "Coba lagi" bila `ulangi` ada. Jangan memasukkan `err.message` mentah.
 
-Tes: `src/test/design_system.test.tsx` ("Halaman (DS6)", 7 tes). Katalog: bagian "Halaman". Migrasi 40 pembungkus ada di sesi berikutnya; sampai itu, baseline `pembungkus-halaman` di `scripts/cek-desain.baseline.json` mencatat 40 sisa lama.
+Tes: `src/test/design_system.test.tsx` ("Halaman (DS6)", 7 tes). Katalog: bagian "Halaman". Migrasi (DS7): 34 halaman memakai `Halaman`; baseline `pembungkus-halaman` mencatat 5 sisa yang sengaja (lihat `DESIGN.md`, Status migrasi).

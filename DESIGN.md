@@ -197,7 +197,7 @@ Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen
 
 ### Status migrasi
 
-`Halaman` sudah ada tetapi **belum dipakai**: 40 pembungkus halaman masih ditulis manual (baseline `pembungkus-halaman`), dan migrasinya jadwal sesi berikutnya. Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
+`Halaman` (DS7) dipakai 34 halaman. Sisa 5 pembungkus manual sengaja: `BerandaView` dan `DashboardTab` (kepala beranda sendiri), `ScheduleTab` (jarak 6, perlu keputusan), `ArtikelPage` (`article` dengan judul sendiri), `OnboardingModal` (modal, bukan halaman). Keuangan, shell, Bayi, dan tur sudah memakai `Kartu`, `Tombol`, dan `Field` untuk kasus baku. Yang belum: bentuk khusus yang tidak cocok dengan varian (lihat baseline) dan sekitar 216 `<button>` di Bayi, shell, dan tur. Itu bukan keputusan desain baru; migrasinya dilakukan bila berkas itu disentuh.
 
 ## Keputusan
 
@@ -220,4 +220,4 @@ Dijawab oleh Claude atas delegasi pemilik produk (2026-12-04). Prinsip pemilihan
 
 ### Dampak ke sesi berikutnya
 
-DS2 sampai DS5 selesai; DS6 menambah komponen `Halaman`. Belum dikerjakan: migrasi 40 pembungkus ke `Halaman`, `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.
+DS2 sampai DS5 selesai; DS6 menambah komponen `Halaman`; DS7 memigrasikan 34 halaman. Belum dikerjakan: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.
