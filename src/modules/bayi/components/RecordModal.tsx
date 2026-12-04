@@ -3,6 +3,8 @@ import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Lipat } from "../../../components/common/Lipat";
 import { todayLocal } from "../../../utils/dates";
 import { ClaimStatus, FacilityType, ScheduleRow, VaccineRecord } from "../../../types";
+import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 
 interface Props {
   row: ScheduleRow;
@@ -65,7 +67,7 @@ export const RecordModal: React.FC<Props> = ({
 
   const detailTerisi = Boolean(merekBatch || catatan || (record && record.biayaAktual));
   const inputCls =
-    "w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
+    "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
   return (
     <BottomSheet
@@ -75,25 +77,22 @@ export const RecordModal: React.FC<Props> = ({
       titleId="record-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
+          </Tombol>
+          <Tombol ukuran="besar"
             type="submit"
-            form="record-form"
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer"
+            form="record-form" className="flex-1"
           >
             Selesai
-          </button>
+          </Tombol>
         </div>
       }
     >
-      <form id="record-form" onSubmit={handleSubmit} className="space-y-4 text-[14px]">
-        <p className="text-[13px] text-text-2">
+      <form id="record-form" onSubmit={handleSubmit} className="space-y-4 text-14">
+        <p className="text-13 text-text-2">
           {row.vaksin} · jadwal anjuran {row.usia} ({dueDateStr})
         </p>
 
@@ -101,7 +100,7 @@ export const RecordModal: React.FC<Props> = ({
         <div className="flex items-center justify-between p-3 bg-surface-sunken rounded-control">
           <div>
             <p className="font-medium text-text">Status pemberian vaksin</p>
-            <p className="text-[13px] text-text-2">{diberikan ? "Sudah disuntikkan kepada anak" : "Belum diberikan"}</p>
+            <p className="text-13 text-text-2">{diberikan ? "Sudah disuntikkan kepada anak" : "Belum diberikan"}</p>
           </div>
           <label className="relative inline-flex items-center cursor-pointer">
             <input
@@ -119,28 +118,18 @@ export const RecordModal: React.FC<Props> = ({
           <>
             {/* Wajib: tanggal dan tempat */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label htmlFor="rec-tanggal" className="text-[13px] font-medium text-text">
-                  Tanggal diberikan
-                </label>
-                <input
-                  id="rec-tanggal"
+              <Field id="rec-tanggal" label="Tanggal diberikan">
+                <Isian
                   type="date"
                   required
                   value={tanggalDiberikan}
                   onChange={(e) => setTanggalDiberikan(e.target.value)}
-                  className={inputCls}
                 />
-              </div>
-              <div className="space-y-1">
-                <label htmlFor="rec-tempat" className="text-[13px] font-medium text-text">
-                  Tempat faskes
-                </label>
-                <select
-                  id="rec-tempat"
+              </Field>
+              <Field id="rec-tempat" label="Tempat faskes">
+                <Pilihan
                   value={tempat}
                   onChange={(e) => setTempat(e.target.value as FacilityType)}
-                  className={inputCls}
                 >
                   <option value="Puskesmas">Puskesmas</option>
                   <option value="Posyandu">Posyandu</option>
@@ -148,8 +137,8 @@ export const RecordModal: React.FC<Props> = ({
                   <option value="Rumah Sakit">Rumah Sakit</option>
                   <option value="Dokter Praktik">Dokter Praktik</option>
                   <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
+                </Pilihan>
+              </Field>
             </div>
 
             {/* Detail lain: biaya, merek/batch, catatan */}
@@ -160,11 +149,11 @@ export const RecordModal: React.FC<Props> = ({
             >
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <label htmlFor="rec-biaya" className="text-[13px] font-medium text-text">
+                  <label htmlFor="rec-biaya" className="text-13 font-medium text-text">
                     Biaya yang dibayarkan (Rp)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-2 text-[14px]">Rp</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-2 text-14">Rp</span>
                     <input
                       id="rec-biaya"
                       type="number"
@@ -177,40 +166,30 @@ export const RecordModal: React.FC<Props> = ({
                       placeholder="0 jika gratis di Puskesmas"
                     />
                   </div>
-                  <p className="text-[12px] text-text-2">
+                  <p className="text-12 text-text-2">
                     {row.gratis === "Ya"
                       ? "Vaksin ini termasuk program pemerintah (Rp 0 di Puskesmas/Posyandu)."
                       : "Estimasi normal: Rp " + row.min.toLocaleString("id-ID") + " – Rp " + row.max.toLocaleString("id-ID")}
                   </p>
                 </div>
 
-                <div className="space-y-1">
-                  <label htmlFor="rec-merek" className="text-[13px] font-medium text-text">
-                    Merek / No. Batch (opsional)
-                  </label>
-                  <input
-                    id="rec-merek"
+                <Field id="rec-merek" label="Merek / No. Batch (opsional)">
+                  <Isian
                     type="text"
                     value={merekBatch}
                     onChange={(e) => setMerekBatch(e.target.value)}
                     placeholder="Contoh: Bio Farma, Sanofi, Hexaxim #B123"
-                    className={inputCls}
                   />
-                </div>
+                </Field>
 
-                <div className="space-y-1">
-                  <label htmlFor="rec-catatan" className="text-[13px] font-medium text-text">
-                    Catatan dokter / reaksi (opsional)
-                  </label>
-                  <input
-                    id="rec-catatan"
+                <Field id="rec-catatan" label="Catatan dokter / reaksi (opsional)">
+                  <Isian
                     type="text"
                     value={catatan}
                     onChange={(e) => setCatatan(e.target.value)}
                     placeholder="Contoh: Demam ringan 1 hari, kompres hangat"
-                    className={inputCls}
                   />
-                </div>
+                </Field>
               </div>
             </Lipat>
           </>

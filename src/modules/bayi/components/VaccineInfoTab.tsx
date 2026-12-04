@@ -7,6 +7,7 @@ import { SEED_VACCINE_INFO } from "../../../data/seed";
 import { Profile, VaccineInfo } from "../../../types";
 import { CategoryTag, StatusBadge } from "../../../components/common/Badges";
 import { READING_MAX } from "../../../config/layout";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -60,7 +61,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Cari nama vaksin atau penyakit..."
           aria-label="Cari vaksin"
-          className="w-full pl-10 pr-10 py-2 text-[14px] rounded-full border border-border-strong bg-surface text-text min-h-[48px]"
+          className="w-full pl-10 pr-10 py-2 text-14 rounded-full border border-border-strong bg-surface text-text min-h-[48px]"
         />
         {searchQuery && (
           <button
@@ -89,7 +90,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
               role="radio"
               aria-checked={isSelected}
               onClick={() => setFilterCategory(cat.id)}
-              className={`px-3.5 py-2 rounded-full text-[13px] whitespace-nowrap transition cursor-pointer min-h-[44px] border shrink-0 ${
+              className={`px-3.5 py-2 rounded-full text-13 whitespace-nowrap transition cursor-pointer min-h-[44px] border shrink-0 ${
                 isSelected
                   ? "bg-mod-bayi text-mod-bayi-fg border-mod-bayi font-semibold"
                   : "bg-surface text-text-2 hover:text-text border-border font-medium"
@@ -108,7 +109,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
           description={searchQuery ? `Tidak ada hasil untuk "${searchQuery}".` : "Ubah kata kunci atau pilih kategori lain."}
         />
       ) : (
-        <ul className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] divide-y divide-border overflow-hidden">
+        <ul className={`${kelasKartu("tanpaPadding")} divide-y divide-border`}>
           {filteredVaccines.map((v: VaccineInfo) => {
             const schedules = scheduleByRef.get(v.id.toLowerCase()) || [];
             return (
@@ -120,7 +121,7 @@ export const VaccineInfoTab: React.FC<Props> = ({ profile, onOpenVaccineDetail }
                 >
                   <span className="flex-1 min-w-0 space-y-1">
                     <span className="flex items-center gap-2 flex-wrap">
-                      <span className="font-display text-[16px] text-text">{v.nama}</span>
+                      <span className="font-display text-16 text-text">{v.nama}</span>
                       <StatusBadge status={v.status} />
                       <CategoryTag gratis={v.gratisProgram === "Ya" ? "Ya" : "Tidak"} />
                     </span>

@@ -20,6 +20,8 @@ import {
 } from "../logika";
 import { HasilValidasiResepSaya, KELOMPOK_PILIHAN, bangunResepSaya, keResep, urutkanResepSaya } from "../saya";
 import { FormResepSayaSheet } from "./FormResepSayaSheet";
+import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
+import { Tombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -35,10 +37,9 @@ interface Props {
 
 const KUNCI_REAKSI = "kula_resep_sembunyi_reaksi";
 const chipSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 const chip = (aktif: boolean) =>
-  `min-h-[44px] px-3 rounded-full border text-[14px] font-medium cursor-pointer transition ${
+  `min-h-[44px] px-3 rounded-full border text-14 font-medium cursor-pointer transition ${
     aktif ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
   }`;
 
@@ -115,7 +116,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       <PageHeader title="Resep MPASI" subtitle={profile.panggilan} />
 
       {posisi.jenis === "belum" && (
-        <p className="text-[14px] text-text leading-relaxed">
+        <p className="text-14 text-text leading-relaxed">
           {profile.panggilan} berumur {posisi.umurBulan} bulan. {KONTEN_MPASI.mulai.teks} Resep di bawah untuk umur 6 bulan ke atas.
         </p>
       )}
@@ -132,12 +133,12 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       )}
 
       {/* Penyaring */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="resep-saring">
+      <Kartu jarakIsi="3" aria-labelledby="resep-saring">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="resep-saring" className="font-display text-[16px] text-text">
+          <h2 id="resep-saring" className="font-display text-16 text-text">
             Saring resep
           </h2>
-          <button type="button" aria-expanded={saring} onClick={() => setSaring((x) => !x)} className="min-h-[44px] px-3 text-[14px] font-medium text-primary-text cursor-pointer">
+          <button type="button" aria-expanded={saring} onClick={() => setSaring((x) => !x)} className="min-h-[44px] px-3 text-14 font-medium text-primary-text cursor-pointer">
             {saring ? "Tutup" : jumlahSaring > 0 ? `Ubah (${jumlahSaring} aktif)` : "Buka"}
           </button>
         </div>
@@ -154,7 +155,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
         {saring && (
           <div className="space-y-3">
             <div className="space-y-1">
-              <label htmlFor="resep-kata" className="text-[13px] font-medium text-text">
+              <label htmlFor="resep-kata" className="text-13 font-medium text-text">
                 Bahan atau nama resep
               </label>
               <input
@@ -163,11 +164,11 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                 value={kata}
                 onChange={(e) => setKata(e.target.value)}
                 placeholder="Contoh: wortel"
-                className="w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               />
             </div>
             <fieldset className="space-y-2">
-              <legend className="text-[13px] font-medium text-text">Tanpa bahan ini</legend>
+              <legend className="text-13 font-medium text-text">Tanpa bahan ini</legend>
               <div className="flex flex-wrap gap-2">
                 {kelompok.map((k) => (
                   <button
@@ -181,33 +182,33 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                   </button>
                 ))}
               </div>
-              <p className="text-[12px] text-text-2 leading-relaxed">
+              <p className="text-12 text-text-2 leading-relaxed">
                 Ini hanya menyaring berdasarkan bahan yang tertulis di resep, bukan penilaian alergi. Jika {profile.panggilan} pernah bereaksi setelah makan, tanyakan ke
                 tenaga kesehatan.
               </p>
             </fieldset>
-            <label className="flex items-start gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+            <label className="flex items-start gap-3 min-h-[44px] text-14 text-text cursor-pointer">
               <input type="checkbox" checked={pakaiCatatan} onChange={(e) => setPakaiCatatan(e.target.checked)} className="w-5 h-5 mt-0.5" />
               <span>
                 Sembunyikan resep yang memuat bahan yang pernah saya tandai "ada reaksi tidak biasa" di catatan makan
-                <span className="block text-[12px] text-text-2">Dibaca dari catatan makan di perangkat ini, tidak dikirim ke mana pun. Pilihan ini tersimpan di perangkat ini saja.</span>
+                <span className="block text-12 text-text-2">Dibaca dari catatan makan di perangkat ini, tidak dikirim ke mana pun. Pilihan ini tersimpan di perangkat ini saja.</span>
               </span>
             </label>
           </div>
         )}
-      </section>
+      </Kartu>
 
       {/* Daftar */}
       <section aria-labelledby="resep-daftar" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="resep-daftar" className="font-display text-[16px] text-text px-1">
+          <h2 id="resep-daftar" className="font-display text-16 text-text px-1">
             {hasil.tampil.length} resep
           </h2>
           {bagian === "saya" && (
             <button
               type="button"
               onClick={() => setFormBuka(true)}
-              className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[14px] min-h-[44px] inline-flex items-center gap-1.5 hover:brightness-95 active:scale-95 transition cursor-pointer"
+              className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-14 min-h-[44px] inline-flex items-center gap-1.5 hover:brightness-95 active:scale-95 transition cursor-pointer"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Tambah resep
@@ -215,20 +216,18 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
           )}
         </div>
         {bagian === "saya" && (
-          <p className="text-[12px] text-text-2 leading-relaxed px-1">Resep buatan sendiri, bukan dari sumber resmi dan belum ditinjau tenaga kesehatan. Resep dibagikan ke anggota keluarga bila kamu memakai mode keluarga.</p>
+          <p className="text-12 text-text-2 leading-relaxed px-1">Resep buatan sendiri, bukan dari sumber resmi dan belum ditinjau tenaga kesehatan. Resep dibagikan ke anggota keluarga bila kamu memakai mode keluarga.</p>
         )}
         {hasil.tampil.length === 0 && bagian === "saya" && sayaAsli.length === 0 ? (
-          <div className={`${kartu} space-y-2`}>
-            <p className="text-[14px] text-text">Belum ada resep buatan sendiri.</p>
-            <p className="text-[13px] text-text-2">Ketuk Tambah resep untuk menyimpan resep keluarga kamu.</p>
-          </div>
+          <Kartu as="div" jarakIsi="2">
+            <p className="text-14 text-text">Belum ada resep buatan sendiri.</p>
+            <p className="text-13 text-text-2">Ketuk Tambah resep untuk menyimpan resep keluarga kamu.</p>
+          </Kartu>
         ) : hasil.tampil.length === 0 ? (
-          <div className={`${kartu} space-y-3`}>
-            <p className="text-[14px] text-text">Tidak ada resep yang cocok dengan penyaring ini.</p>
+          <Kartu as="div" jarakIsi="3">
+            <p className="text-14 text-text">Tidak ada resep yang cocok dengan penyaring ini.</p>
             {jumlahSaring > 0 && (
-              <button
-                type="button"
-                className="min-h-[44px] px-4 rounded-full border border-border-strong text-text text-[14px] font-medium cursor-pointer hover:bg-surface-sunken"
+              <Tombol nada="sekunder"
                 onClick={() => {
                   setTahapId(null);
                   setKata("");
@@ -237,9 +236,9 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                 }}
               >
                 Hapus semua penyaring
-              </button>
+              </Tombol>
             )}
-          </div>
+          </Kartu>
         ) : (
           <ul className="space-y-3">
             {hasil.tampil.map((r) => {
@@ -249,12 +248,12 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                   <button
                     type="button"
                     onClick={() => setBuka(r.id)}
-                    className={`${kartu} w-full text-left flex items-center gap-3 hover:border-border-strong transition cursor-pointer !p-4 min-h-[44px]`}
+                    className={`${kelasKartu()} w-full text-left flex items-center gap-3 hover:border-border-strong transition cursor-pointer !p-4 min-h-[44px]`}
                   >
                     <span className="flex-1 min-w-0 space-y-1">
-                      <span className="block text-[15px] font-semibold text-text break-words">{r.judul}</span>
-                      <span className="block text-[12px] text-text-2">Umur {teksUmur(r)}</span>
-                      <span className="block text-[12px] text-text-2">{k.length > 0 ? `Mengandung: ${k.map((x) => LABEL_KELOMPOK[x].split(" (")[0].toLowerCase()).join(", ")}` : "Tanpa bahan yang tertandai"}</span>
+                      <span className="block text-15 font-semibold text-text break-words">{r.judul}</span>
+                      <span className="block text-12 text-text-2">Umur {teksUmur(r)}</span>
+                      <span className="block text-12 text-text-2">{k.length > 0 ? `Mengandung: ${k.map((x) => LABEL_KELOMPOK[x].split(" (")[0].toLowerCase()).join(", ")}` : "Tanpa bahan yang tertandai"}</span>
                     </span>
                     <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
                   </button>
@@ -264,7 +263,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
           </ul>
         )}
         {hasil.disembunyikan.length > 0 && (
-          <p className="text-[13px] text-text-2 leading-relaxed px-1" role="status">
+          <p className="text-13 text-text-2 leading-relaxed px-1" role="status">
             {hasil.disembunyikan.length} resep disembunyikan karena memuat bahan dari catatan makan ({[...new Set(hasil.disembunyikan.flatMap((d) => d.karena))].join(", ")}). Matikan
             pilihan itu di Saring resep untuk melihatnya.
           </p>
@@ -274,7 +273,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       <button
         type="button"
         onClick={() => setBukaSumber(true)}
-        className="w-full flex items-center gap-2 min-h-[44px] px-1 text-[14px] text-text-2 hover:text-text cursor-pointer text-left"
+        className="w-full flex items-center gap-2 min-h-[44px] px-1 text-14 text-text-2 hover:text-text cursor-pointer text-left"
       >
         <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="flex-1">Sumber dan batasan</span>
@@ -282,7 +281,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       </button>
 
       <BottomSheet isOpen={bukaSumber} onClose={() => setBukaSumber(false)} title="Sumber dan batasan" titleId="resep-sumber">
-        <div className="space-y-3 text-[14px] text-text leading-relaxed">
+        <div className="space-y-3 text-14 text-text leading-relaxed">
           <p>
             Resep di sini disalin dari {SUMBER_RESEP.sumber}, hlm PDF 31 dan 32, tanpa tambahan. Waktu memasak tidak ditulis karena sumbernya tidak mencantumkannya.
           </p>
@@ -293,18 +292,18 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
       <BottomSheet isOpen={!!terbuka} onClose={() => { setBuka(null); setKonfirmHapus(false); }} title={terbuka?.judul ?? "Resep"} titleId="resep-detail">
         {terbuka && (
           <div className="space-y-4">
-            <p className="text-[13px] text-text-2">
+            <p className="text-13 text-text-2">
               {terbukaAsli && terbukaAsli.umurMinBulan === undefined ? "Umur minimal tidak ditentukan" : `Umur ${teksUmur(terbuka)}`}
               {terbuka.porsiResep && ` · ${terbuka.porsiResep}`}
               {!(terbukaAsli && terbukaAsli.umurMinBulan === undefined) && tahapUntukResep(terbuka).length > 0 && ` · tahap ${tahapUntukResep(terbuka).map((t) => `${t.umurMinBulan}-${t.umurMaxBulan}`).join(" dan ")} bulan`}
             </p>
 
             <section aria-labelledby="resep-keselamatan" className="rounded-control border border-border-strong bg-surface-sunken p-3 space-y-2">
-              <h3 id="resep-keselamatan" className="flex items-center gap-2 text-[14px] font-semibold text-text">
+              <h3 id="resep-keselamatan" className="flex items-center gap-2 text-14 font-semibold text-text">
                 <ShieldAlert className="w-4 h-4" aria-hidden="true" />
                 Keselamatan
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[13px] text-text leading-relaxed">
+              <ul className="list-disc pl-5 space-y-1 text-13 text-text leading-relaxed">
                 {terbuka.keselamatan.map((k) => (
                   <li key={k}>{k}</li>
                 ))}
@@ -312,50 +311,50 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
             </section>
 
             <section aria-labelledby="resep-bahan" className="space-y-1.5">
-              <h3 id="resep-bahan" className="text-[14px] font-semibold text-text">
+              <h3 id="resep-bahan" className="text-14 font-semibold text-text">
                 Bahan
               </h3>
               <ul className="space-y-1">
                 {terbuka.bahan.map((b) => (
-                  <li key={b.nama} className="text-[14px] text-text">
+                  <li key={b.nama} className="text-14 text-text">
                     {b.takaran} {b.nama}
-                    {b.alergen.length > 0 && <span className="text-[12px] text-text-2"> (mengandung {b.alergen.map((x) => LABEL_KELOMPOK[x].split(" (")[0].toLowerCase()).join(", ")})</span>}
+                    {b.alergen.length > 0 && <span className="text-12 text-text-2"> (mengandung {b.alergen.map((x) => LABEL_KELOMPOK[x].split(" (")[0].toLowerCase()).join(", ")})</span>}
                   </li>
                 ))}
               </ul>
             </section>
 
             <section aria-labelledby="resep-langkah" className="space-y-1.5">
-              <h3 id="resep-langkah" className="text-[14px] font-semibold text-text">
+              <h3 id="resep-langkah" className="text-14 font-semibold text-text">
                 Cara membuat
               </h3>
-              <ol className="list-decimal pl-5 space-y-1.5 text-[14px] text-text leading-relaxed">
+              <ol className="list-decimal pl-5 space-y-1.5 text-14 text-text leading-relaxed">
                 {terbuka.langkah.map((l) => (
                   <li key={l}>{l}</li>
                 ))}
               </ol>
             </section>
 
-            {terbuka.catatan && <p className="text-[13px] text-text-2 leading-relaxed">{terbuka.catatan}</p>}
+            {terbuka.catatan && <p className="text-13 text-text-2 leading-relaxed">{terbuka.catatan}</p>}
             {terbukaAsli ? (
               <>
-                <p className="text-[12px] text-text-2 leading-relaxed">
+                <p className="text-12 text-text-2 leading-relaxed">
                   Resep buatan sendiri, bukan dari sumber resmi. Tanda kelompok bahan dipilih penulisnya dan bisa terlewat. Catatan keselamatan di atas berasal dari Buku KIA 2024.
                   {penulis(terbukaAsli) && ` Ditulis oleh ${penulis(terbukaAsli)} pada ${formatIndonesianDate(terbukaAsli.createdAt.slice(0, 10), "d MMM yyyy")}.`}
                 </p>
                 {konfirmHapus ? (
                   <div role="alertdialog" aria-labelledby="resep-hapus" className="rounded-control border border-danger/30 bg-danger-tint p-3 space-y-2">
-                    <p id="resep-hapus" className="text-[14px] font-semibold text-danger-text">
+                    <p id="resep-hapus" className="text-14 font-semibold text-danger-text">
                       Hapus resep “{terbukaAsli.judul}”?
                     </p>
-                    <p className="text-[13px] text-danger-text">Resep ini akan hilang dan tidak bisa dikembalikan.{peran?.mode === "family" && " Anggota keluarga lain juga tidak akan melihatnya lagi."}</p>
+                    <p className="text-13 text-danger-text">Resep ini akan hilang dan tidak bisa dikembalikan.{peran?.mode === "family" && " Anggota keluarga lain juga tidak akan melihatnya lagi."}</p>
                     <div className="flex gap-2 flex-wrap">
                       <button type="button" className={chipSekunder} onClick={() => setKonfirmHapus(false)}>
                         Batal
                       </button>
                       <button
                         type="button"
-                        className="px-4 rounded-full bg-danger text-white text-[14px] font-semibold min-h-[44px] cursor-pointer"
+                        className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
                         onClick={() => {
                           onHapusSaya?.(terbukaAsli.id);
                           setKonfirmHapus(false);
@@ -391,7 +390,7 @@ export const ResepHalaman: React.FC<Props> = ({ profile, sekarang, penyimpanan, 
                 )}
               </>
             ) : (
-              <p className="text-[12px] text-text-2">
+              <p className="text-12 text-text-2">
                 Sumber: {terbuka.sumber}, hlm PDF {terbuka.halamanPdf.join(", ")}. {!terbuka.perluReview && `Ditinjau ${terbuka.peninjau}.`}
               </p>
             )}

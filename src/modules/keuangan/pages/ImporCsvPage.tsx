@@ -13,11 +13,13 @@ import { UrutanTanggal } from "../impor/tanggal";
 import { uraikanData } from "../impor/uraikan";
 import { BATAS_BARIS_IMPOR, buatBatchId, keMasukanDraf, sertakanBawaan } from "../impor/keDraf";
 import { bacaProfil, cocokkanProfil, hapusProfil, ProfilCsv, simpanProfil, tandaJudul } from "../impor/profil";
+import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 
 const JUMLAH_PRATINJAU = 10;
 const PEMISAH_PILIHAN: [string, string][] = [["auto", "Otomatis"], [",", "Koma ( , )"], [";", "Titik koma ( ; )"], ["\t", "Tab"], ["|", "Garis tegak ( | )"]];
 
-const kelasInput = "w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 interface Hasil {
   baru: number;
@@ -175,7 +177,7 @@ export const ImporCsvPage: React.FC = () => {
     <div className={`space-y-5 animate-fadeIn w-full ${READING_MAX}`}>
       <PageHeader title="Impor CSV" subtitle="Mutasi rekening atau riwayat e-wallet" />
 
-      <p className="text-[13px] text-text-2 flex items-start gap-2">
+      <p className="text-13 text-text-2 flex items-start gap-2">
         <Info className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
         <span>
           Berkas dibaca dan diproses di perangkat ini, tidak diunggah ke mana pun. Hasilnya masuk ke Perlu dicek dulu; tidak ada yang tercatat sebelum Anda mengonfirmasi.
@@ -183,57 +185,55 @@ export const ImporCsvPage: React.FC = () => {
       </p>
 
       {!bolehUbahDraf && (
-        <p role="note" className="text-[13px] text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
+        <p role="note" className="text-13 text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
           Hanya admin keluarga yang bisa mengimpor ke Perlu dicek.
         </p>
       )}
 
       {hasil ? (
-        <section className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]" aria-live="polite">
+        <Kartu jarakIsi="3" aria-live="polite">
           <h2 className="font-display text-[17px] text-text">Selesai diimpor</h2>
-          <p className="text-[14px] text-text">
+          <p className="text-14 text-text">
             {hasil.baru} draf baru masuk ke Perlu dicek.
             {hasil.duplikat > 0 && ` ${hasil.duplikat} sudah pernah diimpor, jadi dilewati.`}
             {hasil.tidakSah > 0 && ` ${hasil.tidakSah} tidak sah.`}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-[14px] font-semibold inline-flex items-center hover:bg-primary-hover transition">
+            <Link to="/keuangan-keluarga/perlu-dicek" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
               Buka Perlu dicek
             </Link>
-            <button type="button" onClick={ulang} className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-[14px] font-medium cursor-pointer hover:bg-surface-sunken transition">
+            <Tombol nada="sekunder" onClick={ulang}>
               Impor berkas lain
-            </button>
+            </Tombol>
           </div>
-        </section>
+        </Kartu>
       ) : (
         <>
-          <section className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]">
+          <Kartu jarakIsi="3">
             <input ref={inputBerkas} id="berkas-csv" type="file" accept=".csv,text/csv,text/plain,.txt" className="sr-only" onChange={pilihBerkas} aria-label="Pilih berkas CSV" />
-            <button
-              type="button"
+            <Tombol
               onClick={() => inputBerkas.current?.click()}
-              className="px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[14px] font-semibold cursor-pointer transition inline-flex items-center gap-2"
             >
               <FileUp className="w-4 h-4" aria-hidden="true" />
               <span>{buf ? "Pilih berkas lain" : "Pilih berkas CSV"}</span>
-            </button>
-            {namaBerkas && <p className="text-[12px] text-text-2 break-all">{namaBerkas}</p>}
+            </Tombol>
+            {namaBerkas && <p className="text-12 text-text-2 break-all">{namaBerkas}</p>}
             {galat && (
-              <p role="alert" className="flex items-start gap-1.5 text-[13px] text-danger-text font-medium">
+              <p role="alert" className="flex items-start gap-1.5 text-13 text-danger-text font-medium">
                 <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{galat}</span>
               </p>
             )}
-          </section>
+          </Kartu>
 
           {analisis && uraian && (
             <>
-              <section className="bg-surface rounded-card border border-border p-5 space-y-4 shadow-[var(--shadow-card)]" aria-labelledby="blok-pengaturan-csv">
-                <h2 id="blok-pengaturan-csv" className="font-display text-[16px] text-text">
+              <Kartu jarakIsi="4" aria-labelledby="blok-pengaturan-csv">
+                <h2 id="blok-pengaturan-csv" className="font-display text-16 text-text">
                   Pengaturan berkas
                 </h2>
                 {profilDipakai && (
-                  <p role="status" className="text-[13px] text-primary-text bg-primary-tint rounded-control px-3 py-2">
+                  <p role="status" className="text-13 text-primary-text bg-primary-tint rounded-control px-3 py-2">
                     Memakai profil «{profilDipakai.nama}» (judul kolom sama dengan berkas ini).{" "}
                     <button
                       type="button"
@@ -249,70 +249,65 @@ export const ImporCsvPage: React.FC = () => {
                   </p>
                 )}
                 <div className="space-y-1">
-                  <label htmlFor="csv-penyedia" className="text-[13px] font-medium text-text">
-                    Nama bank atau e-wallet
-                  </label>
-                  <input id="csv-penyedia" list="csv-saran-penyedia" value={penyedia} maxLength={40} onChange={(e) => setPenyedia(e.target.value)} placeholder="Contoh: BCA, GoPay" className={kelasInput} />
+                  <Field id="csv-penyedia" label="Nama bank atau e-wallet">
+                    <Isian list="csv-saran-penyedia" value={penyedia} maxLength={40} onChange={(e) => setPenyedia(e.target.value)} placeholder="Contoh: BCA, GoPay" />
+                  </Field>
                   <datalist id="csv-saran-penyedia">
                     {saranPenyedia.map((s) => (
                       <option key={s} value={s} />
                     ))}
                   </datalist>
-                  <p className="text-[12px] text-text-2">Dipakai untuk memilih dompet yang namanya sama saat mencatat.</p>
+                  <p className="text-12 text-text-2">Dipakai untuk memilih dompet yang namanya sama saat mencatat.</p>
                 </div>
-                <p className="text-[12px] text-text-2">
+                <p className="text-12 text-text-2">
                   Terbaca sebagai {analisis.encoding === "windows-1252" ? "Windows-1252" : analisis.encoding.toUpperCase()}, {rekaman.length} baris, {Math.max(0, lebar)} kolom.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label htmlFor="csv-pemisah" className="text-[13px] font-medium text-text">
-                      Pemisah kolom
-                    </label>
-                    <select id="csv-pemisah" value={pemisahPaksa} onChange={(e) => setPemisahPaksa(e.target.value)} className={kelasInput}>
-                      {PEMISAH_PILIHAN.map(([v, l]) => (
-                        <option key={v} value={v}>
-                          {l}
-                        </option>
-                      ))}
-                    </select>
+                    <Field id="csv-pemisah" label="Pemisah kolom">
+                      <Pilihan value={pemisahPaksa} onChange={(e) => setPemisahPaksa(e.target.value)}>
+                        {PEMISAH_PILIHAN.map(([v, l]) => (
+                          <option key={v} value={v}>
+                            {l}
+                          </option>
+                        ))}
+                      </Pilihan>
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-judul" className="text-[13px] font-medium text-text">
-                      Baris judul kolom (0 = tanpa judul)
-                    </label>
-                    <input id="csv-judul" type="number" min={0} max={rekaman.length} value={judulKe} onChange={(e) => ubahJudulKe(Number(e.target.value) || 0)} className={kelasInput} />
+                    <Field id="csv-judul" label="Baris judul kolom (0 = tanpa judul)">
+                      <Isian type="number" min={0} max={rekaman.length} value={judulKe} onChange={(e) => ubahJudulKe(Number(e.target.value) || 0)} />
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-angka" className="text-[13px] font-medium text-text">
-                      Format angka
-                    </label>
-                    <select id="csv-angka" value={formatAngka} onChange={(e) => setFormatAngka(e.target.value as FormatAngka | "auto")} className={kelasInput}>
-                      <option value="auto">Otomatis{formatAngka === "auto" ? ` (${uraian.formatAngka === "id" ? "1.234,56" : "1234.56"})` : ""}</option>
-                      <option value="id">Titik ribuan, koma desimal (1.234,56)</option>
-                      <option value="en">Koma ribuan, titik desimal (1,234.56)</option>
-                      <option value="polos">Tanpa ribuan, titik desimal (1234.56)</option>
-                    </select>
+                    <Field id="csv-angka" label="Format angka">
+                      <Pilihan value={formatAngka} onChange={(e) => setFormatAngka(e.target.value as FormatAngka | "auto")}>
+                        <option value="auto">Otomatis{formatAngka === "auto" ? ` (${uraian.formatAngka === "id" ? "1.234,56" : "1234.56"})` : ""}</option>
+                        <option value="id">Titik ribuan, koma desimal (1.234,56)</option>
+                        <option value="en">Koma ribuan, titik desimal (1,234.56)</option>
+                        <option value="polos">Tanpa ribuan, titik desimal (1234.56)</option>
+                      </Pilihan>
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-tanggal" className="text-[13px] font-medium text-text">
-                      Urutan tanggal
-                    </label>
-                    <select id="csv-tanggal" value={urutanTanggal} onChange={(e) => setUrutanTanggal(e.target.value as UrutanTanggal)} className={kelasInput}>
-                      <option value="auto">Otomatis{urutanTanggal === "auto" ? ` (${uraian.urutanTanggal === "dmy" ? "hari/bulan" : "bulan/hari"})` : ""}</option>
-                      <option value="dmy">Hari/bulan/tahun</option>
-                      <option value="mdy">Bulan/hari/tahun</option>
-                    </select>
+                    <Field id="csv-tanggal" label="Urutan tanggal">
+                      <Pilihan value={urutanTanggal} onChange={(e) => setUrutanTanggal(e.target.value as UrutanTanggal)}>
+                        <option value="auto">Otomatis{urutanTanggal === "auto" ? ` (${uraian.urutanTanggal === "dmy" ? "hari/bulan" : "bulan/hari"})` : ""}</option>
+                        <option value="dmy">Hari/bulan/tahun</option>
+                        <option value="mdy">Bulan/hari/tahun</option>
+                      </Pilihan>
+                    </Field>
                   </div>
                 </div>
-              </section>
+              </Kartu>
 
-              <section className="bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]" aria-labelledby="blok-kolom-csv">
-                <h2 id="blok-kolom-csv" className="font-display text-[16px] text-text">
+              <Kartu jarakIsi="3" aria-labelledby="blok-kolom-csv">
+                <h2 id="blok-kolom-csv" className="font-display text-16 text-text">
                   Pemetaan kolom
                 </h2>
-                <p className="text-[12px] text-text-2">Periksa kolom mana yang berisi tanggal, jumlah, dan keterangan. Ubah bila salah; pratinjau di bawah ikut berubah.</p>
+                <p className="text-12 text-text-2">Periksa kolom mana yang berisi tanggal, jumlah, dan keterangan. Ubah bila salah; pratinjau di bawah ikut berubah.</p>
                 {peranKurang && (
-                  <p role="alert" className="flex items-start gap-1.5 text-[13px] text-danger-text font-medium">
+                  <p role="alert" className="flex items-start gap-1.5 text-13 text-danger-text font-medium">
                     <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                     <span>Pilih kolom Tanggal dan kolom Jumlah (atau Debit dan Kredit).</span>
                   </p>
@@ -323,8 +318,8 @@ export const ImporCsvPage: React.FC = () => {
                     return (
                       <li key={i} className="py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
                         <div className="min-w-0 flex-1">
-                          <p className="text-[14px] font-medium text-text break-words">{j || `Kolom ${i + 1}`}</p>
-                          {contoh.length > 0 && <p className="text-[12px] text-text-2 break-words">mis. {contoh.join(" · ")}</p>}
+                          <p className="text-14 font-medium text-text break-words">{j || `Kolom ${i + 1}`}</p>
+                          {contoh.length > 0 && <p className="text-12 text-text-2 break-words">mis. {contoh.join(" · ")}</p>}
                         </div>
                         <select
                           aria-label={`Peran kolom ${j || i + 1}`}
@@ -335,7 +330,7 @@ export const ImporCsvPage: React.FC = () => {
                             setPeran(baru);
                             setProfilDipakai(null);
                           }}
-                          className="sm:max-w-[16rem] px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                          className="sm:max-w-[16rem] px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                         >
                           {SEMUA_PERAN.map((p) => (
                             <option key={p} value={p}>
@@ -347,14 +342,14 @@ export const ImporCsvPage: React.FC = () => {
                     );
                   })}
                 </ul>
-              </section>
+              </Kartu>
 
               {!peranKurang && (
-                <section className="bg-surface rounded-card border border-border p-5 space-y-4 shadow-[var(--shadow-card)]" aria-labelledby="blok-pratinjau-csv">
-                  <h2 id="blok-pratinjau-csv" className="font-display text-[16px] text-text">
+                <Kartu jarakIsi="4" aria-labelledby="blok-pratinjau-csv">
+                  <h2 id="blok-pratinjau-csv" className="font-display text-16 text-text">
                     Pratinjau
                   </h2>
-                  <p className="text-[14px] text-text" aria-live="polite">
+                  <p className="text-14 text-text" aria-live="polite">
                     <strong>{masukan.length}</strong> siap diimpor
                     {uraian.dilewati.length > 0 && <>, {uraian.dilewati.length} dilewati</>}
                     {baris.length - sertakan.size > 0 && <>, {baris.length - sertakan.size} tidak ikut</>}.
@@ -362,14 +357,13 @@ export const ImporCsvPage: React.FC = () => {
 
                   {belumArah.length > 0 && (
                     <div className="space-y-1 bg-warning-tint/60 border border-warning/30 rounded-control p-3">
-                      <label htmlFor="csv-arah-bawaan" className="text-[13px] font-medium text-text">
-                        {belumArah.length} baris tidak punya tanda masuk atau keluar. Anggap semuanya:
-                      </label>
-                      <select id="csv-arah-bawaan" value={arahBawaan} onChange={(e) => setArahBawaan(e.target.value as ArahAngka | "")} className={kelasInput}>
-                        <option value="">Pilih per baris</option>
-                        <option value="keluar">Pengeluaran (keluar)</option>
-                        <option value="masuk">Pemasukan (masuk)</option>
-                      </select>
+                      <Field id="csv-arah-bawaan" label={<>{belumArah.length} baris tidak punya tanda masuk atau keluar. Anggap semuanya:</>}>
+                        <Pilihan value={arahBawaan} onChange={(e) => setArahBawaan(e.target.value as ArahAngka | "")}>
+                          <option value="">Pilih per baris</option>
+                          <option value="keluar">Pengeluaran (keluar)</option>
+                          <option value="masuk">Pemasukan (masuk)</option>
+                        </Pilihan>
+                      </Field>
                     </div>
                   )}
 
@@ -397,21 +391,21 @@ export const ImporCsvPage: React.FC = () => {
                               />
                             </label>
                             <div className="min-w-0 flex-1 space-y-0.5">
-                              <p className="text-[14px] text-text break-words">{b.keterangan || "(tanpa keterangan)"}</p>
-                              <p className="text-[12px] text-text-2">
+                              <p className="text-14 text-text break-words">{b.keterangan || "(tanpa keterangan)"}</p>
+                              <p className="text-12 text-text-2">
                                 {formatIndonesianDate(b.tanggal)}
                                 {b.jam ? ` · ${b.jam}` : ""} · baris {b.nomorBaris}
                               </p>
                             </div>
-                            <span className={`text-[14px] font-bold font-tabular shrink-0 ${arah === "masuk" ? "text-primary-text" : "text-text"}`}>
+                            <span className={`text-14 font-bold font-tabular shrink-0 ${arah === "masuk" ? "text-primary-text" : "text-text"}`}>
                               {arah === "masuk" ? "+" : arah === "keluar" ? "−" : ""}
                               {formatRupiah(b.nominal)}
                             </span>
                           </div>
                           <div className="flex flex-wrap gap-2 pl-8">
-                            {b.dibulatkan && <span className="text-[12px] px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 border border-border">Dibulatkan dari {b.nominalAsli}</span>}
-                            {b.tanda === "mungkin-pindah-dana" && <span className="text-[12px] px-2.5 py-1 rounded-full bg-warning-tint text-warning-text border border-warning/30">Mungkin pindah dana (tidak ikut kecuali dicentang)</span>}
-                            {b.tanda === "refund" && <span className="text-[12px] px-2.5 py-1 rounded-full bg-info-tint text-info border border-info/30">Pengembalian dana</span>}
+                            {b.dibulatkan && <span className="text-12 px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 border border-border">Dibulatkan dari {b.nominalAsli}</span>}
+                            {b.tanda === "mungkin-pindah-dana" && <span className="text-12 px-2.5 py-1 rounded-full bg-warning-tint text-warning-text border border-warning/30">Mungkin pindah dana (tidak ikut kecuali dicentang)</span>}
+                            {b.tanda === "refund" && <span className="text-12 px-2.5 py-1 rounded-full bg-info-tint text-info border border-info/30">Pengembalian dana</span>}
                           </div>
                           {b.arah === "perlu-ditanya" && !arahBawaan && (
                             <div className="pl-8">
@@ -419,7 +413,7 @@ export const ImporCsvPage: React.FC = () => {
                                 aria-label={`Arah untuk baris ${b.nomorBaris}`}
                                 value={arahPilihan[b.nomorBaris] ?? ""}
                                 onChange={(e) => setArahPilihan((p) => ({ ...p, [b.nomorBaris]: e.target.value as ArahAngka }))}
-                                className="px-3 py-2 text-[14px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                                className="px-3 py-2 text-14 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                               >
                                 <option value="" disabled>
                                   Pilih arah
@@ -434,7 +428,7 @@ export const ImporCsvPage: React.FC = () => {
                     })}
                   </ul>
                   {baris.length > JUMLAH_PRATINJAU && (
-                    <button type="button" onClick={() => setSemua((v) => !v)} className="min-h-[44px] text-[13px] font-medium text-primary-text hover:underline cursor-pointer">
+                    <button type="button" onClick={() => setSemua((v) => !v)} className="min-h-[44px] text-13 font-medium text-primary-text hover:underline cursor-pointer">
                       {semua ? "Tampilkan lebih sedikit" : `Tampilkan semua (${baris.length})`}
                     </button>
                   )}
@@ -445,7 +439,7 @@ export const ImporCsvPage: React.FC = () => {
                         type="button"
                         aria-expanded={bukaDilewati}
                         onClick={() => setBukaDilewati((v) => !v)}
-                        className="w-full flex items-center gap-2 px-3.5 min-h-[48px] text-left text-[14px] text-text cursor-pointer"
+                        className="w-full flex items-center gap-2 px-3.5 min-h-[48px] text-left text-14 text-text cursor-pointer"
                       >
                         <span className="flex-1">{uraian.dilewati.length} baris dilewati</span>
                         <ChevronDown className={`w-4 h-4 text-text-2 transition-transform ${bukaDilewati ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -453,7 +447,7 @@ export const ImporCsvPage: React.FC = () => {
                       {bukaDilewati && (
                         <ul className="px-3.5 pb-3 space-y-1.5">
                           {uraian.dilewati.map((d) => (
-                            <li key={d.nomorBaris} className="text-[12px] text-text-2 break-words">
+                            <li key={d.nomorBaris} className="text-12 text-text-2 break-words">
                               <strong className="text-text">Baris {d.nomorBaris}:</strong> {d.alasan}
                               {d.keterangan ? ` (${d.keterangan})` : ""}
                             </li>
@@ -465,30 +459,28 @@ export const ImporCsvPage: React.FC = () => {
 
                   <label className="flex items-start gap-3 cursor-pointer min-h-[44px]">
                     <input type="checkbox" checked={simpanSbgProfil} onChange={(e) => setSimpanSbgProfil(e.target.checked)} className="mt-1 w-5 h-5 rounded border-border text-primary focus:ring-primary cursor-pointer shrink-0" />
-                    <span className="text-[13px] text-text">
+                    <span className="text-13 text-text">
                       Simpan pemetaan ini sebagai profil{penyedia.trim() ? ` «${penyedia.trim()}»` : ""}
-                      <span className="block text-[12px] text-text-2">Dipakai otomatis untuk berkas dengan judul kolom yang sama. Hanya di perangkat ini.</span>
+                      <span className="block text-12 text-text-2">Dipakai otomatis untuk berkas dengan judul kolom yang sama. Hanya di perangkat ini.</span>
                     </span>
                   </label>
 
                   {kelebihan && (
-                    <p role="alert" className="flex items-start gap-1.5 text-[13px] text-danger-text font-medium">
+                    <p role="alert" className="flex items-start gap-1.5 text-13 text-danger-text font-medium">
                       <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                       <span>Terlalu banyak untuk sekali impor ({masukan.length}; maksimal {BATAS_BARIS_IMPOR}). Ekspor per bulan lalu impor satu per satu.</span>
                     </p>
                   )}
-                  {tanpaArah > 0 && <p className="text-[12px] text-text-2">{tanpaArah} baris belum dipilih arahnya.</p>}
-                  {!penyedia.trim() && <p className="text-[12px] text-text-2">Isi nama bank atau e-wallet dulu.</p>}
+                  {tanpaArah > 0 && <p className="text-12 text-text-2">{tanpaArah} baris belum dipilih arahnya.</p>}
+                  {!penyedia.trim() && <p className="text-12 text-text-2">Isi nama bank atau e-wallet dulu.</p>}
 
-                  <button
-                    type="button"
+                  <Tombol ukuran="besar" penuh
                     onClick={impor}
                     disabled={!bisaImpor}
-                    className="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold cursor-pointer transition disabled:opacity-50"
                   >
                     {sibuk ? "Mengimpor..." : `Impor ${masukan.length} ke Perlu dicek`}
-                  </button>
-                </section>
+                  </Tombol>
+                </Kartu>
               )}
             </>
           )}

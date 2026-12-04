@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface Props {
   isOpen: boolean;
@@ -44,20 +45,16 @@ export const RenameSheet: React.FC<Props> = ({ isOpen, onClose, title, initialVa
       titleId="rename-title"
       footer={
         <div className="flex gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
-            type="button"
-            onClick={simpan}
-            className="flex-1 rounded-full bg-primary text-primary-fg text-[15px] font-semibold min-h-[48px] cursor-pointer"
+          </Tombol>
+          <Tombol ukuran="besar"
+            onClick={simpan} className="flex-1"
           >
             Simpan
-          </button>
+          </Tombol>
         </div>
       }
     >
@@ -74,7 +71,7 @@ export const RenameSheet: React.FC<Props> = ({ isOpen, onClose, title, initialVa
           maxLength={80}
           aria-label={title}
           {...ariaField("rename-input", error)}
-          className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-[15px] focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]"
+          className="w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-15 focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]"
         />
         <FieldError id="rename-input">{error}</FieldError>
       </div>

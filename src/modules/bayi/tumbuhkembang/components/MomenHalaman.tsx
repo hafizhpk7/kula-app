@@ -14,6 +14,7 @@ import type { DrafMomen } from "../../momen/foto/tokoLokal";
 import type { HasilSimpanFoto } from "../../hooks/useBayiState";
 import { bolehTambahFoto, PESAN_FOTO } from "../../momen/foto/batas";
 import { lupakanFoto, StatusFoto, useFotoPenuh, useIdFoto, useThumbnail } from "../../momen/foto/useFotoMomen";
+import { kelasKartu } from "../../../../components/common/Kartu";
 
 /** Foto di Momen (R3b, flag fotoMomen). */
 export interface KonfigFotoHalaman {
@@ -46,7 +47,7 @@ interface Props {
 }
 
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
 const FILTER: { nilai: FilterMomen; label: string }[] = [
   { nilai: "semua", label: "Semua" },
@@ -54,7 +55,7 @@ const FILTER: { nilai: FilterMomen; label: string }[] = [
 ];
 
 const LabelPertamaKali: React.FC = () => (
-  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-[12px] text-text">
+  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-12 text-text">
     <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
     Pertama kali
   </span>
@@ -145,14 +146,14 @@ export const MomenHalaman: React.FC<Props> = ({
       <PageHeader title="Momen" subtitle={profile.panggilan} />
 
       {keluarga && (
-        <p className="flex items-start gap-2 text-[13px] text-text-2 leading-relaxed">
+        <p className="flex items-start gap-2 text-13 text-text-2 leading-relaxed">
           <Users className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>Momen di sini dibagikan ke semua anggota keluarga. Setiap anggota bisa menambah; yang mengubah hanya penulisnya.</span>
         </p>
       )}
 
       {pesanFoto && (
-        <p role="status" className="flex items-start gap-2 rounded-control border border-border bg-surface-sunken p-3 text-[13px] text-text leading-relaxed">
+        <p role="status" className="flex items-start gap-2 rounded-control border border-border bg-surface-sunken p-3 text-13 text-text leading-relaxed">
           <CloudOff className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>{pesanFoto}</span>
         </p>
@@ -165,10 +166,10 @@ export const MomenHalaman: React.FC<Props> = ({
       {jumlah === 0 ? (
         <section className="bg-surface rounded-card border border-border p-5 text-center space-y-3" aria-labelledby="momen-kosong">
           <PemanduKura className="justify-center text-left">Setiap momen kecil layak diingat.</PemanduKura>
-          <p id="momen-kosong" className="text-[15px] text-text font-medium">
+          <p id="momen-kosong" className="text-15 text-text font-medium">
             Belum ada momen.
           </p>
-          <p className="text-[13px] text-text-2">Ketuk Tambah untuk mencatat momen pertama {profile.panggilan}. Kapan saja boleh.</p>
+          <p className="text-13 text-text-2">Ketuk Tambah untuk mencatat momen pertama {profile.panggilan}. Kapan saja boleh.</p>
         </section>
       ) : (
         <>
@@ -179,7 +180,7 @@ export const MomenHalaman: React.FC<Props> = ({
                 type="button"
                 aria-pressed={filter === f.nilai}
                 onClick={() => setFilter(f.nilai)}
-                className={`min-h-[44px] px-4 rounded-full border text-[14px] font-medium cursor-pointer transition ${
+                className={`min-h-[44px] px-4 rounded-full border text-14 font-medium cursor-pointer transition ${
                   filter === f.nilai ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
                 }`}
               >
@@ -190,7 +191,7 @@ export const MomenHalaman: React.FC<Props> = ({
 
           {kelompok.length === 0 ? (
             <section className="bg-surface rounded-card border border-border p-5 space-y-3">
-              <p className="text-[14px] text-text">Belum ada momen bertanda “pertama kali”.</p>
+              <p className="text-14 text-text">Belum ada momen bertanda “pertama kali”.</p>
               <button type="button" className={tombolSekunder} onClick={() => setFilter("semua")}>
                 Tampilkan semua momen
               </button>
@@ -198,7 +199,7 @@ export const MomenHalaman: React.FC<Props> = ({
           ) : (
             kelompok.map((k) => (
               <section key={k.kunci} aria-labelledby={`mo-${k.kunci}`} className="space-y-2">
-                <h2 id={`mo-${k.kunci}`} className="font-display text-[15px] text-text px-1">
+                <h2 id={`mo-${k.kunci}`} className="font-display text-15 text-text px-1">
                   {k.judul}
                 </h2>
                 <ul className="space-y-3">
@@ -210,18 +211,18 @@ export const MomenHalaman: React.FC<Props> = ({
                           type="button"
                           onClick={() => setDetailId(e.id)}
                           aria-label={`Buka momen ${e.judul}`}
-                          className="w-full text-left bg-surface rounded-card border border-border p-4 shadow-[var(--shadow-card)] hover:border-border-strong transition cursor-pointer min-h-[44px] flex gap-3"
+                          className={`${kelasKartu("rapat")} w-full text-left hover:border-border-strong transition cursor-pointer min-h-[44px] flex gap-3`}
                         >
                           {foto && e.fotoIds?.[0] && <ThumbKartu status={thumbs.get(e.fotoIds[0])} />}
                           <span className="block flex-1 min-w-0 space-y-1.5">
-                          <span className="block text-[12px] text-text-2">
+                          <span className="block text-12 text-text-2">
                             {formatIndonesianDate(e.tanggal, "d MMM yyyy")}
                             {nama && <> · {nama}</>}
                           </span>
-                          <span className="block text-[15px] font-semibold text-text break-words">{e.judul}</span>
+                          <span className="block text-15 font-semibold text-text break-words">{e.judul}</span>
                           {e.pertamaKali && <LabelPertamaKali />}
-                          {e.catatan && <span className="block text-[14px] text-text-2 leading-relaxed line-clamp-2 break-words">{e.catatan}</span>}
-                          {e.milestoneId && teksButir(e.milestoneId) && <span className="block text-[12px] text-text-2">Terkait milestone</span>}
+                          {e.catatan && <span className="block text-14 text-text-2 leading-relaxed line-clamp-2 break-words">{e.catatan}</span>}
+                          {e.milestoneId && teksButir(e.milestoneId) && <span className="block text-12 text-text-2">Terkait milestone</span>}
                           </span>
                         </button>
                       </li>
@@ -238,24 +239,24 @@ export const MomenHalaman: React.FC<Props> = ({
         {detail && (
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <p className="text-[13px] text-text-2">
+              <p className="text-13 text-text-2">
                 {formatIndonesianDate(detail.tanggal, "d MMMM yyyy")}
                 {penulis(detail) && <> · {penulis(detail)}</>}
               </p>
               {detail.pertamaKali && <LabelPertamaKali />}
             </div>
             {foto && detail.fotoIds?.[0] && <FotoDetail layanan={foto.layanan} babyId={profile.id} fotoId={detail.fotoIds[0]} judul={detail.judul} />}
-            {detail.catatan && <p className="text-[14px] text-text leading-relaxed whitespace-pre-wrap break-words">{detail.catatan}</p>}
+            {detail.catatan && <p className="text-14 text-text leading-relaxed whitespace-pre-wrap break-words">{detail.catatan}</p>}
             {detail.milestoneId && teksButir(detail.milestoneId) && (
-              <p className="text-[13px] text-text-2">Terkait milestone: {teksButir(detail.milestoneId)}</p>
+              <p className="text-13 text-text-2">Terkait milestone: {teksButir(detail.milestoneId)}</p>
             )}
 
             {konfirmHapus ? (
               <div role="alertdialog" aria-labelledby="momen-hapus" className="rounded-control border border-danger/30 bg-danger-tint p-4 space-y-3">
-                <p id="momen-hapus" className="text-[14px] font-semibold text-danger-text">
+                <p id="momen-hapus" className="text-14 font-semibold text-danger-text">
                   Hapus momen “{detail.judul}”?
                 </p>
-                <p className="text-[13px] text-danger-text">
+                <p className="text-13 text-danger-text">
                   Momen ini akan hilang dan tidak bisa dikembalikan{detail.fotoIds?.length ? ", termasuk fotonya" : ""}. Catatan milestone tidak ikut terhapus.
                   {keluarga && " Anggota keluarga lain juga tidak akan melihatnya lagi."}
                 </p>
@@ -265,7 +266,7 @@ export const MomenHalaman: React.FC<Props> = ({
                   </button>
                   <button
                     type="button"
-                    className="px-4 rounded-full bg-danger text-white text-[14px] font-semibold min-h-[44px] cursor-pointer"
+                    className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
                     onClick={() => {
                       onHapus(detail.id);
                       lupakanFoto(detail.fotoIds ?? []);
@@ -294,7 +295,7 @@ export const MomenHalaman: React.FC<Props> = ({
                 {bisaHapusMomen(detail, peran) && (
                   <button
                     type="button"
-                    className="px-4 rounded-full border border-danger/40 text-danger-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-danger-tint transition cursor-pointer"
+                    className="px-4 rounded-full border border-danger/40 text-danger-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-danger-tint transition cursor-pointer"
                     onClick={() => setKonfirmHapus(true)}
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -338,7 +339,7 @@ const FotoDetail: React.FC<{ layanan: LayananFotoMomen; babyId: string; fotoId: 
   if (status && typeof status === "object") return <img src={status.url} alt={`Foto momen ${judul}`} className="w-full max-h-[60vh] object-contain rounded-control bg-surface-sunken" />;
   if (status === "tidakAda")
     return (
-      <p className="flex items-center gap-2 text-[13px] text-text-2">
+      <p className="flex items-center gap-2 text-13 text-text-2">
         <ImageOff className="w-4 h-4" aria-hidden="true" />
         Foto ini tidak tersedia di perangkat ini.
       </p>
@@ -356,14 +357,14 @@ const DaftarDraf: React.FC<{ draf: DrafMomen[]; onKirimUlang: (id: string) => Pr
   const [mengirim, setMengirim] = useState<string | null>(null);
   return (
     <section aria-labelledby="momen-draf" className="bg-surface rounded-card border border-border p-4 space-y-3">
-      <h2 id="momen-draf" className="flex items-center gap-2 text-[14px] font-semibold text-text">
+      <h2 id="momen-draf" className="flex items-center gap-2 text-14 font-semibold text-text">
         <CloudOff className="w-4 h-4" aria-hidden="true" />
         {draf.length} momen belum tersimpan
       </h2>
       <ul className="space-y-2">
         {draf.map((d) => (
           <li key={d.id} className="space-y-2">
-            <p className="text-[14px] text-text break-words">{d.entri.judul}</p>
+            <p className="text-14 text-text break-words">{d.entri.judul}</p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"

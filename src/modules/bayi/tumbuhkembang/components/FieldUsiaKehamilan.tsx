@@ -14,7 +14,7 @@ export const FieldUsiaKehamilan: React.FC<Props> = ({ value, onChange, error }) 
   const id = useId();
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="text-[13px] font-medium text-text">
+      <label htmlFor={id} className="text-13 font-medium text-text">
         Lahir di usia kehamilan (minggu), opsional
       </label>
       <input
@@ -27,10 +27,10 @@ export const FieldUsiaKehamilan: React.FC<Props> = ({ value, onChange, error }) 
         placeholder={`Contoh: 34 (isi ${USIA_KEHAMILAN_MIN} sampai ${USIA_KEHAMILAN_MAX})`}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${errId(id)} ${id}-bantu` : `${id}-bantu`}
-        className="w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+        className="w-full px-3 py-2 text-16 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
       />
       <FieldError id={id}>{error}</FieldError>
-      <p id={`${id}-bantu`} className="text-[12px] text-text-2">
+      <p id={`${id}-bantu`} className="text-12 text-text-2">
         Dipakai untuk menghitung umur koreksi pada bayi yang lahir sebelum cukup bulan, khusus untuk pemantauan perkembangan.
         Jadwal imunisasi tetap memakai umur sebenarnya. Kosongkan bila lahir cukup bulan atau tidak tahu.
       </p>

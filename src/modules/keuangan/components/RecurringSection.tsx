@@ -6,6 +6,7 @@ import { useFinance } from "../state/FinanceContext";
 import { RecurringRule } from "../types";
 import { getAllCategories, resolveCategoryName } from "../utils/categories";
 import { RecurringRuleModal } from "./RecurringRuleModal";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 export const RecurringSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { config, recurringRules, upsertRecurringRule, deleteRecurringRule } = useFinance();
@@ -29,12 +30,12 @@ export const RecurringSection: React.FC<{ embedded?: boolean }> = ({ embedded = 
   };
 
   return (
-    <div className={embedded ? "space-y-4" : "bg-surface rounded-card border border-border p-5 space-y-4 shadow-[var(--shadow-card)]"}>
+    <div className={embedded ? "space-y-4" : `${kelasKartu()} space-y-4`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {!embedded && (
           <div>
-            <h2 className="text-[16px] font-display text-text">Transaksi Berulang (Recurring)</h2>
-            <p className="text-[12px] text-text-2">
+            <h2 className="text-16 font-display text-text">Transaksi Berulang (Recurring)</h2>
+            <p className="text-12 text-text-2">
               Otomatiskan pencatatan pemasukan atau pengeluaran rutin secara periodik.
             </p>
           </div>
@@ -46,7 +47,7 @@ export const RecurringSection: React.FC<{ embedded?: boolean }> = ({ embedded = 
             setEditingRule(null);
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-control bg-primary hover:bg-primary-hover text-primary-fg text-[13px] font-medium transition cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
+          className="px-4 py-2 rounded-control bg-primary hover:bg-primary-hover text-primary-fg text-13 font-medium transition cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah aturan</span>
@@ -55,7 +56,7 @@ export const RecurringSection: React.FC<{ embedded?: boolean }> = ({ embedded = 
 
       <div className="divide-y divide-border pt-2">
         {recurringRules.length === 0 ? (
-          <div className="py-8 text-center text-text-2 text-[13px]">
+          <div className="py-8 text-center text-text-2 text-13">
             Belum ada aturan transaksi berulang.
           </div>
         ) : (
@@ -72,28 +73,28 @@ export const RecurringSection: React.FC<{ embedded?: boolean }> = ({ embedded = 
                   </div>
                   <div className="min-w-0 space-y-1 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[14px] font-medium text-text">
+                      <span className="text-14 font-medium text-text">
                         {rule.name || resolveCategoryName(config, rule.categoryId)}
                       </span>
-                      <span className={`text-[12px] font-medium px-2 py-0.5 rounded-full ${
+                      <span className={`text-12 font-medium px-2 py-0.5 rounded-full ${
                         rule.type === "income" ? "bg-primary-tint text-primary-text" : "bg-danger-tint text-danger-text"
                       }`}>
                         {rule.type === "income" ? "Pemasukan" : "Pengeluaran"}
                       </span>
                       {rule.catatOtomatis === false && (
-                        <span className="text-[12px] font-medium px-2 py-0.5 rounded-full bg-warning-tint text-warning-text border border-warning/30">
+                        <span className="text-12 font-medium px-2 py-0.5 rounded-full bg-warning-tint text-warning-text border border-warning/30">
                           Tagihan
                         </span>
                       )}
                       {needsInspection && (
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium px-2 py-0.5 rounded-full bg-danger-tint text-danger-text border border-danger/20">
+                        <span className="inline-flex items-center gap-1 text-12 font-medium px-2 py-0.5 rounded-full bg-danger-tint text-danger-text border border-danger/20">
                           <AlertCircle className="w-3 h-3" />
                           <span>Perlu diperiksa</span>
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 text-[12px] text-text-2 flex-wrap">
+                    <div className="flex items-center gap-3 text-12 text-text-2 flex-wrap">
                       <span className="font-semibold text-text">{formatRupiah(rule.amount)}</span>
                       <span>•</span>
                       <span>{resolveCategoryName(config, rule.categoryId)}</span>

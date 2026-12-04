@@ -23,9 +23,9 @@ interface Props {
 }
 
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 /** Halaman Milestone (SKEMA-REVISI 2.4): banner KPSP saat jatuh tempo, milestone per domain, riwayat KPSP terlipat. */
 export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateProfile, onBukaProfil, kpspBulan, onBukaKpsp, sekarang }) => {
@@ -75,10 +75,10 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
 
       {jatuhTempo !== null && (
         <section className="rounded-card border border-mod-bayi bg-mod-bayi-tint p-5 space-y-3" aria-labelledby="ms-kpsp-banner">
-          <h2 id="ms-kpsp-banner" className="font-display text-[16px] text-text">
+          <h2 id="ms-kpsp-banner" className="font-display text-16 text-text">
             KPSP umur {jatuhTempo} bulan sudah bisa diisi
           </h2>
-          <p className="text-[14px] text-text-2 leading-relaxed">
+          <p className="text-14 text-text-2 leading-relaxed">
             Kuesioner 10 butir tentang kemampuan sesuai umur. Ini panduan untuk Anda, bukan skrining resmi; skrining resmi dilakukan tenaga kesehatan.
           </p>
           <button type="button" className={tombolUtama} onClick={() => onBukaKpsp(jatuhTempo)}>
@@ -88,26 +88,26 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
       )}
 
       {pilihan.status === "terlaluMuda" && (
-        <p className="text-[14px] text-text-2 leading-relaxed">
+        <p className="text-14 text-text-2 leading-relaxed">
           Formulir KPSP mulai dari umur {ATURAN.sasaranUmurBulan.min} bulan. Daftar di bawah menampilkan tahap pertama sebagai gambaran.
         </p>
       )}
       {pilihan.status === "diLuarSasaran" && (
-        <p className="text-[14px] text-text-2 leading-relaxed">
+        <p className="text-14 text-text-2 leading-relaxed">
           KPSP dirancang untuk umur {ATURAN.sasaranUmurBulan.min} sampai {ATURAN.sasaranUmurBulan.max} bulan. Untuk umur di atas itu, tanyakan ke tenaga kesehatan.
         </p>
       )}
       {pilihan.status === "tanggalLahirTidakValid" && (
-        <p className="text-[14px] text-text-2 leading-relaxed">Tanggal lahir belum valid, jadi umur belum bisa dihitung. Periksa di profil anak.</p>
+        <p className="text-14 text-text-2 leading-relaxed">Tanggal lahir belum valid, jadi umur belum bisa dihitung. Periksa di profil anak.</p>
       )}
       {pilihan.status === "ok" && untukPerkembangan?.dikoreksi && (
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Umur dikoreksi karena lahir pada usia kehamilan {profile.usiaKehamilanMinggu} minggu. Koreksi hanya untuk memantau perkembangan, bukan untuk jadwal imunisasi.
         </p>
       )}
       {perluSaranKoreksi && (
         <div className="rounded-control border border-border p-3 space-y-2">
-          <p className="text-[13px] text-text-2 leading-relaxed">
+          <p className="text-13 text-text-2 leading-relaxed">
             Lahir sebelum cukup bulan? Isi usia kehamilan di profil anak supaya umur untuk memantau perkembangan dikoreksi.
           </p>
           {!readOnly && (
@@ -121,7 +121,7 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
       <PanelMilestone profile={profile} readOnly={readOnly} onUpdateProfile={onUpdateProfile} pilihan={pilihan} tawarkanMomen />
 
       <details className="bg-surface rounded-card border border-border px-5 shadow-[var(--shadow-card)]">
-        <summary className="min-h-[52px] flex items-center font-display text-[16px] text-text cursor-pointer">Skrining KPSP dan riwayat ({jumlahRiwayat})</summary>
+        <summary className="min-h-[52px] flex items-center font-display text-16 text-text cursor-pointer">Skrining KPSP dan riwayat ({jumlahRiwayat})</summary>
         <div className="space-y-4 pb-5">
           <div className="space-y-2">
             <button
@@ -132,11 +132,11 @@ export const MilestoneHalaman: React.FC<Props> = ({ profile, readOnly, onUpdateP
             >
               {pilihan.status === "ok" ? `Mulai KPSP umur ${pilihan.formulirBulan} bulan` : "Mulai KPSP"}
             </button>
-            <p className="text-[13px] text-text-2 leading-relaxed">
+            <p className="text-13 text-text-2 leading-relaxed">
               Jadwal rutin yang disarankan: umur {ATURAN.jadwalRutinBulan.nilai.join(", ")} bulan.
               {rutinBerikutnya !== null && <> Berikutnya umur {rutinBerikutnya} bulan.</>} Tenaga kesehatan yang menentukan jadwal ulang.
             </p>
-            <Link to="/bayi/kunjungan" className="flex items-center justify-between gap-3 min-h-[44px] text-[14px] text-text hover:text-primary-text">
+            <Link to="/bayi/kunjungan" className="flex items-center justify-between gap-3 min-h-[44px] text-14 text-text hover:text-primary-text">
               <span>Lihat di Kunjungan</span>
               <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
             </Link>

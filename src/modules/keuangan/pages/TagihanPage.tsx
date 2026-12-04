@@ -9,6 +9,8 @@ import { EmptyState } from "../../../components/common/EmptyState";
 import { useFinance } from "../state/FinanceContext";
 import { StatusTagihan, TagihanItem } from "../utils/tagihan";
 import { TagihanStatus } from "../components/TagihanStatus";
+import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 const KELOMPOK: { status: StatusTagihan; judul: string }[] = [
   { status: "terlewat", judul: "Terlewat" },
@@ -54,7 +56,7 @@ export const TagihanPage: React.FC = () => {
           action={
             <Link
               to="/keuangan-keluarga/pengaturan"
-              className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-[14px] font-medium inline-flex items-center hover:bg-surface-sunken transition"
+              className="px-5 min-h-[44px] rounded-full border border-border-strong text-text text-14 font-medium inline-flex items-center hover:bg-surface-sunken transition"
             >
               Atur transaksi berulang
             </Link>
@@ -63,7 +65,7 @@ export const TagihanPage: React.FC = () => {
       ) : (
         <>
           {!bolehUbahTagihan && (
-            <p role="note" className="text-[13px] text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
+            <p role="note" className="text-13 text-text-2 bg-surface-sunken border border-border rounded-control px-3.5 py-2.5">
               Hanya admin keluarga yang bisa menandai tagihan dibayar. Anda bisa melihatnya di sini.
             </p>
           )}
@@ -73,35 +75,33 @@ export const TagihanPage: React.FC = () => {
             if (item.length === 0) return null;
             return (
               <section key={status} aria-labelledby={`tagihan-${status}`} className="space-y-2">
-                <h2 id={`tagihan-${status}`} className="text-[13px] font-semibold text-text-2 uppercase tracking-wider">
+                <h2 id={`tagihan-${status}`} className="text-13 font-semibold text-text-2 uppercase tracking-wider">
                   {judul}
                 </h2>
                 <ul className="space-y-2">
                   {item.map((t) => (
-                    <li key={t.id} className="bg-surface rounded-card border border-border p-4 space-y-3 shadow-[var(--shadow-card)]">
+                    <Kartu as="li" varian="rapat" jarakIsi="3" key={t.id}>
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 space-y-1">
-                          <p className="text-[14px] font-medium text-text break-words">{t.nama}</p>
-                          <p className="text-[12px] text-text-2">{formatIndonesianDate(t.tanggal, "EEEE, d MMM yyyy")}</p>
+                          <p className="text-14 font-medium text-text break-words">{t.nama}</p>
+                          <p className="text-12 text-text-2">{formatIndonesianDate(t.tanggal, "EEEE, d MMM yyyy")}</p>
                         </div>
-                        <span className="text-[14px] font-bold font-tabular text-text shrink-0">{formatRupiah(t.jumlah)}</span>
+                        <span className="text-14 font-bold font-tabular text-text shrink-0">{formatRupiah(t.jumlah)}</span>
                       </div>
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <TagihanStatus status={t.status} hariKe={t.hariKe} />
                         {bolehUbahTagihan && (
-                          <button
-                            type="button"
+                          <Tombol
                             aria-label={`Sudah dibayar: ${t.nama}, ${formatIndonesianDate(t.tanggal)}`}
                             onClick={() => bayar(t)}
                             disabled={sibuk !== null}
-                            className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[14px] font-semibold cursor-pointer transition inline-flex items-center gap-1.5 disabled:opacity-50"
                           >
                             <Check className="w-4 h-4" aria-hidden="true" />
                             <span>Sudah dibayar</span>
-                          </button>
+                          </Tombol>
                         )}
                       </div>
-                    </li>
+                    </Kartu>
                   ))}
                 </ul>
               </section>

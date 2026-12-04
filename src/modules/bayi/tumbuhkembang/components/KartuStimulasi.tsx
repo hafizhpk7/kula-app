@@ -25,6 +25,7 @@ import {
 } from "../logic/stimulasi";
 import { AKTIVITAS_STIMULASI, aktivitasDenganId, catatanKeselamatanUntukUmur } from "../stimulasiKonten";
 import { CatatanKeselamatanKartu } from "./CatatanKeselamatanKartu";
+import { Kartu } from "../../../../components/common/Kartu";
 
 const UMUR_MAKS_KONTEN = Math.max(...AKTIVITAS_STIMULASI.map((a) => a.umurMaxBulan));
 
@@ -39,11 +40,10 @@ interface Props {
   penyimpanan?: Storage | null;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 function penyimpananDefault(): Storage | null {
   try {
@@ -112,12 +112,12 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
 
   return (
     <>
-    <section className={`${kartu} space-y-4`} aria-labelledby="tk-stimulasi">
+    <Kartu jarakIsi="4" aria-labelledby="tk-stimulasi">
       <div className="space-y-1">
-        <h2 id="tk-stimulasi" className="font-display text-[16px] text-text">
+        <h2 id="tk-stimulasi" className="font-display text-16 text-text">
           Coba ini hari ini
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Satu ide bermain untuk {profile.panggilan}, sesuai umurnya. Aktivitas tetap sama sepanjang hari. Ini ajakan bermain, bukan terapi dan bukan penilaian.
         </p>
       </div>
@@ -126,14 +126,14 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
         <div className="space-y-3">
           <PemanduKura>Cukup yang terasa menyenangkan. Tidak perlu sempurna.</PemanduKura>
           <div className="space-y-1">
-            <h3 className="text-[15px] font-semibold text-text">{aktivitas.judul}</h3>
-            <p className="text-[12px] text-text-2">Untuk umur {aktivitas.umurMinBulan} sampai {aktivitas.umurMaxBulan} bulan</p>
+            <h3 className="text-15 font-semibold text-text">{aktivitas.judul}</h3>
+            <p className="text-12 text-text-2">Untuk umur {aktivitas.umurMinBulan} sampai {aktivitas.umurMaxBulan} bulan</p>
           </div>
 
           {FEATURES.animasiTumbuh && PETA_AKTIVITAS[aktivitas.id] ? (
             <div className="space-y-1.5">
               <AnimasiTumbuhLazy pose={PETA_AKTIVITAS[aktivitas.id]} cadangan={<IlustrasiAktivitas aktivitasId={aktivitas.id} />} />
-              <p className="text-[12px] text-text-2 leading-relaxed">
+              <p className="text-12 text-text-2 leading-relaxed">
                 Ilustrasi pendamping; ikuti langkah di bawah.
                 {CATATAN_PETA[aktivitas.id] ? ` ${CATATAN_PETA[aktivitas.id]}` : ""}
               </p>
@@ -142,45 +142,45 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
             <IlustrasiAktivitas aktivitasId={aktivitas.id} />
           )}
 
-          <ol className="list-decimal pl-5 space-y-1.5 text-[14px] text-text leading-relaxed">
+          <ol className="list-decimal pl-5 space-y-1.5 text-14 text-text leading-relaxed">
             {aktivitas.langkah.map((l) => (
               <li key={l}>{l}</li>
             ))}
           </ol>
 
           {aktivitas.bahan.length > 0 && (
-            <p className="text-[13px] text-text-2">
+            <p className="text-13 text-text-2">
               <span className="font-semibold text-text">Bahan: </span>
               {aktivitas.bahan.join("; ")}.
             </p>
           )}
 
           <div role="group" aria-label="Keselamatan" className="rounded-control border border-border-strong bg-surface-sunken p-3 space-y-1.5">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-text">
+            <p className="flex items-center gap-2 text-13 font-semibold text-text">
               <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
               Keselamatan
             </p>
-            <ul className="list-disc pl-5 space-y-1 text-[13px] text-text leading-relaxed">
+            <ul className="list-disc pl-5 space-y-1 text-13 text-text leading-relaxed">
               {aktivitas.keselamatan.map((k) => (
                 <li key={k}>{k}</li>
               ))}
             </ul>
             {aktivitas.keselamatanDariSumber === "umum" && (
-              <p className="text-[12px] text-text-2">
+              <p className="text-12 text-text-2">
                 Sumber tidak menulis peringatan khusus untuk aktivitas ini; ini pesan keselamatan umum dari{" "}
                 {(aktivitas.keselamatanSumber ?? []).map((s) => `${s.dokumen} hlm ${s.halamanPdf}`).join(" dan ")}. Dampingi bayi sepanjang bermain.
               </p>
             )}
           </div>
 
-          <p className="text-[12px] text-text-2">
+          <p className="text-12 text-text-2">
             Sumber: {aktivitas.sumber}, hlm PDF {aktivitas.halamanPdf.join("-")}.
           </p>
 
           {/* Sudah dicoba */}
           {dicoba ? (
             <div className="space-y-2" aria-live="polite">
-              <p className="text-[14px] text-text">
+              <p className="text-14 text-text">
                 Sudah dicoba hari ini{dicoba.reaksi ? `. Reaksi: ${LABEL_REAKSI[dicoba.reaksi].toLowerCase()}.` : "."}
               </p>
               {bisaUbahCatatan(dicoba, peran) && (
@@ -191,7 +191,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
                       type="button"
                       aria-pressed={dicoba.reaksi === r}
                       onClick={() => catat(r)}
-                      className={`min-h-[44px] px-2 rounded-control border text-[13px] font-medium cursor-pointer transition ${
+                      className={`min-h-[44px] px-2 rounded-control border text-13 font-medium cursor-pointer transition ${
                         dicoba.reaksi === r ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
                       }`}
                     >
@@ -208,7 +208,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
             </div>
           ) : pilihReaksi ? (
             <div className="space-y-2">
-              <p id="tk-reaksi" className="text-[14px] font-medium text-text">
+              <p id="tk-reaksi" className="text-14 font-medium text-text">
                 Bagaimana reaksi {profile.panggilan}?
               </p>
               <div role="group" aria-labelledby="tk-reaksi" className="grid grid-cols-3 gap-2">
@@ -218,7 +218,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
                   </button>
                 ))}
               </div>
-              <button type="button" className="text-[13px] text-text-2 underline min-h-[44px] cursor-pointer" onClick={() => setPilihReaksi(false)}>
+              <button type="button" className="text-13 text-text-2 underline min-h-[44px] cursor-pointer" onClick={() => setPilihReaksi(false)}>
                 Batal
               </button>
             </div>
@@ -249,10 +249,10 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
 
           {konfirmSembunyi && (
             <div ref={dialogSembunyi} role="alertdialog" aria-labelledby="tk-sembunyi" className="rounded-control border border-border-strong bg-surface-sunken p-4 space-y-3">
-              <p id="tk-sembunyi" className="text-[14px] font-semibold text-text">
+              <p id="tk-sembunyi" className="text-14 font-semibold text-text">
                 Sembunyikan aktivitas “{aktivitas.judul}”?
               </p>
-              <p className="text-[13px] text-text-2">
+              <p className="text-13 text-text-2">
                 Aktivitas ini tidak akan muncul lagi di kartu harian. Anda bisa menampilkannya lagi dari daftar “Aktivitas yang disembunyikan”.
               </p>
               <div className="flex items-center gap-2 flex-wrap">
@@ -271,14 +271,14 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
           {semuaDisembunyikan ? (
             <>
               <PemanduKura>Tidak apa-apa, Anda yang memilih.</PemanduKura>
-              <p className="text-[14px] text-text font-medium">Semua aktivitas untuk umur ini disembunyikan.</p>
-              <p className="text-[13px] text-text-2">Tampilkan lagi salah satunya dari daftar di bawah untuk melihat kartu hari ini.</p>
+              <p className="text-14 text-text font-medium">Semua aktivitas untuk umur ini disembunyikan.</p>
+              <p className="text-13 text-text-2">Tampilkan lagi salah satunya dari daftar di bawah untuk melihat kartu hari ini.</p>
             </>
           ) : (
             <>
               <PemanduKura>Tidak ada yang perlu dikejar.</PemanduKura>
-              <p className="text-[14px] text-text font-medium">Aktivitas untuk umur ini belum tersedia.</p>
-              <p className="text-[13px] text-text-2">
+              <p className="text-14 text-text font-medium">Aktivitas untuk umur ini belum tersedia.</p>
+              <p className="text-13 text-text-2">
                 Saat ini ada {AKTIVITAS_STIMULASI.length} aktivitas untuk umur 0 sampai {UMUR_MAKS_KONTEN} bulan. Untuk umur lain, tanyakan ide bermain ke tenaga kesehatan.
               </p>
             </>
@@ -288,13 +288,13 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
 
       {daftarSembunyi.length > 0 && (
         <details className="rounded-control border border-border p-3">
-          <summary className="text-[14px] font-medium text-text cursor-pointer min-h-[44px] flex items-center">Aktivitas yang disembunyikan ({daftarSembunyi.length})</summary>
+          <summary className="text-14 font-medium text-text cursor-pointer min-h-[44px] flex items-center">Aktivitas yang disembunyikan ({daftarSembunyi.length})</summary>
           <ul className="divide-y divide-border mt-1">
             {daftarSembunyi.map((c) => {
               const a = aktivitasDenganId(c.aktivitasId)!;
               return (
                 <li key={c.id} className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[13px] text-text min-w-0 break-words">{a.judul}</span>
+                  <span className="text-13 text-text min-w-0 break-words">{a.judul}</span>
                   {bisaHapusCatatan(c, peran) && (
                     <button type="button" aria-label={`Tampilkan lagi ${a.judul}`} className={tombolSekunder} onClick={() => onHapus(c.id)}>
                       <Eye className="w-4 h-4" aria-hidden="true" />
@@ -307,7 +307,7 @@ export const KartuStimulasi: React.FC<Props> = ({ profile, peran, onSimpan, onHa
           </ul>
         </details>
       )}
-    </section>
+    </Kartu>
     {catatanKeselamatan.map((c) => (
       <CatatanKeselamatanKartu key={c.id} catatan={c} />
     ))}

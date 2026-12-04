@@ -11,7 +11,7 @@ interface Props {
 }
 
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 const IKON_HASIL: Record<KpspHasil, React.ReactNode> = {
   sesuai: <Check className="w-4 h-4" aria-hidden="true" />,
@@ -33,16 +33,16 @@ export const RiwayatKpsp: React.FC<Props> = ({ profile, readOnly, onUpdateProfil
   return (
     <div className="space-y-3">
       {riwayat.length === 0 ? (
-        <p className="text-[14px] text-text-2">Belum ada hasil KPSP yang disimpan.</p>
+        <p className="text-14 text-text-2">Belum ada hasil KPSP yang disimpan.</p>
       ) : (
         <ul className="divide-y divide-border">
           {riwayat.map((r) => (
             <li key={r.id} className="py-2.5 flex items-center justify-between gap-3">
               <div className="min-w-0 space-y-1">
-                <p className="text-[14px] text-text">
+                <p className="text-14 text-text">
                   KPSP umur {r.umurFormulirBulan} bulan · {tgl(r.tanggal)}
                 </p>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-[12px] text-text">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-12 text-text">
                   {IKON_HASIL[r.hasil]}
                   {labelHasil(r.hasil).judul}
                 </span>
@@ -63,17 +63,17 @@ export const RiwayatKpsp: React.FC<Props> = ({ profile, readOnly, onUpdateProfil
       )}
       {hapusTarget && (
         <div role="alertdialog" aria-labelledby="tk-hapus-judul" className="rounded-control border border-danger/30 bg-danger-tint p-4 space-y-3">
-          <p id="tk-hapus-judul" className="text-[14px] font-semibold text-danger-text">
+          <p id="tk-hapus-judul" className="text-14 font-semibold text-danger-text">
             Hapus hasil KPSP umur {hapusTarget.umurFormulirBulan} bulan?
           </p>
-          <p className="text-[13px] text-danger-text">Hasil tanggal {tgl(hapusTarget.tanggal)} akan hilang dan tidak bisa dikembalikan.</p>
+          <p className="text-13 text-danger-text">Hasil tanggal {tgl(hapusTarget.tanggal)} akan hilang dan tidak bisa dikembalikan.</p>
           <div className="flex items-center gap-2 flex-wrap">
             <button type="button" className={tombolSekunder} onClick={() => setHapusId(null)}>
               Batal
             </button>
             <button
               type="button"
-              className="px-4 rounded-full bg-danger text-white text-[14px] font-semibold min-h-[44px] cursor-pointer"
+              className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
               onClick={() => {
                 onUpdateProfile({ ...profile, kpsp: (profile.kpsp ?? []).filter((x) => x.id !== hapusTarget.id) });
                 setHapusId(null);

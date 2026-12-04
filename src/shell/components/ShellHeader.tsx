@@ -44,7 +44,7 @@ export const ShellHeader: React.FC = () => {
         <div className="flex items-center gap-2.5 shrink-0">
           {/* Quiet Sync Status Chip */}
           {user && (
-            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-text-2 px-2 py-1 rounded-chip bg-surface-sunken/60 border border-border" title="Status sinkronisasi">
+            <div className="hidden sm:flex items-center gap-1.5 text-12 text-text-2 px-2 py-1 rounded-chip bg-surface-sunken/60 border border-border" title="Status sinkronisasi">
               <span
                 className={`w-2 h-2 rounded-full ${
                   cloudSyncStatus === "synced"
@@ -75,7 +75,7 @@ export const ShellHeader: React.FC = () => {
                   setIsAvatarMenuOpen((prev) => !prev);
                 }
               }}
-              className="w-11 h-11 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-[15px] font-medium overflow-hidden transition cursor-pointer hover:opacity-90 border border-border"
+              className="w-11 h-11 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-15 font-medium overflow-hidden transition cursor-pointer hover:opacity-90 border border-border"
               aria-label="Menu akun"
               aria-expanded={isAvatarMenuOpen}
             >
@@ -96,10 +96,10 @@ export const ShellHeader: React.FC = () => {
                 style={{ boxShadow: "var(--shadow-popover)" }}
               >
                 <div className="px-3.5 py-2">
-                  <p className="text-[13px] font-medium text-text truncate">
+                  <p className="text-13 font-medium text-text truncate">
                     {accountName}
                   </p>
-                  <p className="text-[12px] text-text-2 truncate">{subLineText}</p>
+                  <p className="text-12 text-text-2 truncate">{subLineText}</p>
                 </div>
                 <div className="py-1">
                   <button
@@ -108,7 +108,7 @@ export const ShellHeader: React.FC = () => {
                       setIsAvatarMenuOpen(false);
                       navigate("/pengaturan");
                     }}
-                    className="w-full text-left px-3.5 py-2 text-[13px] text-text hover:bg-surface-sunken flex items-center gap-2 cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-13 text-text hover:bg-surface-sunken flex items-center gap-2 cursor-pointer"
                   >
                     <Settings className="w-4 h-4 text-text-2" />
                     <span>Pengaturan & akun</span>
@@ -121,7 +121,7 @@ export const ShellHeader: React.FC = () => {
                         await signOut();
                       } catch (e) {}
                     }}
-                    className="w-full text-left px-3.5 py-2 text-[13px] text-danger-text hover:bg-danger-tint flex items-center gap-2 cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-13 text-danger-text hover:bg-danger-tint flex items-center gap-2 cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Keluar</span>

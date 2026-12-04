@@ -11,9 +11,10 @@ import { Relation, RELATIONS, RELATION_LABELS } from "../types";
 import { belum, pesanPengguna } from "../../../utils/pesanError";
 import { resolveDefaultDisplayName, validateFamilyName, validateDisplayName } from "../utils";
 import * as familyService from "../service/family";
+import { Tombol } from "../../../components/common/Tombol";
 
 const field =
-  "w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-[15px] focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]";
+  "w-full px-3.5 py-2.5 bg-surface-sunken border border-border rounded-control text-15 focus:outline-hidden focus:ring-2 focus:ring-primary min-h-[48px]";
 
 /** Form "Buat keluarga" (logika dipindah apa adanya dari FamilyPage, hanya dibungkus BottomSheet). */
 export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
@@ -99,20 +100,19 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
       title="Buat keluarga"
       titleId="buat-keluarga-title"
       footer={
-        <button
+        <Tombol ukuran="besar" penuh
           type="submit"
           form="create-family-form"
           disabled={creating || !createName.trim() || !createRelation || !createDisplayName.trim()}
-          className="w-full rounded-full bg-primary text-primary-fg font-semibold text-[15px] hover:bg-primary-hover disabled:opacity-50 transition min-h-[48px] cursor-pointer"
         >
           {creating ? "Membuat..." : "Buat keluarga"}
-        </button>
+        </Tombol>
       }
     >
       <form id="create-family-form" onSubmit={handleCreateFamily} className="space-y-4">
-        <p className="text-[13px] text-text-2">Kelola catatan dan keuangan bersama pasangan atau wali.</p>
+        <p className="text-13 text-text-2">Kelola catatan dan keuangan bersama pasangan atau wali.</p>
         <div className="space-y-1.5">
-          <label htmlFor="create-family-name" className="block text-[13px] font-semibold text-text">
+          <label htmlFor="create-family-name" className="block text-13 font-semibold text-text">
             Nama Keluarga
           </label>
           <input
@@ -133,7 +133,7 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="create-family-relation" className="block text-[13px] font-semibold text-text">
+          <label htmlFor="create-family-relation" className="block text-13 font-semibold text-text">
             Hubungan Anda dalam keluarga
           </label>
           <select
@@ -160,7 +160,7 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="create-family-display-name" className="block text-[13px] font-semibold text-text">
+          <label htmlFor="create-family-display-name" className="block text-13 font-semibold text-text">
             Nama Tampilan
           </label>
           <input
@@ -188,7 +188,7 @@ export const CreateFamilySheet: React.FC<{ isOpen: boolean; onClose: () => void 
               onChange={(e) => setMigrateDataChecked(e.target.checked)}
               className="mt-0.5 rounded text-primary focus:ring-primary h-4 w-4"
             />
-            <span className="text-[13px] text-text-2 leading-relaxed">Pindahkan data keuangan pribadi saya ke keluarga</span>
+            <span className="text-13 text-text-2 leading-relaxed">Pindahkan data keuangan pribadi saya ke keluarga</span>
           </label>
         )}
       </form>

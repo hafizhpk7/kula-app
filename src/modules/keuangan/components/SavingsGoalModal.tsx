@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SavingsGoal } from "../types";
 import { formatRupiahInput, parseRupiahInput } from "../utils/currency";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian } from "../../../components/common/Field";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
 import { Lipat } from "../../../components/common/Lipat";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface SavingsGoalModalProps {
   isOpen: boolean;
@@ -75,11 +76,6 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
     }
   };
 
-  const inp = (err?: string) =>
-    `w-full px-3 py-2 text-[15px] rounded-control border bg-surface text-text min-h-[44px] ${
-      err ? "border-danger" : "border-border hover:border-border-strong"
-    }`;
-
   return (
     <BottomSheet
       isOpen={isOpen}
@@ -88,31 +84,24 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
       titleId="goal-title"
       footer={
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Tombol nada="sekunder" ukuran="besar"
             onClick={onClose}
-            className="px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer"
           >
             Batal
-          </button>
-          <button
+          </Tombol>
+          <Tombol ukuran="besar"
             type="submit"
             form="goal-form"
-            disabled={submitting}
-            className="flex-1 rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold min-h-[48px] transition cursor-pointer disabled:opacity-50"
+            disabled={submitting} className="flex-1"
           >
             Simpan
-          </button>
+          </Tombol>
         </div>
       }
     >
       <form id="goal-form" onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1">
-          <label htmlFor="goal-name" className="text-[13px] font-medium text-text">
-            Nama Target
-          </label>
-          <input
-            id="goal-name"
+        <Field id="goal-name" label="Nama Target" galat={errors.name}>
+          <Isian
             ref={nameInputRef}
             type="text"
             maxLength={100}
@@ -122,20 +111,13 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
               setErrors((prev) => ({ ...prev, name: undefined }));
             }}
             placeholder="Contoh: Dana Darurat, Pendidikan Anak"
-            {...ariaField("goal-name", errors.name)}
-            className={inp(errors.name)}
           />
-          <FieldError id="goal-name">{errors.name}</FieldError>
-        </div>
+        </Field>
 
-        <div className="space-y-1">
-          <label htmlFor="goal-target" className="text-[13px] font-medium text-text">
-            Target Nominal (Rp)
-          </label>
+        <Field id="goal-target" label="Target Nominal (Rp)" galat={errors.targetAmount}>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] font-medium text-text-2">Rp</span>
-            <input
-              id="goal-target"
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-14 font-medium text-text-2">Rp</span>
+            <Isian
               type="text"
               inputMode="numeric"
               value={targetStr}
@@ -145,12 +127,10 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
                 setErrors((prev) => ({ ...prev, targetAmount: undefined }));
               }}
               placeholder="Contoh: 50.000"
-              {...ariaField("goal-target", errors.targetAmount)}
-              className={`${inp(errors.targetAmount)} pl-10`}
+              className="pl-10"
             />
           </div>
-          <FieldError id="goal-target">{errors.targetAmount}</FieldError>
-        </div>
+        </Field>
 
         <Lipat
           title="Detail lain"
@@ -158,23 +138,16 @@ export const SavingsGoalModal: React.FC<SavingsGoalModalProps> = ({
           defaultOpen={Boolean(deadline || errors.deadline)}
           forceOpen={Boolean(errors.deadline)}
         >
-          <div className="space-y-1">
-            <label htmlFor="goal-deadline" className="text-[13px] font-medium text-text">
-              Tenggat Waktu (Opsional)
-            </label>
-            <input
-              id="goal-deadline"
+          <Field id="goal-deadline" label="Tenggat Waktu (Opsional)" galat={errors.deadline}>
+            <Isian
               type="date"
               value={deadline}
               onChange={(e) => {
                 setDeadline(e.target.value);
                 setErrors((prev) => ({ ...prev, deadline: undefined }));
               }}
-              {...ariaField("goal-deadline", errors.deadline)}
-              className={inp(errors.deadline)}
             />
-            <FieldError id="goal-deadline">{errors.deadline}</FieldError>
-          </div>
+          </Field>
         </Lipat>
       </form>
     </BottomSheet>

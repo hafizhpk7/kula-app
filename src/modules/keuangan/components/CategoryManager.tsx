@@ -5,6 +5,7 @@ import { IconButton } from "../../../components/common/IconButton";
 import { useFinance } from "../state/FinanceContext";
 import { TxType } from "../types";
 import { getAllCategories } from "../utils/categories";
+import { Kartu } from "../../../components/common/Kartu";
 
 /** Daftar kategori + tambah/ubah nama/arsip (isi lama halaman Anggaran, tidak diubah perilakunya). */
 export const CategoryManager: React.FC = () => {
@@ -45,17 +46,17 @@ export const CategoryManager: React.FC = () => {
   };
 
   return (
-    <div className="bg-surface rounded-card border border-border p-5 space-y-5 shadow-[var(--shadow-card)]">
+    <Kartu as="div" className="space-y-5">
       <div>
-        <h2 className="text-[16px] font-display text-text">Kategori transaksi</h2>
-        <p className="text-[12px] text-text-2">
+        <h2 className="text-16 font-display text-text">Kategori transaksi</h2>
+        <p className="text-12 text-text-2">
           Kategori bawaan tidak bisa diubah. Anda bisa menambah atau mengarsipkan kategori kustom.
         </p>
       </div>
 
       {/* Add Category Form */}
       <form onSubmit={handleAddCategorySubmit} className="space-y-3 p-4 bg-surface-sunken/60 rounded-control border border-border">
-        <p className="text-[13px] font-medium text-text">Tambah kategori kustom</p>
+        <p className="text-13 font-medium text-text">Tambah kategori kustom</p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="flex bg-surface p-1 rounded-chip border border-border shrink-0" role="radiogroup" {...grup1}>
@@ -64,7 +65,7 @@ export const CategoryManager: React.FC = () => {
               role="radio"
               aria-checked={newCatType === "expense"}
               onClick={() => setNewCatType("expense")}
-              className={`px-3 min-h-[44px] text-[12px] font-medium rounded-[6px] transition cursor-pointer ${
+              className={`px-3 min-h-[44px] text-12 font-medium rounded-[6px] transition cursor-pointer ${
                 newCatType === "expense"
                   ? "bg-danger-tint text-danger-text font-bold"
                   : "text-text-2 hover:text-text"
@@ -77,7 +78,7 @@ export const CategoryManager: React.FC = () => {
               role="radio"
               aria-checked={newCatType === "income"}
               onClick={() => setNewCatType("income")}
-              className={`px-3 min-h-[44px] text-[12px] font-medium rounded-[6px] transition cursor-pointer ${
+              className={`px-3 min-h-[44px] text-12 font-medium rounded-[6px] transition cursor-pointer ${
                 newCatType === "income"
                   ? "bg-primary-tint text-primary-text font-bold"
                   : "text-text-2 hover:text-text"
@@ -96,12 +97,12 @@ export const CategoryManager: React.FC = () => {
               setNewCatName(e.target.value);
               setAddCatError(null);
             }}
-            className="flex-1 px-3 py-2 text-[13px] rounded-chip border border-border bg-surface text-text min-h-[44px]"
+            className="flex-1 px-3 py-2 text-13 rounded-chip border border-border bg-surface text-text min-h-[44px]"
           />
 
           <button
             type="submit"
-            className="px-4 py-2 rounded-chip bg-primary hover:bg-primary-hover text-primary-fg text-[13px] font-medium transition cursor-pointer min-h-[44px] flex items-center justify-center gap-1.5 shrink-0"
+            className="px-4 py-2 rounded-chip bg-primary hover:bg-primary-hover text-primary-fg text-13 font-medium transition cursor-pointer min-h-[44px] flex items-center justify-center gap-1.5 shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah</span>
@@ -109,7 +110,7 @@ export const CategoryManager: React.FC = () => {
         </div>
 
         {addCatError && (
-          <p className="text-[12px] text-danger-text font-medium">{addCatError}</p>
+          <p className="text-12 text-danger-text font-medium">{addCatError}</p>
         )}
       </form>
 
@@ -122,7 +123,7 @@ export const CategoryManager: React.FC = () => {
             <div key={cat.id} className="py-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0 flex-1">
                 <span
-                  className={`text-[12px] px-2 py-0.5 rounded-full font-medium shrink-0 ${
+                  className={`text-12 px-2 py-0.5 rounded-full font-medium shrink-0 ${
                     cat.type === "income"
                       ? "bg-primary-tint text-primary-text"
                       : "bg-danger-tint text-danger-text"
@@ -138,7 +139,7 @@ export const CategoryManager: React.FC = () => {
                       maxLength={40}
                       value={editingCatName}
                       onChange={(e) => setEditingCatName(e.target.value)}
-                      className="px-2 py-1 text-[13px] rounded-[6px] border border-border bg-surface text-text w-full"
+                      className="px-2 py-1 text-13 rounded-[6px] border border-border bg-surface text-text w-full"
                     />
                     <IconButton label="Simpan nama kategori" nada="primer" onClick={() => handleRenameSubmit(cat.id)}>
                       <Check className="w-4 h-4" />
@@ -149,7 +150,7 @@ export const CategoryManager: React.FC = () => {
                   </div>
                 ) : (
                   <span
-                    className={`text-[14px] font-medium ${
+                    className={`text-14 font-medium ${
                       cat.archived ? "text-text-3 line-through" : "text-text"
                     } truncate`}
                   >
@@ -158,7 +159,7 @@ export const CategoryManager: React.FC = () => {
                 )}
 
                 {cat.isSystem && (
-                  <span className="text-[12px] px-1.5 py-0.5 rounded bg-surface-sunken text-text-3 font-medium border border-border shrink-0 flex items-center gap-0.5">
+                  <span className="text-12 px-1.5 py-0.5 rounded bg-surface-sunken text-text-3 font-medium border border-border shrink-0 flex items-center gap-0.5">
                     <Shield className="w-2.5 h-2.5" />
                     <span>Bawaan</span>
                   </span>
@@ -194,8 +195,8 @@ export const CategoryManager: React.FC = () => {
       </div>
 
       {renameCatError && (
-        <p className="text-[12px] text-danger-text font-medium">{renameCatError}</p>
+        <p className="text-12 text-danger-text font-medium">{renameCatError}</p>
       )}
-    </div>
+    </Kartu>
   );
 };

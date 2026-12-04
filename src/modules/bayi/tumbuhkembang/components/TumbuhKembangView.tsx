@@ -12,6 +12,7 @@ import { RiwayatKpsp } from "./RiwayatKpsp";
 import { PertumbuhanSection } from "./PertumbuhanSection";
 import { KartuStimulasi } from "./KartuStimulasi";
 import { PeranStimulasi } from "../logic/stimulasi";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -30,11 +31,10 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdateProfile, onBukaProfil, kpspBulan, onBukaKpsp, bukaUkur = false, onTutupUkur = () => {}, stimulasi, sekarang }) => {
   const now = sekarang ?? new Date();
@@ -89,12 +89,12 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
       />
 
       {/* Umur dan formulir */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-umur">
-        <h2 id="tk-umur" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="tk-umur">
+        <h2 id="tk-umur" className="font-display text-16 text-text">
           Umur untuk pemantauan perkembangan
         </h2>
         {pilihan.status === "ok" && (
-          <div className="space-y-1.5 text-[14px] text-text-2 leading-relaxed">
+          <div className="space-y-1.5 text-14 text-text-2 leading-relaxed">
             <p>
               Formulir KPSP yang sesuai: <strong className="text-text">umur {pilihan.formulirBulan} bulan</strong>.
             </p>
@@ -109,21 +109,21 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
           </div>
         )}
         {pilihan.status === "terlaluMuda" && (
-          <p className="text-[14px] text-text-2 leading-relaxed">
+          <p className="text-14 text-text-2 leading-relaxed">
             Formulir KPSP mulai dari umur {ATURAN.sasaranUmurBulan.min} bulan. Daftar di bawah menampilkan tahap pertama sebagai gambaran.
           </p>
         )}
         {pilihan.status === "diLuarSasaran" && (
-          <p className="text-[14px] text-text-2 leading-relaxed">
+          <p className="text-14 text-text-2 leading-relaxed">
             KPSP dirancang untuk umur {ATURAN.sasaranUmurBulan.min} sampai {ATURAN.sasaranUmurBulan.max} bulan. Untuk umur di atas itu, tanyakan ke tenaga kesehatan.
           </p>
         )}
         {pilihan.status === "tanggalLahirTidakValid" && (
-          <p className="text-[14px] text-text-2 leading-relaxed">Tanggal lahir belum valid, jadi umur belum bisa dihitung. Periksa di profil anak.</p>
+          <p className="text-14 text-text-2 leading-relaxed">Tanggal lahir belum valid, jadi umur belum bisa dihitung. Periksa di profil anak.</p>
         )}
         {perluSaranKoreksi && (
           <div className="rounded-control border border-border p-3 space-y-2">
-            <p className="text-[13px] text-text-2 leading-relaxed">
+            <p className="text-13 text-text-2 leading-relaxed">
               Lahir sebelum cukup bulan? Isi usia kehamilan di profil anak supaya umur untuk memantau perkembangan dikoreksi.
             </p>
             {!readOnly && (
@@ -133,7 +133,7 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
             )}
           </div>
         )}
-      </section>
+      </Kartu>
 
       {/* Pertumbuhan */}
       <PertumbuhanSection
@@ -151,11 +151,11 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
       )}
 
       {/* Skrining KPSP */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-kpsp">
-        <h2 id="tk-kpsp" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="tk-kpsp">
+        <h2 id="tk-kpsp" className="font-display text-16 text-text">
           Skrining KPSP
         </h2>
-        <p className="text-[14px] text-text-2 leading-relaxed">
+        <p className="text-14 text-text-2 leading-relaxed">
           Kuesioner 10 butir tentang kemampuan sesuai umur. Ini panduan untuk Anda, bukan skrining resmi; skrining resmi dilakukan tenaga kesehatan.
         </p>
         <div className="flex items-center gap-2 flex-wrap">
@@ -168,52 +168,52 @@ export const TumbuhKembangView: React.FC<Props> = ({ profile, readOnly, onUpdate
             {pilihan.status === "ok" ? `Mulai KPSP umur ${pilihan.formulirBulan} bulan` : "Mulai KPSP"}
           </button>
         </div>
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Jadwal rutin yang disarankan: umur {ATURAN.jadwalRutinBulan.nilai.join(", ")} bulan.
           {rutinBerikutnya !== null && <> Berikutnya umur {rutinBerikutnya} bulan.</>} Tenaga kesehatan yang menentukan jadwal ulang.
         </p>
         <Link
           to="/bayi/kunjungan"
-          className="flex items-center justify-between gap-3 min-h-[44px] text-[14px] text-text hover:text-primary-text"
+          className="flex items-center justify-between gap-3 min-h-[44px] text-14 text-text hover:text-primary-text"
         >
           <span>Lihat di Kunjungan</span>
           <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
-      </section>
+      </Kartu>
 
       {/* Milestone */}
       <PanelMilestone profile={profile} readOnly={readOnly} onUpdateProfile={onUpdateProfile} pilihan={pilihan} />
 
       {/* Riwayat */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="tk-riwayat">
-        <h2 id="tk-riwayat" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="tk-riwayat">
+        <h2 id="tk-riwayat" className="font-display text-16 text-text">
           Riwayat skrining
         </h2>
         <RiwayatKpsp profile={profile} readOnly={readOnly} onUpdateProfile={onUpdateProfile} />
-      </section>
+      </Kartu>
 
-      <section className={`${kartu} space-y-2`} aria-labelledby="tk-jurnal">
-        <h2 id="tk-jurnal" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="2" aria-labelledby="tk-jurnal">
+        <h2 id="tk-jurnal" className="font-display text-16 text-text">
           Jurnal momen
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">
+        <p className="text-13 text-text-2 leading-relaxed">
           Catat momen yang ingin diingat, seperti pertama kali tersenyum atau melangkah.
           {(profile.jurnal?.length ?? 0) > 0 && <> Sudah ada {profile.jurnal!.length} momen.</>}
         </p>
         <Link to="/bayi/jurnal" className={tombolSekunder}>
           Buka jurnal momen
         </Link>
-      </section>
+      </Kartu>
 
-      <section className={`${kartu} space-y-2`} aria-labelledby="tk-dokter">
-        <h2 id="tk-dokter" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="2" aria-labelledby="tk-dokter">
+        <h2 id="tk-dokter" className="font-display text-16 text-text">
           Ringkasan untuk dokter
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">Satu halaman berisi profil, imunisasi, hasil KPSP, ukuran dan grafik pertumbuhan, siap dicetak untuk dibawa ke dokter atau bidan.</p>
+        <p className="text-13 text-text-2 leading-relaxed">Satu halaman berisi profil, imunisasi, hasil KPSP, ukuran dan grafik pertumbuhan, siap dicetak untuk dibawa ke dokter atau bidan.</p>
         <Link to="/bayi/ringkasan-dokter" className={tombolSekunder}>
           Buka ringkasan untuk dokter
         </Link>
-      </section>
+      </Kartu>
 
       <DisclaimerTumbuhKembang />
     </div>

@@ -88,7 +88,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       <button
         type="button"
         onClick={() => document.getElementById("konten-utama")?.focus()}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:px-4 focus:min-h-[44px] focus:rounded-full focus:bg-surface focus:text-text focus:border focus:border-border-strong focus:text-[14px] focus:font-medium no-print"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:px-4 focus:min-h-[44px] focus:rounded-full focus:bg-surface focus:text-text focus:border focus:border-border-strong focus:text-14 focus:font-medium no-print"
       >
         Lewati ke konten
       </button>
@@ -97,7 +97,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div className="px-3 sm:px-5 h-14 flex items-center gap-2">
           <Link
             to={back.to}
-            className="flex items-center gap-0.5 pl-1 pr-2.5 min-h-[44px] min-w-[44px] rounded-full text-[13px] font-medium text-text-2 hover:text-text hover:bg-surface-sunken transition shrink-0"
+            className="flex items-center gap-0.5 pl-1 pr-2.5 min-h-[44px] min-w-[44px] rounded-full text-13 font-medium text-text-2 hover:text-text hover:bg-surface-sunken transition shrink-0"
             aria-label={`Kembali ke ${back.label}`}
             title={`Kembali ke ${back.label}`}
           >
@@ -126,7 +126,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       to={t.path}
                       title={t.label}
                       className={({ isActive }) =>
-                        `flex flex-col lg:flex-row items-center gap-1 lg:gap-2.5 px-2 lg:px-3 py-2.5 rounded-control text-[12px] lg:text-[14px] font-medium transition ${
+                        `flex flex-col lg:flex-row items-center gap-1 lg:gap-2.5 px-2 lg:px-3 py-2.5 rounded-control text-12 lg:text-14 font-medium transition ${
                           aktif(t, isActive) ? `${tone.active} font-semibold shadow-[inset_3px_0_0_0_currentColor]` : "text-text-2 hover:text-text hover:bg-surface-sunken"
                         }`
                       }
@@ -143,7 +143,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   onClick={primaryAction.onClick}
                   aria-label={primaryAction.detail ? `${primaryAction.label}: ${primaryAction.detail}` : primaryAction.label}
                   title={primaryAction.detail ? `${primaryAction.label}: ${primaryAction.detail}` : primaryAction.label}
-                  className={`w-full flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-2 py-2.5 lg:py-3 rounded-full lg:rounded-full text-[12px] lg:text-[14px] font-semibold shadow-[var(--shadow-card)] hover:brightness-95 transition cursor-pointer min-h-[44px] ${tone.pill}`}
+                  className={`w-full flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-2 py-2.5 lg:py-3 rounded-full lg:rounded-full text-12 lg:text-14 font-semibold shadow-[var(--shadow-card)] hover:brightness-95 transition cursor-pointer min-h-[44px] ${tone.pill}`}
                 >
                   <PrimaryIcon className="w-5 h-5 shrink-0" />
                   {/* Tablet (rail 76px): label singkat di bawah ikon; desktop: label penuh */}
@@ -157,7 +157,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 to={settings.path}
                 title={settings.label}
                 className={({ isActive }) =>
-                  `flex flex-col lg:flex-row items-center gap-1 lg:gap-2.5 px-2 lg:px-3 py-2.5 rounded-control text-[12px] lg:text-[13px] font-medium transition ${
+                  `flex flex-col lg:flex-row items-center gap-1 lg:gap-2.5 px-2 lg:px-3 py-2.5 rounded-control text-12 lg:text-13 font-medium transition ${
                     isActive ? "bg-surface text-text" : "text-text-2 hover:text-text hover:bg-surface-sunken"
                   }`
                 }
@@ -181,13 +181,13 @@ export const AppShell: React.FC<AppShellProps> = ({
           onClick={primaryAction.onClick}
           aria-label={primaryAction.detail ? `${primaryAction.label}: ${primaryAction.detail}` : primaryAction.label}
           title={primaryAction.detail ? `${primaryAction.label}: ${primaryAction.detail}` : primaryAction.label}
-          className={`md:hidden fixed right-4 ${adaTab ? "bottom-[calc(92px+env(safe-area-inset-bottom))]" : "bottom-[max(20px,calc(env(safe-area-inset-bottom)+8px))]"} z-40 h-14 pl-4 pr-5 rounded-full flex items-center gap-2 text-[15px] font-semibold shadow-[var(--shadow-float)] active:scale-95 transition cursor-pointer no-print ${tone.pill}`}
+          className={`md:hidden fixed right-4 ${adaTab ? "bottom-[calc(92px+env(safe-area-inset-bottom))]" : "bottom-[max(20px,calc(env(safe-area-inset-bottom)+8px))]"} z-40 h-14 pl-4 pr-5 rounded-full flex items-center gap-2 text-15 font-semibold shadow-[var(--shadow-float)] active:scale-95 transition cursor-pointer no-print ${tone.pill}`}
         >
           <PrimaryIcon className="w-5 h-5" strokeWidth={2.5} />
           {primaryAction.detail ? (
             <span className="flex flex-col items-start leading-tight min-w-0">
               <span>{primaryAction.shortLabel ?? primaryAction.label}</span>
-              <span className="text-[12px] font-medium opacity-80 truncate max-w-[150px]">{primaryAction.detail}</span>
+              <span className="text-12 font-medium opacity-80 truncate max-w-[150px]">{primaryAction.detail}</span>
             </span>
           ) : (
             <span>{primaryAction.shortLabel ?? primaryAction.label}</span>
@@ -208,7 +208,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 key={t.path}
                 to={t.path}
                 className={({ isActive }) =>
-                  `flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-full min-h-[52px] min-w-[44px] text-[12px] font-medium transition active:scale-95 ${
+                  `flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-full min-h-[52px] min-w-[44px] text-12 font-medium transition active:scale-95 ${
                     aktif(t, isActive) ? `${tone.active} font-bold shadow-[inset_0_-3px_0_0_currentColor]` : "text-text-2 hover:text-text"
                   }`
                 }

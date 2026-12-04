@@ -7,6 +7,7 @@ import { CATATAN_PETA, PETA_BUTIR } from "../../../../components/three/tumbuh/pe
 import { MilestoneCatatan, MilestoneStatus } from "../../../../types";
 import { ButirKpsp, DOMAIN_LABEL, DOMAIN_URUT, FormulirKpsp } from "../konten";
 import { kelompokkanPerDomain, ringkasMilestone, statusButir } from "../logic/milestone";
+import { Tombol } from "../../../../components/common/Tombol";
 
 interface Props {
   formulir: FormulirKpsp;
@@ -44,13 +45,13 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
 
   return (
     <div className="space-y-5">
-      <p className="text-[13px] text-text-2" aria-live="polite">
+      <p className="text-13 text-text-2" aria-live="polite">
         {r.sudah} sudah, {r.belum} belum, {r.belumYakin} belum yakin, {r.belumDicatat} belum dicatat (dari {r.total}).
       </p>
 
       {DOMAIN_URUT.filter((d) => kelompok[d].length > 0).map((d) => (
         <section key={d} aria-labelledby={`ms-${formulir.id}-${d}`} className="space-y-2">
-          <h4 id={`ms-${formulir.id}-${d}`} className="font-display text-[15px] text-text">
+          <h4 id={`ms-${formulir.id}-${d}`} className="font-display text-15 text-text">
             {DOMAIN_LABEL[d]}
           </h4>
           <ul className="space-y-3">
@@ -65,16 +66,16 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
                       onClick={() => setGerakanId(b.id)}
                       className="w-full text-left space-y-1.5 min-h-[44px] rounded-control hover:bg-surface-sunken transition cursor-pointer"
                     >
-                      <span className="block text-[14px] text-text leading-relaxed">{b.teks}</span>
-                      <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-primary-text">
+                      <span className="block text-14 text-text leading-relaxed">{b.teks}</span>
+                      <span className="inline-flex items-center gap-1.5 text-13 font-medium text-primary-text">
                         <Play className="w-4 h-4" aria-hidden="true" />
                         Lihat gerakan
                       </span>
                     </button>
                   ) : (
-                    <p className="text-[14px] text-text leading-relaxed">{b.teks}</p>
+                    <p className="text-14 text-text leading-relaxed">{b.teks}</p>
                   )}
-                  <p className="text-[12px] text-text-2">
+                  <p className="text-12 text-text-2">
                     {JENIS_TEKS[b.jenis]}
                     {b.perluGambar && ` · memakai gambar di buku Pedoman (halaman ${formulir.halamanCetak.join("-")})`}
                   </p>
@@ -89,7 +90,7 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
                           aria-checked={aktif}
                           disabled={readOnly}
                           onClick={() => onUbah(b.id, aktif ? null : p.status, aktif ? undefined : cat?.tanggal)}
-                          className={`min-h-[44px] px-2 rounded-control border text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                          className={`min-h-[44px] px-2 rounded-control border text-13 font-medium inline-flex items-center justify-center gap-1.5 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                             aktif
                               ? "bg-primary-tint text-primary-text border-primary/40"
                               : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
@@ -102,32 +103,32 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
                     })}
                   </div>
                   {cat?.status === "sudah" && (
-                    <label className="flex items-center gap-2 text-[13px] text-text-2 flex-wrap">
+                    <label className="flex items-center gap-2 text-13 text-text-2 flex-wrap">
                       <span>Kapan pertama terlihat (opsional)</span>
                       <input
                         type="date"
                         value={cat.tanggal ?? ""}
                         disabled={readOnly}
                         onChange={(e) => onUbah(b.id, "sudah", e.target.value || undefined)}
-                        className="px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                        className="px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                       />
                     </label>
                   )}
                   {cat?.status === "sudah" && tawaran?.butirId === b.id && (
                     <div role="status" className="rounded-control border border-border-strong bg-surface-sunken p-3 space-y-2">
-                      <p className="text-[14px] font-medium text-text">Simpan sebagai momen?</p>
+                      <p className="text-14 font-medium text-text">Simpan sebagai momen?</p>
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           type="button"
                           onClick={tawaran.onSimpan}
-                          className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold min-h-[44px] inline-flex items-center hover:brightness-95 transition cursor-pointer"
+                          className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg text-14 font-semibold min-h-[44px] inline-flex items-center hover:brightness-95 transition cursor-pointer"
                         >
                           Simpan sebagai momen
                         </button>
                         <button
                           type="button"
                           onClick={tawaran.onNanti}
-                          className="px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center hover:bg-surface transition cursor-pointer"
+                          className="px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center hover:bg-surface transition cursor-pointer"
                         >
                           Nanti saja
                         </button>
@@ -135,13 +136,11 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
                     </div>
                   )}
                   {cat?.status === "sudah" && onCatatMomen && (
-                    <button
-                      type="button"
+                    <Tombol nada="sekunder"
                       onClick={() => onCatatMomen(b.id, cat.tanggal)}
-                      className="px-4 rounded-full border border-border-strong text-text text-[13px] font-medium min-h-[44px] inline-flex items-center hover:bg-surface-sunken transition cursor-pointer"
                     >
                       Catat sebagai momen
-                    </button>
+                    </Tombol>
                   )}
                 </li>
               );
@@ -153,10 +152,10 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
       <BottomSheet isOpen={!!butirGerakan} onClose={() => setGerakanId(null)} title="Ilustrasi gerakan" titleId={`gerakan-${formulir.id}`}>
         {butirGerakan && PETA_BUTIR[butirGerakan.id] && (
           <div className="space-y-3">
-            <p className="text-[15px] text-text leading-relaxed">{butirGerakan.teks}</p>
+            <p className="text-15 text-text leading-relaxed">{butirGerakan.teks}</p>
             <AnimasiTumbuhLazy pose={PETA_BUTIR[butirGerakan.id]} />
-            {CATATAN_PETA[butirGerakan.id] && <p className="text-[13px] text-text-2 leading-relaxed">{CATATAN_PETA[butirGerakan.id]}</p>}
-            <p className="text-[12px] text-text-2 leading-relaxed">
+            {CATATAN_PETA[butirGerakan.id] && <p className="text-13 text-text-2 leading-relaxed">{CATATAN_PETA[butirGerakan.id]}</p>}
+            <p className="text-12 text-text-2 leading-relaxed">
               Ini ilustrasi pendamping. Yang berlaku adalah teks butir di atas{butirGerakan.perluGambar ? " dan gambar di buku Pedoman" : ""}. Gambar gerakan ini menunggu tinjauan tenaga kesehatan.
             </p>
           </div>

@@ -4,6 +4,7 @@ import { Profile } from "../../../../types";
 import { formatIndonesianDate } from "../../../../utils/dates";
 import { StatusIndicator } from "../../../../components/common/Badges";
 import { kelompokkanKunjungan, labelWaktu, ringkasKunjungan } from "../logic/kunjungan";
+import { kelasKartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -25,12 +26,12 @@ export const KartuKunjunganBerikutnya: React.FC<Props> = ({ profile, onBuka, sek
     <button
       type="button"
       onClick={onBuka}
-      className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition"
+      className={`${kelasKartu()} w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition`}
     >
       <span className="flex-1 min-w-0 space-y-1.5">
-        <span className="block font-display text-[16px] text-text">Kunjungan berikutnya</span>
+        <span className="block font-display text-16 text-text">Kunjungan berikutnya</span>
         {berikutnya && (
-          <span className="flex items-center gap-x-2 gap-y-1 flex-wrap text-[13px] text-text-2">
+          <span className="flex items-center gap-x-2 gap-y-1 flex-wrap text-13 text-text-2">
             <span className="font-medium text-text">
               {berikutnya.label} · {formatIndonesianDate(berikutnya.tanggalTarget, "d MMM yyyy")}
             </span>
@@ -38,7 +39,7 @@ export const KartuKunjunganBerikutnya: React.FC<Props> = ({ profile, onBuka, sek
           </span>
         )}
         {terlewat.length > 0 && (
-          <span className="block text-[13px] text-text-2">{terlewat.length} kunjungan sudah lewat jadwal</span>
+          <span className="block text-13 text-text-2">{terlewat.length} kunjungan sudah lewat jadwal</span>
         )}
       </span>
       <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />

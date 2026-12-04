@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Plus, Wallet as WalletIcon, Archive, ArchiveRestore, Edit2, Check, X } from "lucide-react";
 import { IconButton } from "../../../components/common/IconButton";
 import { useFinance } from "../state/FinanceContext";
+import { kelasKartu } from "../../../components/common/Kartu";
 
 export const WalletsSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { config, addWallet, renameWallet, setWalletArchived } = useFinance();
@@ -37,11 +38,11 @@ export const WalletsSection: React.FC<{ embedded?: boolean }> = ({ embedded = fa
   };
 
   return (
-    <div className={embedded ? "space-y-4" : "bg-surface rounded-card border border-border p-5 space-y-4 shadow-[var(--shadow-card)]"}>
+    <div className={embedded ? "space-y-4" : `${kelasKartu()} space-y-4`}>
       {!embedded && (
         <div>
-          <h2 className="text-[16px] font-display text-text">Dompet (Wallet)</h2>
-          <p className="text-[12px] text-text-2">
+          <h2 className="text-16 font-display text-text">Dompet (Wallet)</h2>
+          <p className="text-12 text-text-2">
             Kelola beberapa rekening atau dompet kas (misal: Kas Utama, BCA, GoPay).
           </p>
         </div>
@@ -59,19 +60,19 @@ export const WalletsSection: React.FC<{ embedded?: boolean }> = ({ embedded = fa
               setError(null);
             }}
             placeholder="Nama dompet baru (misal: BCA, Dompet Tunai)"
-            className={`flex-1 px-3 py-2 text-[14px] rounded-control border bg-surface text-text min-h-[44px] ${
+            className={`flex-1 px-3 py-2 text-14 rounded-control border bg-surface text-text min-h-[44px] ${
               error ? "border-danger" : "border-border hover:border-border-strong"
             }`}
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-control bg-primary hover:bg-primary-hover text-primary-fg text-[13px] font-medium transition cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
+            className="px-4 py-2 rounded-control bg-primary hover:bg-primary-hover text-primary-fg text-13 font-medium transition cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah dompet</span>
           </button>
         </div>
-        {error && <p className="text-[12px] text-danger-text font-medium">{error}</p>}
+        {error && <p className="text-12 text-danger-text font-medium">{error}</p>}
       </form>
 
       {/* Wallets List */}
@@ -94,7 +95,7 @@ export const WalletsSection: React.FC<{ embedded?: boolean }> = ({ embedded = fa
                         maxLength={40}
                         value={editingName}
                         onChange={(e) => setEditingName(e.target.value)}
-                        className="flex-1 px-3 py-1.5 text-[14px] rounded-chip border border-border bg-surface text-text"
+                        className="flex-1 px-3 py-1.5 text-14 rounded-chip border border-border bg-surface text-text"
                       />
                       <IconButton label="Simpan nama dompet" nada="primer" onClick={() => handleRenameSubmit(w.id)}>
                         <Check className="w-4 h-4" />
@@ -103,19 +104,19 @@ export const WalletsSection: React.FC<{ embedded?: boolean }> = ({ embedded = fa
                         <X className="w-4 h-4" />
                       </IconButton>
                     </div>
-                    {editError && <p className="text-[12px] text-danger-text">{editError}</p>}
+                    {editError && <p className="text-12 text-danger-text">{editError}</p>}
                   </div>
                 ) : (
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[14px] font-medium text-text truncate">{w.name}</span>
+                      <span className="text-14 font-medium text-text truncate">{w.name}</span>
                       {isDefault && (
-                        <span className="text-[12px] font-medium px-2 py-0.5 rounded-full bg-primary-tint text-primary-text border border-primary/20">
+                        <span className="text-12 font-medium px-2 py-0.5 rounded-full bg-primary-tint text-primary-text border border-primary/20">
                           Utama
                         </span>
                       )}
                       {w.archived && (
-                        <span className="text-[12px] font-medium px-2 py-0.5 rounded-full bg-surface-sunken text-text-3 border border-border">
+                        <span className="text-12 font-medium px-2 py-0.5 rounded-full bg-surface-sunken text-text-3 border border-border">
                           Diarsipkan
                         </span>
                       )}

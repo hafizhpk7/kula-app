@@ -38,14 +38,14 @@ export const AccountMenu: React.FC = () => {
   };
 
   const itemCls =
-    "w-full flex items-center gap-3 px-3 py-3 rounded-control text-[14px] text-text hover:bg-surface-sunken transition cursor-pointer min-h-[48px]";
+    "w-full flex items-center gap-3 px-3 py-3 rounded-control text-14 text-text hover:bg-surface-sunken transition cursor-pointer min-h-[48px]";
 
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-11 h-11 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-[14px] font-semibold border border-border hover:opacity-90 transition cursor-pointer shrink-0"
+        className="w-11 h-11 rounded-full bg-accent-tint text-accent-text flex items-center justify-center text-14 font-semibold border border-border hover:opacity-90 transition cursor-pointer shrink-0"
         aria-label="Menu akun"
         aria-expanded={open}
       >
@@ -63,7 +63,7 @@ export const AccountMenu: React.FC = () => {
               {accountName.slice(0, 1).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="text-[15px] font-semibold text-text truncate">{accountName}</p>
+              <p className="text-15 font-semibold text-text truncate">{accountName}</p>
               <p className="text-[12.5px] text-text-2 truncate">
                 {subLine}
                 {!isGuest && user ? ` · ${sync}` : ""}
@@ -83,7 +83,7 @@ export const AccountMenu: React.FC = () => {
           </div>
 
           <div>
-            <p className="text-[12px] font-semibold text-text-3 uppercase tracking-wider mb-2">Tampilan</p>
+            <p className="text-12 font-semibold text-text-3 uppercase tracking-wider mb-2">Tampilan</p>
             <div className="flex bg-surface-sunken p-1 rounded-control border border-border" role="radiogroup" {...grup1} aria-label="Tema">
               {TEMA.map((t) => {
                 const Icon = t.icon;
@@ -95,7 +95,7 @@ export const AccountMenu: React.FC = () => {
                     role="radio"
                     aria-checked={aktif}
                     onClick={() => setTheme(t.id)}
-                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-chip text-[13px] font-medium min-h-[44px] transition cursor-pointer ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-chip text-13 font-medium min-h-[44px] transition cursor-pointer ${
                       aktif ? "bg-surface text-text border border-border shadow-2xs" : "text-text-2 hover:text-text"
                     }`}
                   >

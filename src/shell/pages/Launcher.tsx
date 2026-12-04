@@ -61,7 +61,7 @@ export const LauncherPage: React.FC = () => {
       style={{ boxShadow: "var(--shadow-float)" }}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 id="hari-ini" className="text-[12px] font-semibold uppercase tracking-wide text-sky-ink-2">
+        <h2 id="hari-ini" className="text-12 font-semibold uppercase tracking-wide text-sky-ink-2">
           Hari ini
         </h2>
         {activeProfile && (
@@ -77,10 +77,10 @@ export const LauncherPage: React.FC = () => {
 
       {!activeProfile ? (
         <div className="space-y-3">
-          <p className="text-[15px] text-sky-ink">Tambah anak untuk mulai jadwal imunisasi.</p>
+          <p className="text-15 text-sky-ink">Tambah anak untuk mulai jadwal imunisasi.</p>
           <Link
             to="/bayi/beranda"
-            className="inline-flex items-center gap-2 px-5 min-h-[48px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold"
+            className="inline-flex items-center gap-2 px-5 min-h-[48px] rounded-full bg-mod-bayi text-mod-bayi-fg text-14 font-semibold"
           >
             <Plus className="w-4 h-4" />
             Tambah anak
@@ -89,7 +89,7 @@ export const LauncherPage: React.FC = () => {
       ) : !hariIni ? (
         <div className="flex items-center gap-3">
           <KuraBerenang className="w-16 h-auto shrink-0" />
-          <p className="text-[15px] text-sky-ink">Tidak ada yang perlu dilakukan hari ini.</p>
+          <p className="text-15 text-sky-ink">Tidak ada yang perlu dilakukan hari ini.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -102,7 +102,7 @@ export const LauncherPage: React.FC = () => {
             <div className="min-w-0">
               <p className="font-display text-[19px] leading-tight text-sky-ink">{hariIni.row.vaksin}</p>
               <p
-                className={`text-[13px] mt-0.5 ${
+                className={`text-13 mt-0.5 ${
                   hariIni.status === "Terlambat" ? "text-danger-text font-semibold" : "text-sky-ink-2"
                 }`}
               >
@@ -115,7 +115,7 @@ export const LauncherPage: React.FC = () => {
           {!isReadOnly && (
             <Link
               to={`/bayi/beranda?catat=${hariIni.row.id}`}
-              className="flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold"
+              className="flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-mod-bayi text-mod-bayi-fg text-14 font-semibold"
             >
               <Check className="w-4 h-4" strokeWidth={3} />
               Tandai selesai
@@ -135,11 +135,11 @@ export const LauncherPage: React.FC = () => {
           <Icon className="w-6 h-6" strokeWidth={2.2} />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="font-display text-[18px] leading-tight text-sky-ink">{mod.name}</h2>
-          <p className="text-[13px] text-sky-ink-2 leading-snug mt-0.5 truncate">{ringkasan[mod.id] ?? mod.description}</p>
+          <h2 className="font-display text-18 leading-tight text-sky-ink">{mod.name}</h2>
+          <p className="text-13 text-sky-ink-2 leading-snug mt-0.5 truncate">{ringkasan[mod.id] ?? mod.description}</p>
         </div>
         {redup ? (
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 shrink-0">
+          <span className="inline-flex items-center gap-1 text-12 font-semibold px-2.5 py-1 rounded-full bg-surface-sunken text-text-2 shrink-0">
             <Sparkles className="w-3 h-3 text-warning-text shrink-0" />
             Segera hadir
           </span>
@@ -171,7 +171,7 @@ export const LauncherPage: React.FC = () => {
 
       <main className={`flex-1 ${PAGE_CONTAINER} pt-7 sm:pt-12 pb-4 space-y-5 sm:space-y-8 relative z-10`}>
         <div className="space-y-1">
-          <p className="text-[14px] sm:text-[15px] font-medium text-sky-ink-2">{sapaanWaktu(new Date().getHours())}</p>
+          <p className="text-14 sm:text-15 font-medium text-sky-ink-2">{sapaanWaktu(new Date().getHours())}</p>
           <h1 className="font-display text-[32px] sm:text-[40px] leading-[1.1] text-sky-ink">Halo, {greetingName}!</h1>
         </div>
 
@@ -180,7 +180,7 @@ export const LauncherPage: React.FC = () => {
             {kartuHariIni}
             <Link
               to="/keuangan-keluarga/transaksi?catat=1"
-              className="flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-mod-uang text-mod-uang-fg text-[15px] font-semibold"
+              className="flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-mod-uang text-mod-uang-fg text-15 font-semibold"
               style={{ boxShadow: "var(--shadow-float)" }}
             >
               <Plus className="w-5 h-5" />
@@ -197,8 +197,8 @@ export const LauncherPage: React.FC = () => {
                   <LifeBuoy className="w-6 h-6" strokeWidth={2.2} aria-hidden="true" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h2 className="font-display text-[18px] leading-tight text-sky-ink">Bantuan</h2>
-                  <p className="text-[13px] text-sky-ink-2 leading-snug mt-0.5 truncate">Panduan memakai Bayi dan Keuangan</p>
+                  <h2 className="font-display text-18 leading-tight text-sky-ink">Bantuan</h2>
+                  <p className="text-13 text-sky-ink-2 leading-snug mt-0.5 truncate">Panduan memakai Bayi dan Keuangan</p>
                 </div>
                 <ChevronRight className="w-5 h-5 text-sky-ink-2 shrink-0" aria-hidden="true" />
               </Link>

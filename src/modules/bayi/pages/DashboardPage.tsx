@@ -5,6 +5,7 @@ import { DashboardTab } from "../components/DashboardTab";
 import { FEATURES } from "../../../config/features";
 import { KartuKunjunganBerikutnya } from "../tumbuhkembang/components/KartuKunjunganBerikutnya";
 import { BerandaView } from "../beranda/BerandaView";
+import { Kartu } from "../../../components/common/Kartu";
 
 export const DashboardPage: React.FC = () => {
   const { activeProfile, paymentMode, quickMarkGiven, isReadOnly } = useBayi();

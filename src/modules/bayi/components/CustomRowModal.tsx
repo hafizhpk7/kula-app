@@ -2,8 +2,8 @@ import React, { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { FacilityType, Gratis, ScheduleRow, Status } from "../../../types";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -61,33 +61,28 @@ export const CustomRowModal: React.FC<Props> = ({
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title={judulFormulir(Boolean(rowToEdit), "jadwal kustom")} titleId="custom-title">
-        <form onSubmit={handleSubmit} className="space-y-3.5 text-[14px]">
-          <div className="space-y-1">
-            <label htmlFor="custom-vaksin" className="text-[13px] font-medium text-text">Nama vaksin</label>
-            <input
-              id="custom-vaksin"
+        <form onSubmit={handleSubmit} className="space-y-3.5 text-14">
+          <Field id="custom-vaksin" label="Nama vaksin" galat={errorMsg}>
+            <Isian
               ref={vaksinRef}
               type="text"
               required
               value={vaksin}
-              {...ariaField("custom-vaksin", errorMsg)}
               onChange={(e) => {
                 setVaksin(e.target.value);
                 if (errorMsg) setErrorMsg("");
               }}
               placeholder="Contoh: Tifoid Dosis 2 / Dengue Booster"
-              className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
-            <FieldError id="custom-vaksin">{errorMsg}</FieldError>
-          </div>
+          </Field>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Tahun usia</label>
+              <label className="text-13 font-medium text-text">Tahun usia</label>
               <select
                 value={tahun}
                 onChange={(e) => setTahun(Number(e.target.value) as 1 | 2 | 3 | 4 | 5)}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               >
                 <option value={1}>Tahun 1 (0–12 bln)</option>
                 <option value={2}>Tahun 2 (1–2 thn)</option>
@@ -98,25 +93,25 @@ export const CustomRowModal: React.FC<Props> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Bulan usia (angka)</label>
+              <label className="text-13 font-medium text-text">Bulan usia (angka)</label>
               <input
                 type="number"
                 min="0"
                 max="60"
                 value={bln}
                 onChange={(e) => setBln(Number(e.target.value))}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Kategori anjuran</label>
+              <label className="text-13 font-medium text-text">Kategori anjuran</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as Status)}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               >
                 <option value="Wajib">Program pemerintah</option>
                 <option value="Pilihan">Vaksin pilihan</option>
@@ -125,11 +120,11 @@ export const CustomRowModal: React.FC<Props> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Subsidi faskes</label>
+              <label className="text-13 font-medium text-text">Subsidi faskes</label>
               <select
                 value={gratis}
                 onChange={(e) => setGratis(e.target.value as Gratis)}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               >
                 <option value="Ya">Gratis (Puskesmas)</option>
                 <option value="Tidak">Mandiri / swasta</option>
@@ -140,38 +135,38 @@ export const CustomRowModal: React.FC<Props> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Estimasi min (Rp)</label>
+              <label className="text-13 font-medium text-text">Estimasi min (Rp)</label>
               <input
                 type="number"
                 min="0"
                 step="25000"
                 value={min}
                 onChange={(e) => setMin(e.target.value)}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[13px] font-medium text-text">Estimasi max (Rp)</label>
+              <label className="text-13 font-medium text-text">Estimasi max (Rp)</label>
               <input
                 type="number"
                 min="0"
                 step="25000"
                 value={max}
                 onChange={(e) => setMax(e.target.value)}
-                className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[13px] font-medium text-text">Catatan (opsional)</label>
+            <label className="text-13 font-medium text-text">Catatan (opsional)</label>
             <input
               type="text"
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
               placeholder="Catatan dokter anak..."
-              className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+              className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
           </div>
 
@@ -193,13 +188,13 @@ export const CustomRowModal: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-[14px] font-medium text-text hover:bg-surface-sunken rounded-control border border-border-strong min-h-[44px] cursor-pointer"
+                className="px-4 py-2 text-14 font-medium text-text hover:bg-surface-sunken rounded-control border border-border-strong min-h-[44px] cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-[14px] font-medium bg-primary hover:bg-primary-hover text-primary-fg rounded-control min-h-[44px] cursor-pointer"
+                className="px-5 py-2 text-14 font-medium bg-primary hover:bg-primary-hover text-primary-fg rounded-control min-h-[44px] cursor-pointer"
               >
                 Simpan
               </button>

@@ -77,7 +77,7 @@ export const GrafikPertumbuhan: React.FC<Props> = ({ indikator, jenisKelamin, ti
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <figcaption className="text-[12px] text-text-2 leading-relaxed">
+      <figcaption className="text-12 text-text-2 leading-relaxed">
         Garis tebal: median. Garis putus-putus: −2 dan +2 SD. Garis titik-titik: −3 dan +3 SD. Titik berwarna hijau dan bergaris: ukuran anak ({satuan === "kg" ? "kg" : "cm"}).
       </figcaption>
     </figure>

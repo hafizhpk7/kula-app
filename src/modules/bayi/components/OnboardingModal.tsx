@@ -4,6 +4,7 @@ import { createNewProfile } from "../../../data/seed";
 import { Profile } from "../../../types";
 import { todayLocal } from "../../../utils/dates";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -43,17 +44,17 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
       >
         {/* Section 6.8: Typographic welcome (serif heading + one sentence), no stock illustrations */}
         <div className="space-y-1.5 text-center">
-          <h2 className="text-[26px] font-serif font-medium text-text">
+          <h2 className="text-26 font-serif font-medium text-text">
             Pemantau imunisasi anak
           </h2>
-          <p className="text-[14px] text-text-2 leading-relaxed">
+          <p className="text-14 text-text-2 leading-relaxed">
             Mulai dengan mencatat profil anak Anda untuk melihat jadwal imunisasi dan estimasi biayanya.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
-            <label htmlFor="onb-nama" className="text-[13px] font-medium text-text">
+            <label htmlFor="onb-nama" className="text-13 font-medium text-text">
               Nama panggilan anak
             </label>
             <input
@@ -69,31 +70,26 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
                 if (errorMsg) setErrorMsg("");
               }}
               placeholder="Contoh: Kayla / Danis"
-              className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+              className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
             <FieldError id="onb-nama">{errorMsg}</FieldError>
-            <p className="text-[12px] text-text-2">
+            <p className="text-12 text-text-2">
               Cukup nama panggilan sehari-hari.
             </p>
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="onb-lahir" className="text-[13px] font-medium text-text">
-              Tanggal lahir
-            </label>
-            <input
-              id="onb-lahir"
+          <Field id="onb-lahir" label="Tanggal lahir">
+            <Isian
               type="date"
               required
               value={tanggalLahir}
               onChange={(e) => setTanggalLahir(e.target.value)}
-              className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
-          </div>
+          </Field>
 
           <button
             type="submit"
-            className="w-full py-2.5 bg-primary hover:bg-primary-hover text-primary-fg font-medium rounded-control transition min-h-[44px] cursor-pointer mt-2 text-[14px]"
+            className="w-full py-2.5 bg-primary hover:bg-primary-hover text-primary-fg font-medium rounded-control transition min-h-[44px] cursor-pointer mt-2 text-14"
           >
             Lihat jadwal
           </button>

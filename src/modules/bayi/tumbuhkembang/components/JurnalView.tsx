@@ -7,6 +7,7 @@ import { formatIndonesianDate } from "../../../../utils/dates";
 import { FORMULIR_KPSP } from "../konten";
 import { bangunMomen, bisaHapusMomen, bisaUbahMomen, HasilValidasiMomen, kelompokkanPerBulan, KonteksPeran } from "../logic/jurnal";
 import { AwalMomen, FormMomenSheet } from "./FormMomenSheet";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -23,9 +24,9 @@ interface Props {
 }
 
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
 const tombolSekunder =
-  "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
+  "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
 const SEMUA_BUTIR = FORMULIR_KPSP.flatMap((f) => f.butir);
 
@@ -68,13 +69,13 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
     <div className="space-y-4 animate-fadeIn w-full">
       <PageHeader title="Jurnal momen" subtitle={profile.panggilan} />
 
-      <section className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] space-y-3" aria-labelledby="jr-intro">
-        <h2 id="jr-intro" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="jr-intro">
+        <h2 id="jr-intro" className="font-display text-16 text-text">
           Momen {profile.panggilan}
         </h2>
-        <p className="text-[13px] text-text-2 leading-relaxed">Catat hal-hal kecil yang ingin diingat: pertama kali tersenyum, kata pertama, langkah pertama.</p>
+        <p className="text-13 text-text-2 leading-relaxed">Catat hal-hal kecil yang ingin diingat: pertama kali tersenyum, kata pertama, langkah pertama.</p>
         {keluarga && (
-          <p className="flex items-start gap-2 text-[13px] text-text-2 leading-relaxed">
+          <p className="flex items-start gap-2 text-13 text-text-2 leading-relaxed">
             <Users className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
             <span>Momen di sini dibagikan ke semua anggota keluarga. Setiap anggota bisa menambah; yang mengubah hanya penulisnya.</span>
           </p>
@@ -85,18 +86,18 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
             Tambah momen
           </button>
         </div>
-      </section>
+      </Kartu>
 
       {jumlah === 0 ? (
         <section className="bg-surface rounded-card border border-border p-5 text-center space-y-3">
           <PemanduKura className="justify-center text-left">Setiap momen kecil layak diingat.</PemanduKura>
-          <p className="text-[15px] text-text font-medium">Belum ada momen.</p>
-          <p className="text-[13px] text-text-2">Momen pertama {profile.panggilan} bisa dicatat kapan saja.</p>
+          <p className="text-15 text-text font-medium">Belum ada momen.</p>
+          <p className="text-13 text-text-2">Momen pertama {profile.panggilan} bisa dicatat kapan saja.</p>
         </section>
       ) : (
         kelompok.map((k) => (
           <section key={k.kunci} aria-labelledby={`jr-${k.kunci}`} className="space-y-2">
-            <h2 id={`jr-${k.kunci}`} className="font-display text-[15px] text-text px-1">
+            <h2 id={`jr-${k.kunci}`} className="font-display text-15 text-text px-1">
               {k.judul}
             </h2>
             <ul className="space-y-3">
@@ -109,13 +110,13 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
                   <li key={e.id} className="bg-surface rounded-card border border-border p-4 space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-1">
-                        <p className="text-[12px] text-text-2">
+                        <p className="text-12 text-text-2">
                           {formatIndonesianDate(e.tanggal, "d MMM yyyy")}
                           {nama && <> · {nama}</>}
                         </p>
-                        <p className="text-[15px] font-semibold text-text break-words">{e.judul}</p>
+                        <p className="text-15 font-semibold text-text break-words">{e.judul}</p>
                         {e.pertamaKali && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-[12px] text-text">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-surface-sunken border border-border text-12 text-text">
                             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                             Pertama kali
                           </span>
@@ -146,8 +147,8 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
                         </div>
                       )}
                     </div>
-                    {e.catatan && <p className="text-[14px] text-text-2 leading-relaxed whitespace-pre-wrap break-words">{e.catatan}</p>}
-                    {butir && <p className="text-[12px] text-text-2">Terkait milestone: {butir.teks}</p>}
+                    {e.catatan && <p className="text-14 text-text-2 leading-relaxed whitespace-pre-wrap break-words">{e.catatan}</p>}
+                    {butir && <p className="text-12 text-text-2">Terkait milestone: {butir.teks}</p>}
                   </li>
                 );
               })}
@@ -158,10 +159,10 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
 
       {hapusTarget && (
         <div ref={dialogHapus} role="alertdialog" aria-labelledby="jr-hapus" className="rounded-control border border-danger/30 bg-danger-tint p-4 space-y-3">
-          <p id="jr-hapus" className="text-[14px] font-semibold text-danger-text">
+          <p id="jr-hapus" className="text-14 font-semibold text-danger-text">
             Hapus momen “{hapusTarget.judul}”?
           </p>
-          <p className="text-[13px] text-danger-text">
+          <p className="text-13 text-danger-text">
             Momen ini akan hilang dan tidak bisa dikembalikan.{keluarga && " Anggota keluarga lain juga tidak akan melihatnya lagi."}
           </p>
           <div className="flex items-center gap-2 flex-wrap">
@@ -170,7 +171,7 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
             </button>
             <button
               type="button"
-              className="px-4 rounded-full bg-danger text-white text-[14px] font-semibold min-h-[44px] cursor-pointer"
+              className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
               onClick={() => {
                 onHapus(hapusTarget.id);
                 setHapusId(null);

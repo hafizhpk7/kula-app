@@ -19,8 +19,8 @@ import { FEATURES } from "../../../config/features";
 import { adalahAppPendamping } from "../android/plugin";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-
-const kartu = "bg-surface rounded-card border border-border p-5 space-y-3 shadow-[var(--shadow-card)]";
+import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 export const PengaturanPage: React.FC = () => {
   const {
@@ -55,9 +55,9 @@ export const PengaturanPage: React.FC = () => {
   };
 
   const tombolBatal =
-    "px-5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer";
+    "px-5 rounded-full border border-border-strong text-text text-14 font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer";
   const tombolBahaya =
-    "flex-1 rounded-full bg-danger hover:bg-danger/90 text-white text-[15px] font-semibold min-h-[48px] transition cursor-pointer";
+    "flex-1 rounded-full bg-danger hover:bg-danger/90 text-white text-15 font-semibold min-h-[48px] transition cursor-pointer";
 
   return (
     <div className={`space-y-4 animate-fadeIn w-full ${READING_MAX} ${LEBAR_DUA_KOLOM}`}>
@@ -71,25 +71,23 @@ export const PengaturanPage: React.FC = () => {
           <div className="flex items-start gap-3">
             <UploadCloud className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h2 className="text-[15px] font-bold text-text">Migrasi data tamu</h2>
-              <p className="text-[13px] text-text-2 leading-relaxed">
+              <h2 className="text-15 font-bold text-text">Migrasi data tamu</h2>
+              <p className="text-13 text-text-2 leading-relaxed">
                 Ada data keuangan tamu di perangkat ini yang belum diunggah ke akun Anda.
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
-            <button
-              type="button"
+            <Tombol
               onClick={uploadGuestDataToCloud}
-              className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[13px] font-medium transition cursor-pointer"
             >
               Unggah ke akun
-            </button>
+            </Tombol>
             <button
               type="button"
               onClick={() => setShowClearGuestConfirm(true)}
-              className="px-4 min-h-[44px] rounded-full bg-surface hover:bg-surface-sunken text-text-2 hover:text-text text-[13px] font-medium transition cursor-pointer border border-border"
+              className="px-4 min-h-[44px] rounded-full bg-surface hover:bg-surface-sunken text-text-2 hover:text-text text-13 font-medium transition cursor-pointer border border-border"
             >
               Hapus data tamu
             </button>
@@ -112,11 +110,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.tagihan && (
         <Link
           to="/keuangan-keluarga/tagihan"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Tagihan</span>
-            <span className="block text-[12px] text-text-2">
+            <span className="block font-display text-16 text-text">Tagihan</span>
+            <span className="block text-12 text-text-2">
               {tagihan.length > 0 ? `${tagihan.length} belum dibayar` : "Tidak ada yang menunggu"}
             </span>
           </span>
@@ -127,11 +125,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.imporCsv && FEATURES.drafTransaksi && (
         <Link
           to="/keuangan-keluarga/impor"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Impor CSV</span>
-            <span className="block text-[12px] text-text-2">Mutasi bank atau riwayat e-wallet, masuk ke Perlu dicek dulu</span>
+            <span className="block font-display text-16 text-text">Impor CSV</span>
+            <span className="block text-12 text-text-2">Mutasi bank atau riwayat e-wallet, masuk ke Perlu dicek dulu</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -139,11 +137,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.laporanKeuangan && (
         <Link
           to="/keuangan-keluarga/laporan"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Laporan</span>
-            <span className="block text-[12px] text-text-2">Bulanan dan tahunan, tren per kategori, anggaran, ekspor Excel</span>
+            <span className="block font-display text-16 text-text">Laporan</span>
+            <span className="block text-12 text-text-2">Bulanan dan tahunan, tren per kategori, anggaran, ekspor Excel</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -151,11 +149,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.biayaAnak && (
         <Link
           to="/keuangan-keluarga/biaya-anak"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Biaya per anak</span>
-            <span className="block text-[12px] text-text-2">Pengeluaran berlabel anak dan biaya vaksin dari Bayi, per bulan</span>
+            <span className="block font-display text-16 text-text">Biaya per anak</span>
+            <span className="block text-12 text-text-2">Pengeluaran berlabel anak dan biaya vaksin dari Bayi, per bulan</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -163,11 +161,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.tangkapTeks && FEATURES.drafTransaksi && (
         <Link
           to="/keuangan-keluarga/tempel"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Tempel teks</span>
-            <span className="block text-[12px] text-text-2">Dari notifikasi atau pesan transaksi, masuk ke Perlu dicek dulu</span>
+            <span className="block font-display text-16 text-text">Tempel teks</span>
+            <span className="block text-12 text-text-2">Dari notifikasi atau pesan transaksi, masuk ke Perlu dicek dulu</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -175,11 +173,11 @@ export const PengaturanPage: React.FC = () => {
       {FEATURES.androidPendamping && FEATURES.drafTransaksi && adalahAppPendamping() && (
         <Link
           to="/keuangan-keluarga/android"
-          className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+          className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
         >
           <span className="space-y-0.5">
-            <span className="block font-display text-[16px] text-text">Pendamping Android</span>
-            <span className="block text-[12px] text-text-2">Baca notifikasi transaksi dari aplikasi yang Anda pilih, masuk ke Perlu dicek dulu</span>
+            <span className="block font-display text-16 text-text">Pendamping Android</span>
+            <span className="block text-12 text-text-2">Baca notifikasi transaksi dari aplikasi yang Anda pilih, masuk ke Perlu dicek dulu</span>
           </span>
           <ArrowRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
         </Link>
@@ -189,11 +187,11 @@ export const PengaturanPage: React.FC = () => {
         <>
           <Link
             to="/keuangan-keluarga/perlu-dicek"
-            className="bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] flex items-center justify-between gap-3 min-h-[44px]"
+            className={`${kelasKartu()} flex items-center justify-between gap-3 min-h-[44px]`}
           >
             <span className="space-y-0.5">
-              <span className="block font-display text-[16px] text-text">Perlu dicek</span>
-              <span className="block text-[12px] text-text-2">
+              <span className="block font-display text-16 text-text">Perlu dicek</span>
+              <span className="block text-12 text-text-2">
                 {draf.length > 0 ? `${draf.length} draf menunggu konfirmasi` : "Tidak ada yang menunggu"}
               </span>
             </span>
@@ -216,25 +214,25 @@ export const PengaturanPage: React.FC = () => {
 
       <div className="space-y-4 min-w-0">
       {/* Integrasi Bayi */}
-      <section className={kartu} aria-labelledby="blok-integrasi">
-        <h2 id="blok-integrasi" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="blok-integrasi">
+        <h2 id="blok-integrasi" className="font-display text-16 text-text">
           Integrasi modul Bayi
         </h2>
         {modeKeluarga ? (
           // Keputusan P8: di mode keluarga biaya vaksin tidak dihitung di Keuangan. Tanpa kontrol yang tidak bisa dipakai.
           <div className="space-y-1">
-            <p className="text-[14px] font-medium text-text">Biaya vaksin dari modul Bayi</p>
-            <p className="text-[12px] text-text-2 leading-relaxed">
+            <p className="text-14 font-medium text-text">Biaya vaksin dari modul Bayi</p>
+            <p className="text-12 text-text-2 leading-relaxed">
               Belum dihitung di Keuangan keluarga. Biaya vaksin tetap bisa dilihat di tab Biaya pada modul Bayi.
             </p>
           </div>
         ) : (
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <label htmlFor="toggle-vax" className="text-[14px] font-medium text-text cursor-pointer">
+            <label htmlFor="toggle-vax" className="text-14 font-medium text-text cursor-pointer">
               Sertakan biaya vaksin dari modul Bayi
             </label>
-            <p className="text-[12px] text-text-2 leading-relaxed">
+            <p className="text-12 text-text-2 leading-relaxed">
               Biaya vaksin yang sudah dicatat di modul Bayi ikut dihitung sebagai pengeluaran kategori Kesehatan Anak. Data tidak disalin; hanya dibaca.
             </p>
           </div>
@@ -251,16 +249,16 @@ export const PengaturanPage: React.FC = () => {
           </label>
         </div>
         )}
-      </section>
+      </Kartu>
 
       {/* Ekspor */}
-      <section className={kartu} aria-labelledby="blok-ekspor">
-        <h2 id="blok-ekspor" className="font-display text-[16px] text-text">
+      <Kartu jarakIsi="3" aria-labelledby="blok-ekspor">
+        <h2 id="blok-ekspor" className="font-display text-16 text-text">
           Ekspor laporan keuangan
         </h2>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-[13px] font-medium text-text">Laporan Excel (.xlsx)</p>
+            <p className="text-13 font-medium text-text">Laporan Excel (.xlsx)</p>
             <MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />
             <p className="sr-only">Bulan: {monthLabel(selectedMonth)}</p>
           </div>
@@ -269,7 +267,7 @@ export const PengaturanPage: React.FC = () => {
             type="button"
             onClick={handleExport}
             disabled={!hasEntriesInMonth}
-            className={`px-4 min-h-[44px] rounded-full text-[13px] font-medium transition cursor-pointer flex items-center justify-center gap-2 shrink-0 ${
+            className={`px-4 min-h-[44px] rounded-full text-13 font-medium transition cursor-pointer flex items-center justify-center gap-2 shrink-0 ${
               hasEntriesInMonth
                 ? "bg-primary hover:bg-primary-hover text-primary-fg"
                 : "bg-surface-sunken text-text-3 border border-border cursor-not-allowed"
@@ -279,19 +277,19 @@ export const PengaturanPage: React.FC = () => {
             <span>Unduh bulan ini (.xlsx)</span>
           </button>
         </div>
-      </section>
+      </Kartu>
 
       {/* Zona bahaya: selalu terakhir dan terlipat */}
       <ZonaBahaya summary="Hapus semua data Keuangan Keluarga">
         <div className="space-y-2">
-          <p className="text-[13px] font-medium text-text">Hapus semua data Keuangan Keluarga</p>
-          <p className="text-[12px] text-text-2">
+          <p className="text-13 font-medium text-text">Hapus semua data Keuangan Keluarga</p>
+          <p className="text-12 text-text-2">
             Menghapus seluruh transaksi, anggaran, dan kategori kustom modul keuangan saja.
           </p>
           <button
             type="button"
             onClick={() => setShowDeleteConfirm(true)}
-            className="px-4 min-h-[44px] rounded-full bg-danger-tint hover:bg-danger/20 text-danger-text text-[13px] font-medium transition cursor-pointer inline-flex items-center gap-1.5"
+            className="px-4 min-h-[44px] rounded-full bg-danger-tint hover:bg-danger/20 text-danger-text text-13 font-medium transition cursor-pointer inline-flex items-center gap-1.5"
           >
             <Trash2 className="w-4 h-4" />
             <span>Hapus data keuangan</span>
@@ -324,7 +322,7 @@ export const PengaturanPage: React.FC = () => {
           </div>
         }
       >
-        <div className="space-y-3 text-[14px] text-text-2 leading-relaxed">
+        <div className="space-y-3 text-14 text-text-2 leading-relaxed">
           <p>Transaksi, kategori kustom, dan anggaran akan hilang, termasuk dari akun Anda, dan tidak bisa dikembalikan.</p>
           <p>Data Bayi, akun, dan biaya vaksin di modul Bayi tidak ikut terhapus.</p>
           <p>Unduh salinannya dulu lewat Ekspor Laporan di halaman ini kalau perlu.</p>
@@ -354,7 +352,7 @@ export const PengaturanPage: React.FC = () => {
           </div>
         }
       >
-        <p className="text-[14px] text-text-2 leading-relaxed">
+        <p className="text-14 text-text-2 leading-relaxed">
           Data keuangan tamu di perangkat ini akan hilang tanpa diunggah ke akun Anda, dan tidak bisa dikembalikan. Pilih Unggah ke akun kalau data itu ingin disimpan.
         </p>
       </BottomSheet>

@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Plus, Trash2, Edit2 } from "lucide-react";
 import { BottomSheet } from "../../../components/common/BottomSheet";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { createNewProfile } from "../../../data/seed";
 import { JenisKelamin, Profile } from "../../../types";
 import { getChildAge, todayLocal } from "../../../utils/dates";
@@ -9,6 +8,7 @@ import { FEATURES } from "../../../config/features";
 import { FieldUsiaKehamilan } from "../tumbuhkembang/components/FieldUsiaKehamilan";
 import { FieldJenisKelamin } from "../tumbuhkembang/components/FieldJenisKelamin";
 import { parseUsiaKehamilan } from "../tumbuhkembang/logic/profil";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -154,9 +154,9 @@ export const ProfileModal: React.FC<Props> = ({
       titleId="profil-title"
       title={mode === "list" ? "Kelola profil anak" : mode === "add" ? "Tambah profil anak" : "Ubah profil anak"}
     >
-        <div className="space-y-4 text-[14px]">
+        <div className="space-y-4 text-14">
           {errorMsg && !errorField && (
-            <div role="alert" className="p-3 bg-danger-tint text-danger-text rounded-control text-[13px]">
+            <div role="alert" className="p-3 bg-danger-tint text-danger-text rounded-control text-13">
               {errorMsg}
             </div>
           )}
@@ -184,7 +184,7 @@ export const ProfileModal: React.FC<Props> = ({
                         className="text-left flex items-center gap-3 min-w-0 flex-1 cursor-pointer"
                       >
                         <div
-                          className={`w-9 h-9 rounded-full flex items-center justify-center text-[13px] shrink-0 ${
+                          className={`w-9 h-9 rounded-full flex items-center justify-center text-13 shrink-0 ${
                             isActive
                               ? "bg-accent-tint text-accent-text"
                               : "bg-surface-sunken text-text-2"
@@ -193,15 +193,15 @@ export const ProfileModal: React.FC<Props> = ({
                           {p.panggilan.slice(0, 1).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[15px] text-text break-words">
+                          <p className="text-15 text-text break-words">
                             {p.panggilan}
                             {isActive && (
-                              <span className="ml-2 text-[12px] text-primary">
+                              <span className="ml-2 text-12 text-primary">
                                 (aktif)
                               </span>
                             )}
                           </p>
-                          <p className="text-[12px] text-text-2">
+                          <p className="text-12 text-text-2">
                             {childAge.text} · lahir {p.tanggalLahir}
                           </p>
                         </div>
@@ -236,21 +236,21 @@ export const ProfileModal: React.FC<Props> = ({
               {/* Confirm Delete Subpanel */}
               {confirmDeleteId && (
                 <div className="p-3 bg-danger-tint border border-danger/30 rounded-control space-y-2">
-                  <p className="text-[13px] text-danger-text font-medium">
+                  <p className="text-13 text-danger-text font-medium">
                     Hapus profil ini beserta seluruh catatan imunisasinya{FEATURES.tumbuhKembang ? " dan catatan tumbuh kembangnya" : ""}?
                   </p>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="px-3 py-1.5 bg-surface text-text rounded-chip border border-border text-[13px]"
+                      className="px-3 py-1.5 bg-surface text-text rounded-chip border border-border text-13"
                     >
                       Batal
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(confirmDeleteId)}
-                      className="px-3 py-1.5 bg-danger text-white rounded-chip text-[13px] font-medium"
+                      className="px-3 py-1.5 bg-danger text-white rounded-chip text-13 font-medium"
                     >
                       Ya, hapus
                     </button>
@@ -269,41 +269,29 @@ export const ProfileModal: React.FC<Props> = ({
             </div>
           ) : (
             <form onSubmit={handleSave} className="space-y-4">
-              <div className="space-y-1">
-                <label htmlFor="profil-nama" className="text-[13px] font-medium text-text">
-                  Nama panggilan anak
-                </label>
-                <input
-                  id="profil-nama"
+              <Field id="profil-nama" label="Nama panggilan anak" galat={errorField === "panggilan" ? errorMsg : undefined}>
+                <Isian
                   ref={namaRef}
                   type="text"
                   required
                   value={panggilan}
                   maxLength={40}
-                  {...ariaField("profil-nama", errorField === "panggilan" ? errorMsg : undefined)}
                   onChange={(e) => {
                     setPanggilan(e.target.value);
                     if (errorField === "panggilan") limpaskanError();
                   }}
                   placeholder="Contoh: Kayla / Danis"
-                  className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
-                <FieldError id="profil-nama">{errorField === "panggilan" ? errorMsg : undefined}</FieldError>
-              </div>
+              </Field>
 
-              <div className="space-y-1">
-                <label htmlFor="profil-lahir" className="text-[13px] font-medium text-text">
-                  Tanggal lahir
-                </label>
-                <input
-                  id="profil-lahir"
+              <Field id="profil-lahir" label="Tanggal lahir">
+                <Isian
                   type="date"
                   required
                   value={tanggalLahir}
                   onChange={(e) => setTanggalLahir(e.target.value)}
-                  className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
-              </div>
+              </Field>
 
               {FEATURES.tumbuhKembang && <FieldJenisKelamin value={jenisKelamin} onChange={setJenisKelamin} />}
               {FEATURES.tumbuhKembang && <FieldUsiaKehamilan
@@ -316,7 +304,7 @@ export const ProfileModal: React.FC<Props> = ({
                 />}
 
               <div className="space-y-1">
-                <label className="text-[13px] font-medium text-text">
+                <label className="text-13 font-medium text-text">
                   Catatan khusus (opsional)
                 </label>
                 <input
@@ -324,7 +312,7 @@ export const ProfileModal: React.FC<Props> = ({
                   value={catatan}
                   onChange={(e) => setCatatan(e.target.value)}
                   placeholder="Riwayat alergi, prematur, dsb."
-                  className="w-full px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
+                  className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
                 />
               </div>
 
@@ -332,13 +320,13 @@ export const ProfileModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => setMode("list")}
-                  className="px-4 py-2 text-[14px] font-medium text-text hover:bg-surface-sunken rounded-control border border-border-strong min-h-[44px] cursor-pointer"
+                  className="px-4 py-2 text-14 font-medium text-text hover:bg-surface-sunken rounded-control border border-border-strong min-h-[44px] cursor-pointer"
                 >
                   Kembali
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-[14px] font-medium bg-primary hover:bg-primary-hover text-primary-fg rounded-control min-h-[44px] cursor-pointer"
+                  className="px-5 py-2 text-14 font-medium bg-primary hover:bg-primary-hover text-primary-fg rounded-control min-h-[44px] cursor-pointer"
                 >
                   Simpan profil
                 </button>
