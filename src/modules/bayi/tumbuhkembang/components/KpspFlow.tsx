@@ -6,6 +6,7 @@ import { ATURAN, DOMAIN_LABEL, DOMAIN_URUT, FormulirKpsp } from "../konten";
 import { skorKpsp } from "../logic/skor";
 import { labelHasil } from "../logic/istilah";
 import { DisclaimerTumbuhKembang } from "./DisclaimerTumbuhKembang";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   formulir: FormulirKpsp;
@@ -19,7 +20,6 @@ interface Props {
 
 type Langkah = "intro" | "hasil" | number;
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolUtama =
   "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-[15px] min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const tombolSekunder =
@@ -87,7 +87,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
   if (langkah === "intro") {
     return (
       <div className="space-y-4 w-full">
-        <section className={`${kartu} space-y-4`} aria-labelledby="kpsp-judul">
+        <Kartu jarakIsi="4" aria-labelledby="kpsp-judul">
           <h2 id="kpsp-judul" ref={judulRef} tabIndex={-1} className="font-display text-[20px] text-text outline-none">
             KPSP umur {formulir.umurBulan} bulan
           </h2>
@@ -132,7 +132,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
             </button>
             {tombolKembali}
           </div>
-        </section>
+        </Kartu>
         <DisclaimerTumbuhKembang />
       </div>
     );
@@ -144,7 +144,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
     const tidakAda = DOMAIN_URUT.filter((d) => skor.tidakPerDomain[d] > 0);
     return (
       <div className="space-y-4 w-full">
-        <section className={`${kartu} space-y-4`} aria-labelledby="kpsp-hasil">
+        <Kartu jarakIsi="4" aria-labelledby="kpsp-hasil">
           <h2 id="kpsp-hasil" ref={judulRef} tabIndex={-1} className="font-display text-[20px] text-text outline-none">
             Hasil KPSP umur {formulir.umurBulan} bulan
           </h2>
@@ -194,7 +194,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
             </button>
           </div>
           {readOnly && <p className="text-[13px] text-text-2">Mode lihat saja: hasil tidak bisa disimpan.</p>}
-        </section>
+        </Kartu>
         <DisclaimerTumbuhKembang />
       </div>
     );
@@ -207,7 +207,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
   const terjawab = jawaban[indeks];
   return (
     <div className="space-y-4 w-full">
-      <section className={`${kartu} space-y-4`} aria-labelledby="kpsp-butir">
+      <Kartu jarakIsi="4" aria-labelledby="kpsp-butir">
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-2">
             <h2 id="kpsp-butir" ref={judulRef} tabIndex={-1} className="font-display text-[16px] text-text outline-none">
@@ -266,7 +266,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
         </div>
 
         <div>{tombolKembali}</div>
-      </section>
+      </Kartu>
     </div>
   );
 };
