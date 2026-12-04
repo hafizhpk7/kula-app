@@ -2,8 +2,8 @@ import React, { useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { judulFormulir } from "../../../config/copy";
 import { BottomSheet } from "../../../components/common/BottomSheet";
-import { FieldError, ariaField } from "../../../components/common/FieldError";
 import { FacilityType, Gratis, ScheduleRow, Status } from "../../../types";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -62,24 +62,19 @@ export const CustomRowModal: React.FC<Props> = ({
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title={judulFormulir(Boolean(rowToEdit), "jadwal kustom")} titleId="custom-title">
         <form onSubmit={handleSubmit} className="space-y-3.5 text-14">
-          <div className="space-y-1">
-            <label htmlFor="custom-vaksin" className="text-13 font-medium text-text">Nama vaksin</label>
-            <input
-              id="custom-vaksin"
+          <Field id="custom-vaksin" label="Nama vaksin" galat={errorMsg}>
+            <Isian
               ref={vaksinRef}
               type="text"
               required
               value={vaksin}
-              {...ariaField("custom-vaksin", errorMsg)}
               onChange={(e) => {
                 setVaksin(e.target.value);
                 if (errorMsg) setErrorMsg("");
               }}
               placeholder="Contoh: Tifoid Dosis 2 / Dengue Booster"
-              className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
-            <FieldError id="custom-vaksin">{errorMsg}</FieldError>
-          </div>
+          </Field>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
