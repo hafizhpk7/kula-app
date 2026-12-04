@@ -30,8 +30,8 @@ import { bacaVersiDilihat, simpanVersiDilihat } from "../../modules/rilis/penand
 import { IsiRilis, PengingatRilis } from "../../modules/rilis/PengingatRilis";
 import { RiwayatIsi } from "../../modules/rilis/RiwayatPage";
 
-const NYALA: BenderaRilis = { tumbuhKembang: true, revisiBayi: true, fotoMomen: true, drafTransaksi: true, imporCsv: true, bantuan: true };
-const MATI: BenderaRilis = { tumbuhKembang: false, revisiBayi: false, fotoMomen: false, drafTransaksi: false, imporCsv: false, bantuan: false };
+const NYALA: BenderaRilis = { tumbuhKembang: true, revisiBayi: true, fotoMomen: true, drafTransaksi: true, imporCsv: true, bantuan: true, tur: true, kabarFitur: true };
+const MATI: BenderaRilis = { tumbuhKembang: false, revisiBayi: false, fotoMomen: false, drafTransaksi: false, imporCsv: false, bantuan: false, tur: false, kabarFitur: false };
 
 beforeEach(() => {
   localStorage.clear();
@@ -55,9 +55,18 @@ describe("data catatan rilis", () => {
   });
 
   it("butir mengikuti flag", () => {
-    expect(butirTersedia(CATATAN[0], MATI)).toEqual([]);
-    expect(butirTersedia(CATATAN[0], NYALA).map((b) => b.id)).toEqual(["momen-foto", "impor-csv", "bantuan"]);
-    expect(butirTersedia(CATATAN[0], { ...NYALA, imporCsv: false }).map((b) => b.id)).not.toContain("impor-csv");
+    // Diubah sengaja: entri teratas kini 1.1; butir 1.0 diperiksa lewat CATATAN[1].
+    const r11 = CATATAN[0];
+    const r10 = CATATAN[1];
+    expect(r11.versi).toBe("1.1");
+    expect(r10.versi).toBe("1.0");
+    for (const r of [r11, r10]) expect(butirTersedia(r, MATI)).toEqual([]);
+    expect(butirTersedia(r10, NYALA).map((b) => b.id)).toEqual(["momen-foto", "impor-csv", "bantuan"]);
+    expect(butirTersedia(r10, { ...NYALA, imporCsv: false }).map((b) => b.id)).not.toContain("impor-csv");
+    expect(butirTersedia(r11, NYALA).map((b) => b.id)).toEqual(["tur", "kabar-fitur"]);
+    expect(butirTersedia(r11, { ...NYALA, tur: false }).map((b) => b.id)).toEqual(["kabar-fitur"]);
+    expect(butirTersedia(r11, { ...NYALA, bantuan: false }).map((b) => b.id)).toEqual(["kabar-fitur"]);
+    expect(butirTersedia(r11, { ...NYALA, kabarFitur: false }).map((b) => b.id)).toEqual(["tur"]);
   });
 
   it("rilisBaruSejak: kosong bila sudah terbaru, semua bila belum pernah atau versi asing", () => {

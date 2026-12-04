@@ -1,4 +1,4 @@
-import { FileUp, HelpCircle, Sparkles } from "lucide-react";
+import { BellRing, Compass, FileUp, HelpCircle, Sparkles } from "lucide-react";
 import type { ElementType } from "react";
 import type { WarnaUbin } from "../../components/common/UbinFitur";
 import type { BenderaBantuan } from "../bantuan/artikel";
@@ -11,6 +11,9 @@ import type { BenderaBantuan } from "../bantuan/artikel";
 
 export interface BenderaRilis extends BenderaBantuan {
   bantuan: boolean;
+  tur: boolean;
+  /** Kabar fitur baru lewat notifikasi: butuh flag kabarFitur dan push yang sudah dikonfigurasi. */
+  kabarFitur: boolean;
 }
 
 export interface ButirRilis {
@@ -32,6 +35,28 @@ export interface Rilis {
 }
 
 export const CATATAN: Rilis[] = [
+  {
+    versi: "1.1",
+    tanggal: "2026-12-04",
+    butir: [
+      {
+        id: "tur",
+        judul: "Tur singkat",
+        isi: "Lima langkah untuk mengenal modul. Bisa diulang kapan saja dari Bantuan.",
+        ikon: Compass,
+        warna: "hijau",
+        butuh: (b) => b.tur && b.bantuan
+      },
+      {
+        id: "kabar-fitur",
+        judul: "Kabar fitur baru",
+        isi: "Aktifkan di Pengaturan, bagian Pengingat di HP, untuk mendapat satu notifikasi setiap Kula punya fitur baru.",
+        ikon: BellRing,
+        warna: "toska",
+        butuh: (b) => b.kabarFitur
+      }
+    ]
+  },
   {
     versi: "1.0",
     tanggal: "2026-12-03",
