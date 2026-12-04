@@ -16,7 +16,7 @@ import { PengaturanNotifikasi } from "../../modules/push/PengaturanNotifikasi";
 import { lepasSaatKeluar } from "../../modules/push/klien";
 import { FEATURES } from "../../config/features";
 import { Kartu } from "../../components/common/Kartu";
-import { Tombol } from "../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../components/common/Tombol";
 
 const baris =
   "flex items-center gap-3 px-4 py-3 min-h-[64px] hover:bg-surface-sunken/60 transition cursor-pointer group";
@@ -258,7 +258,7 @@ export const GlobalSettingsPage: React.FC = () => {
               type="button"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="flex-1 rounded-full bg-danger text-white text-15 font-semibold min-h-[48px] cursor-pointer disabled:opacity-60"
+              className={`${kelasTombol({ nada: "bahaya", ukuran: "besar" })} flex-1`}
             >
               {isLoggingOut ? "Keluar..." : "Ya, keluar"}
             </button>

@@ -6,7 +6,7 @@ import { buatTemplat, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { ambilBawaanAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
 import { Field, Isian, IsianPanjang, Pilihan } from "../../../components/common/Field";
-import { Tombol } from "../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../components/common/Tombol";
 import { Halaman } from "../../../components/common/Halaman";
 
 
@@ -148,7 +148,7 @@ export const AjariKulaPage: React.FC = () => {
           <h2 className="font-display text-[17px] text-text">Templat tersimpan</h2>
           <p className="text-14 text-text">Notifikasi dengan bentuk serupa akan dibaca dengan templat ini. Teks contoh sudah dibuang.</p>
           <div className="flex flex-wrap gap-2">
-            <Link to="/keuangan-keluarga/tempel" className="px-5 min-h-[44px] rounded-full bg-primary text-primary-fg text-14 font-semibold inline-flex items-center hover:bg-primary-hover transition">
+            <Link to="/keuangan-keluarga/tempel" className={kelasTombol()}>
               Tempel teks
             </Link>
             <Tombol nada="sekunder" onClick={() => setSelesai(false)}>

@@ -5,6 +5,7 @@ import { AppShell } from "../../shell/components/AppShell";
 import { WARNA } from "../../components/common/UbinFitur";
 import { artikelTersedia, cariArtikel, type BenderaBantuan } from "./artikel";
 import { Tebal, benderaBantuan } from "./bantuan";
+import { kelasTombol } from "../../components/common/Tombol";
 
 const kartu = "bg-surface rounded-card border border-border shadow-[var(--shadow-card)]";
 
@@ -100,7 +101,7 @@ export const ArtikelIsi: React.FC<{ id: string; bendera: BenderaBantuan }> = ({ 
       {a.buka && (
         <Link
           to={a.buka.to}
-          className="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-[15px] font-semibold inline-flex items-center justify-center transition"
+          className={`${kelasTombol({ ukuran: "besar" })} w-full`}
         >
           {a.buka.label}
         </Link>

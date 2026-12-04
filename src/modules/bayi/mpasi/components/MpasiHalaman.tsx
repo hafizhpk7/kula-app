@@ -9,6 +9,7 @@ import { CatatMakanSheet } from "./CatatMakanSheet";
 import { PanduanReaksi } from "./PanduanReaksi";
 import { Kartu } from "../../../../components/common/Kartu";
 import { Halaman } from "../../../../components/common/Halaman";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -184,7 +185,7 @@ export const MpasiHalaman: React.FC<Props> = ({ profile, peran, namaPenulis, onS
                         </button>
                         <button
                           type="button"
-                          className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+                          className={kelasTombol({ nada: "bahaya" })}
                           onClick={() => {
                             onHapus(c.id);
                             setKonfirmHapus(null);

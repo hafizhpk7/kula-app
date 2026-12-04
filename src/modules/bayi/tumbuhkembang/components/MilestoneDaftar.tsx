@@ -7,7 +7,7 @@ import { CATATAN_PETA, PETA_BUTIR } from "../../../../components/three/tumbuh/pe
 import { MilestoneCatatan, MilestoneStatus } from "../../../../types";
 import { ButirKpsp, DOMAIN_LABEL, DOMAIN_URUT, FormulirKpsp } from "../konten";
 import { kelompokkanPerDomain, ringkasMilestone, statusButir } from "../logic/milestone";
-import { Tombol } from "../../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   formulir: FormulirKpsp;
@@ -121,7 +121,7 @@ export const MilestoneDaftar: React.FC<Props> = ({ formulir, catatan, readOnly, 
                         <button
                           type="button"
                           onClick={tawaran.onSimpan}
-                          className="px-4 rounded-full bg-mod-bayi text-mod-bayi-fg text-14 font-semibold min-h-[44px] inline-flex items-center hover:brightness-95 transition cursor-pointer"
+                          className={kelasTombol({ nada: "modul", modul: "bayi" })}
                         >
                           Simpan sebagai momen
                         </button>

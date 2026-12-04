@@ -19,7 +19,8 @@ import { bacaOffsetGanti } from "../tumbuhkembang/logic/stimulasi";
 import { penyimpananLokal } from "../tumbuhkembang/logic/rayakan";
 import { ButirHariIni, butirHariIni, labelAksiUtama, teksBulanHari, teksUlang, ulangBerikutnya } from "./ringkasBeranda";
 import { ubinBeranda } from "./fitur";
-import { Kartu } from "../../../components/common/Kartu";
+import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { kelasTombol } from "../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -33,7 +34,7 @@ interface Props {
 }
 
 const tombolUtama =
-  "w-full sm:w-auto px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  `${kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" })} w-full sm:w-auto`;
 
 const IKON_BUTIR: Record<ButirHariIni["jenis"], React.ElementType> = {
   imunisasi: CalendarClock,
@@ -201,7 +202,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
 
       {/* Kartu ringkas (RV3) */}
       <div data-tur="ringkas" className="grid grid-cols-2 gap-3">
-        <Link to={jalurImunisasi} className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-2 hover:border-border-strong transition`}>
+        <Link to={jalurImunisasi} className={`${kelasKartu("rapat")} space-y-2 hover:border-border-strong transition`}>
           <span className="block text-13 font-medium text-text-2">Imunisasi</span>
           <span className="block text-18 font-semibold text-text font-tabular">
             {selesai} dari {totalJadwal}
@@ -227,7 +228,7 @@ export const BerandaView: React.FC<Props> = ({ profile, paymentMode, tumbuhKemba
 const KartuMomenTerakhir: React.FC<{ profile: Profile }> = ({ profile }) => {
   const terakhir = urutkanJurnal(profile.jurnal)[0];
   return (
-    <Link to="/bayi/momen" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
+    <Link to="/bayi/momen" className={`${kelasKartu("rapat")} space-y-1 hover:border-border-strong transition`}>
       <span className="flex items-center gap-1.5 text-13 font-medium text-text-2">
         <Smile className="w-4 h-4" aria-hidden="true" />
         Momen terakhir
@@ -248,7 +249,7 @@ const KartuBiaya: React.FC<{ profile: Profile; paymentMode: PaymentMode }> = ({ 
   const estimasi = useMemo(() => calculateCostSummary(profile.schedule, undefined, paymentMode).total.tanggungSendiriMax, [profile.schedule, paymentMode]);
   const realisasi = profile.records.filter((r) => r.diberikan).reduce((s, r) => s + (r.biayaAktual || 0), 0);
   return (
-    <Link to="/bayi/biaya" className={`bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)] !p-4 space-y-1 hover:border-border-strong transition`}>
+    <Link to="/bayi/biaya" className={`${kelasKartu("rapat")} space-y-1 hover:border-border-strong transition`}>
       <span className="block text-13 font-medium text-text-2">Biaya vaksin</span>
       <span className="block text-18 font-semibold text-text font-tabular">{formatRupiah(realisasi)}</span>
       <span className="block text-12 text-text-2 font-tabular">dari estimasi maks. {formatRupiah(estimasi)}</span>

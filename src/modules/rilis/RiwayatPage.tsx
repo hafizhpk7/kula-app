@@ -6,6 +6,7 @@ import { formatIndonesianDate } from "../../utils/dates";
 import { CATATAN, butirTersedia, type BenderaRilis } from "./catatan";
 import { benderaRilis } from "./benderaRilis";
 import { Halaman } from "../../components/common/Halaman";
+import { Kartu } from "../../components/common/Kartu";
 
 export const RiwayatIsi: React.FC<{ bendera: BenderaRilis }> = ({ bendera }) => (
   <Halaman judul="Riwayat pembaruan" lebar="baca">
@@ -14,7 +15,7 @@ export const RiwayatIsi: React.FC<{ bendera: BenderaRilis }> = ({ bendera }) => 
       if (butir.length === 0) return null;
       const id = `rilis-${r.versi.replace(/\W/g, "-")}`;
       return (
-        <section key={r.versi} aria-labelledby={id} className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] p-5 space-y-3">
+        <Kartu key={r.versi} aria-labelledby={id} jarakIsi="3">
           <div>
             <h2 id={id} className="font-display text-[18px] text-text">
               Kula {r.versi}
@@ -37,7 +38,7 @@ export const RiwayatIsi: React.FC<{ bendera: BenderaRilis }> = ({ bendera }) => 
               );
             })}
           </ul>
-        </section>
+        </Kartu>
       );
     })}
   </Halaman>

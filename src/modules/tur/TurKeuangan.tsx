@@ -6,6 +6,7 @@ import { Tur } from "./Tur";
 import { langkahTurKeuangan } from "./langkahKeuangan";
 import { bacaStatusTur, simpanStatusTur } from "./penanda";
 import { Kartu } from "../../components/common/Kartu";
+import { kelasTombol } from "../../components/common/Tombol";
 
 
 /** Ajakan dan tur Keuangan di layar Ringkasan. Tidak menulis apa pun selain penanda tur di perangkat ini. */
@@ -42,7 +43,7 @@ export const TurKeuangan: React.FC = () => {
             <button
               type="button"
               onClick={() => setBuka(true)}
-              className="flex-1 sm:flex-none px-5 min-h-[48px] rounded-full bg-mod-uang text-mod-uang-fg text-15 font-semibold hover:brightness-95 transition cursor-pointer"
+              className={`${kelasTombol({ nada: "modul", modul: "uang", ukuran: "besar" })} flex-1 sm:flex-none`}
             >
               Mulai tur
             </button>

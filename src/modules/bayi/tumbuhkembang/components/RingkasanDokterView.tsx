@@ -7,6 +7,7 @@ import { susunRingkasanDokter } from "../logic/ringkasanDokter";
 import { titikAnak } from "../logic/pertumbuhan";
 import { GrafikPertumbuhan } from "./GrafikPertumbuhan";
 import { DisclaimerTumbuhKembang } from "./DisclaimerTumbuhKembang";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -36,7 +37,7 @@ export const RingkasanDokterView: React.FC<Props> = ({ profile, sekarang, onCeta
         <button
           type="button"
           onClick={() => (onCetak ? onCetak() : window.print())}
-          className="no-print px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
+          className={`${kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" })} no-print`}
         >
           <Printer className="w-5 h-5" aria-hidden="true" />
           Cetak

@@ -11,7 +11,7 @@ import { KuraBerenang } from "../../../components/common/LautKura";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
-import { Tombol } from "../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -118,7 +118,7 @@ export const DashboardTab: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onQuickMarkGiven(berikutnya.row)}
-                className="flex-1 sm:flex-none px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer"
+                className={`${kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" })} flex-1 sm:flex-none`}
               >
                 <Check className="w-5 h-5" strokeWidth={3} />
                 Tandai selesai

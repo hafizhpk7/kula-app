@@ -5,6 +5,7 @@ import { BottomSheet } from "../../../../components/common/BottomSheet";
 import type { CatatanMakan, Profile, ReaksiStimulasi, TeksturMakan } from "../../../../types";
 import { BATAS_MAKAN, HasilValidasiMakan, LABEL_REAKSI_MAKAN, LABEL_TEKSTUR, MasukanMakan, pecahBahan, validasiMakan } from "../logika";
 import { PanduanReaksi } from "./PanduanReaksi";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   isOpen: boolean;
@@ -29,7 +30,7 @@ const chip = (aktif: boolean) =>
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 
 /** Lembar cepat "Catat makan": bahan dan tanggal wajib, sisanya opsional. */
 export const CatatMakanSheet: React.FC<Props> = ({ isOpen, onClose, profile, ubah, teksturAwal, saran, onSimpan, sekarang }) => {

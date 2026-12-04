@@ -9,7 +9,8 @@ import { useFinance } from "../state/FinanceContext";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Field, Isian } from "../../../components/common/Field";
 import { Halaman } from "../../../components/common/Halaman";
-const tombolUtama = "px-5 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-14 font-semibold cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed";
+import { kelasTombol } from "../../../components/common/Tombol";
+const tombolUtama = kelasTombol();
 const tombolTepi = "px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-13 font-medium cursor-pointer hover:bg-surface-sunken transition disabled:opacity-50 disabled:cursor-not-allowed";
 
 const POLA_PAKET = /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/;

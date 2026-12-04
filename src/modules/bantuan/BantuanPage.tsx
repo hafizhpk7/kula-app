@@ -11,6 +11,7 @@ import { WARNA } from "../../components/common/UbinFitur";
 import { NAMA_MODUL, artikelTersedia, cariPanduan, type Artikel, type BenderaBantuan, type ModulBantuan } from "./artikel";
 import { benderaBantuan } from "./bantuan";
 import { Halaman } from "../../components/common/Halaman";
+import { kelasTombol } from "../../components/common/Tombol";
 
 const kartu = "bg-surface rounded-card border border-border shadow-[var(--shadow-card)]";
 
@@ -97,7 +98,7 @@ export const BantuanIsi: React.FC<{ bendera: BenderaBantuan; dari?: string }> = 
             {bendera.revisiBayi && (
               <Link
                 to="/bayi/beranda?tur=1"
-                className="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-mod-bayi text-mod-bayi-fg text-[14px] font-semibold hover:brightness-95 transition"
+                className={kelasTombol({ nada: "modul", modul: "bayi" })}
               >
                 Ulangi tur Bayi
               </Link>

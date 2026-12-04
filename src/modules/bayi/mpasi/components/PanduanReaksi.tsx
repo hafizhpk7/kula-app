@@ -1,6 +1,7 @@
 import React from "react";
 import { AlertTriangle, Phone } from "lucide-react";
 import { KONTEN_MPASI } from "../logika";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 /**
  * Arahan saat orang tua menandai "ada reaksi tidak biasa" (SUMBER-KONFLIK K15). Tanpa diagnosis dan tanpa dosis:
@@ -20,7 +21,7 @@ export const PanduanReaksi: React.FC<{ ringkas?: boolean; pembuka?: string }> = 
         </p>
         <a
           href={`tel:${gawat.nomor}`}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-danger text-white text-14 font-semibold"
+          className={kelasTombol({ nada: "bahaya" })}
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           Telepon {gawat.label.toLowerCase()} {gawat.nomor}

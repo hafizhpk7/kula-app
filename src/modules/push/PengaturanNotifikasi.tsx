@@ -5,6 +5,7 @@ import { FEATURES } from "../../config/features";
 import { pushDiaktifkan } from "./konfig";
 import { bacaPengaturanPush, NAMA_JENIS, PengaturanPush, SEMUA_JENIS_PUSH, simpanPengaturanPush } from "./pengaturan";
 import { adalahIOS, pushDidukung, terpasangSebagaiApp } from "./platform";
+import { Kartu } from "../../components/common/Kartu";
 
 const kelasInput = "px-3 py-2 text-[15px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const tombol = "px-5 min-h-[44px] rounded-full text-[14px] font-semibold cursor-pointer transition inline-flex items-center gap-2";
@@ -79,7 +80,7 @@ export const PengaturanNotifikasi: React.FC = () => {
   };
 
   return (
-    <section className="bg-surface rounded-card border border-border shadow-[var(--shadow-card)] p-5 space-y-4" aria-labelledby="blok-notifikasi">
+    <Kartu jarakIsi="4" aria-labelledby="blok-notifikasi">
       <div className="flex items-center gap-2.5">
         <BellRing className="w-5 h-5 text-primary-text" aria-hidden="true" />
         <h2 id="blok-notifikasi" className="font-display text-[16px] text-text">
@@ -176,6 +177,6 @@ export const PengaturanNotifikasi: React.FC = () => {
           {pesan}
         </p>
       )}
-    </section>
+    </Kartu>
   );
 };

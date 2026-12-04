@@ -8,6 +8,7 @@ import { GrupMilestone } from "../logic/momen";
 import type { FotoSiap } from "../../momen/foto/kompres";
 import type { PerubahanFoto } from "../../momen/foto/layanan";
 import { MAKS_FOTO_PER_MOMEN, PESAN_FOTO } from "../../momen/foto/batas";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 /** Foto di form (R3b). Tanpa ini, form menampilkan tempat foto nonaktif bila `tempatFoto`. */
 export interface KonfigFotoForm {
@@ -53,7 +54,7 @@ const kolom = "w-full px-3 py-2 text-16 rounded-control border border-border-str
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center hover:bg-surface-sunken transition cursor-pointer";
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center hover:brightness-95 active:scale-95 transition cursor-pointer";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 
 const tombolFoto =
   "min-h-[48px] px-3 rounded-control border border-border-strong bg-surface text-text text-14 font-medium inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer focus-within:ring-2 focus-within:ring-primary";

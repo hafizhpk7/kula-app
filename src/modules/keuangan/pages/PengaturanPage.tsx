@@ -18,7 +18,7 @@ import { adalahAppPendamping } from "../android/plugin";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
-import { Tombol } from "../../../components/common/Tombol";
+import { Tombol, kelasTombol } from "../../../components/common/Tombol";
 import { Halaman } from "../../../components/common/Halaman";
 
 export const PengaturanPage: React.FC = () => {
@@ -56,7 +56,7 @@ export const PengaturanPage: React.FC = () => {
   const tombolBatal =
     "px-5 rounded-full border border-border-strong text-text text-14 font-medium min-h-[48px] hover:bg-surface-sunken transition cursor-pointer";
   const tombolBahaya =
-    "flex-1 rounded-full bg-danger hover:bg-danger/90 text-white text-15 font-semibold min-h-[48px] transition cursor-pointer";
+    `${kelasTombol({ nada: "bahaya", ukuran: "besar" })} flex-1`;
 
   return (
     <Halaman judul="Pengaturan Keuangan" subjudul="Dompet, transaksi berulang, integrasi, dan ekspor." lebar="duaKolom">

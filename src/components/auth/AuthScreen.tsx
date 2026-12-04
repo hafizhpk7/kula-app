@@ -10,6 +10,7 @@ import {
   AUTH_ALLOW_EMAIL_LOGIN
 } from "../../config/app";
 import { validateUsername, formatLoginErrorMessage } from "../../utils/loginIdentity";
+import { kelasTombol } from "../common/Tombol";
 
 export const AuthScreen: React.FC = () => {
   const { signInWithGoogle, signInWithUsername, signUpWithEmail, continueAsGuest } = useAuth();
@@ -396,7 +397,7 @@ export const AuthScreen: React.FC = () => {
             <button
               type="submit"
               disabled={loading || googleLoading}
-              className="w-full py-2.5 bg-primary hover:bg-primary-hover text-primary-fg font-semibold rounded-full transition active:scale-[0.98] min-h-[48px] cursor-pointer mt-2 text-[15px]"
+              className={`${kelasTombol({ ukuran: "besar" })} w-full mt-2`}
             >
               {loading
                 ? "Memproses..."

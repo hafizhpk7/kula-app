@@ -8,6 +8,7 @@ import { bangunMomen, bisaHapusMomen, bisaUbahMomen, HasilValidasiMomen, kelompo
 import { AwalMomen, FormMomenSheet } from "./FormMomenSheet";
 import { Kartu } from "../../../../components/common/Kartu";
 import { Halaman } from "../../../../components/common/Halaman";
+import { kelasTombol } from "../../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -24,7 +25,7 @@ interface Props {
 }
 
 const tombolUtama =
-  "px-5 rounded-full bg-mod-bayi text-mod-bayi-fg font-semibold text-15 min-h-[48px] inline-flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition cursor-pointer";
+  kelasTombol({ nada: "modul", modul: "bayi", ukuran: "besar" });
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-14 font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
@@ -170,7 +171,7 @@ export const JurnalView: React.FC<Props> = ({ profile, peran, namaPenulis, onSim
             </button>
             <button
               type="button"
-              className="px-4 rounded-full bg-danger text-white text-14 font-semibold min-h-[44px] cursor-pointer"
+              className={kelasTombol({ nada: "bahaya" })}
               onClick={() => {
                 onHapus(hapusTarget.id);
                 setHapusId(null);
