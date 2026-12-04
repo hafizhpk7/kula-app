@@ -12,6 +12,7 @@ import { LABEL_JENIS, Potongan, cari, kutipan, potonganResepSaya, potonganStatis
 import { deteksi } from "../bahaya";
 import { masakDariBahan } from "../masak";
 import { BATAS_TANYA_DOKTER, bacaTanyaDokter, simpanTanyaDokter } from "../dokter";
+import { Kartu, kelasKartu } from "../../../../components/common/Kartu";
 
 export type TabAsisten = "cari" | "masak" | "dokter";
 
@@ -28,7 +29,6 @@ interface Props {
 /** Sama dengan halaman Resep, supaya pilihan "sembunyikan bahan yang pernah bereaksi" berlaku di kedua tempat. */
 const KUNCI_REAKSI = "kula_resep_sembunyi_reaksi";
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const kolom = "w-full px-3 py-2 text-[16px] rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 const chip = (aktif: boolean) =>
   `min-h-[44px] px-3 rounded-full border text-[14px] font-medium cursor-pointer transition ${
@@ -60,7 +60,7 @@ function simpanan(p?: Storage | null): Storage | null {
 const halamanTeks = (h: number[]) => (h.length ? `, hlm PDF ${h.join(", ")}` : "");
 
 const KartuSumber: React.FC<{ p: Potongan; ruteAktif: (r: string) => boolean }> = ({ p, ruteAktif }) => (
-  <li className={`${kartu} !p-4 space-y-2`}>
+  <Kartu as="li" jarakIsi="2" className="!p-4">
     <p className="text-[12px] font-semibold text-text-2">{LABEL_JENIS[p.jenis]}</p>
     <p className="text-[15px] font-semibold text-text break-words">{p.judul}</p>
     <p className="text-[14px] text-text leading-relaxed break-words">{kutipan(p.teks)}</p>
@@ -74,7 +74,7 @@ const KartuSumber: React.FC<{ p: Potongan; ruteAktif: (r: string) => boolean }> 
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </Link>
     )}
-  </li>
+  </Kartu>
 );
 
 /** Asisten Tahap 1 (P3b, ASISTEN-AI.md bagian 2): semua berjalan di perangkat, tanpa LLM dan tanpa jaringan. */
@@ -187,7 +187,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
       {tab === "cari" && (
         <div role="tabpanel" id={id("panel-cari")} aria-labelledby={id("tab-cari")} className="space-y-4">
           <form
-            className={`${kartu} space-y-3`}
+            className={`${kelasKartu()} space-y-3`}
             onSubmit={(e) => {
               e.preventDefault();
               tanya(ketikCari);
@@ -270,7 +270,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
 
       {tab === "masak" && (
         <div role="tabpanel" id={id("panel-masak")} aria-labelledby={id("tab-masak")} className="space-y-4">
-          <section className={`${kartu} space-y-3`} aria-labelledby={id("bahan-judul")}>
+          <Kartu jarakIsi="3" aria-labelledby={id("bahan-judul")}>
             <h2 id={id("bahan-judul")} className="font-display text-[16px] text-text">
               Bahan yang ada di rumah
             </h2>
@@ -361,7 +361,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                 )}
               </div>
             )}
-          </section>
+          </Kartu>
 
           <section aria-labelledby={id("masak-hasil")} className="space-y-3">
             <h2 id={id("masak-hasil")} className="font-display text-[16px] text-text px-1">
@@ -374,7 +374,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
             )}
             <ul className="space-y-3">
               {hasilMasak.cocok.map(({ resep: r, cocok, kurang }) => (
-                <li key={r.id} className={`${kartu} !p-4`}>
+                <Kartu as="li" key={r.id} className="!p-4">
                   <details>
                     <summary className="cursor-pointer min-h-[44px] list-none space-y-1">
                       <span className="block text-[15px] font-semibold text-text break-words">{r.judul}</span>
@@ -420,7 +420,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                       </p>
                     </div>
                   </details>
-                </li>
+                </Kartu>
               ))}
             </ul>
             {hasilMasak.disembunyikan.length > 0 && punya.length > 0 && (
@@ -435,7 +435,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
 
       {tab === "dokter" && (
         <div role="tabpanel" id={id("panel-dokter")} aria-labelledby={id("tab-dokter")} className="space-y-4">
-          <section className={`${kartu} space-y-3`} aria-labelledby={id("tanya-judul")}>
+          <Kartu jarakIsi="3" aria-labelledby={id("tanya-judul")}>
             <h2 id={id("tanya-judul")} className="font-display text-[16px] text-text">
               Pertanyaan untuk dokter
             </h2>
@@ -487,7 +487,7 @@ export const AsistenHalaman: React.FC<Props> = ({ profile, sekarang, ruteAktif, 
                 Tambah pertanyaan
               </button>
             </form>
-          </section>
+          </Kartu>
           {ruteAktif("/bayi/ringkasan-dokter") ? (
             <Link to="/bayi/ringkasan-dokter" className={`${tombolUtama} w-full`}>
               <ClipboardList className="w-5 h-5" aria-hidden="true" />
