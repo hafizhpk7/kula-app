@@ -85,6 +85,30 @@ Flag ini juga memasukkan `push-sw.js` ke service worker. Tidak ada rules Firesto
 4. iPhone: tambahkan ke Layar Utama dulu (layar ajakan muncul di Pengaturan), buka dari ikon, lalu aktifkan. Butuh iOS 16.4 atau lebih baru.
 5. "Matikan pengingat" harus menghentikan notifikasi; keluar dari akun juga melepas perangkat.
 
+## 9. Kabar fitur baru (opsional)
+
+Satu notifikasi per versi rilis untuk perangkat yang mencentang **Kabar dari Kula, Fitur baru** (bawaan mati). Tetap tanpa isi: service worker menanyakan nomor versi terbaru ke Worker (`GET /kabar`), membandingkannya dengan versi yang sedang dipakai app di perangkat itu, lalu menyusun teks umum. Perangkat yang sudah memakai versi yang diumumkan tidak menerima apa pun. Yang dicatat server hanya penanda "mau kabar" dan versi terakhir yang sudah dikirim ke perangkat itu.
+
+**Urutan wajib** (Worker versi baru membaca kolom yang belum ada bila migrasi terlewat):
+
+```bash
+npx wrangler d1 migrations apply kula-push --remote      # 0002_kabar.sql
+openssl rand -base64 32 | npx wrangler secret put ADMIN_TOKEN
+npx wrangler deploy
+```
+
+Lalu bangun app dengan `VITE_FEATURE_KABAR_FITUR=true` (bersama `VITE_FEATURE_PUSH_NOTIF` dan sebaiknya `VITE_FEATURE_CATATAN_RILIS`, tujuan ketukan notifikasi). Tanpa `ADMIN_TOKEN`, `POST /kabar` menjawab 503 dan tidak ada kabar yang pernah dikirim.
+
+**Mengumumkan rilis** (setelah app versi itu ter-deploy di Vercel, supaya service worker pengguna sudah punya fitur yang diumumkan; `versi` = entri teratas di `src/modules/rilis/catatan.ts`):
+
+```bash
+curl -X POST https://kula-push.<subdomain>.workers.dev/kabar \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"versi":"1.1"}'
+```
+
+Run Cron berikutnya mengirim ke perangkat yang berhak, paling banyak 30 push per run bersama pengingat (pengingat didahulukan). Satu versi hanya diumumkan sekali per perangkat; mengulang perintah dengan versi yang sama tidak mengirim ulang. Batasi pengumuman ke rilis yang memang layak diberitahukan.
+
 ## Pantau pemakaian
 
 Dashboard Cloudflare: Workers (permintaan harian, batas 100.000) dan D1 (baris ditulis harian, batas 100.000). Pagar kapasitas di kode: 300 langganan, 5 perangkat per akun, 30 push per run. Kuota habis tidak mengganggu app (lihat `PUSH-OPSI.md` bagian 7).

@@ -3,7 +3,7 @@ import { bytesKeB64url, teksKeB64url, b64urlKeBytes } from "../src/base64";
 import { verifikasiTokenFirebase } from "../src/firebase";
 import { buatJwtVapid, kirimPush, kunciPublikRaw } from "../src/vapid";
 import { dalamJamTenang, endpointSah, validasiDaftar } from "../src/validasi";
-import { BATAS_LANGGANAN, BATAS_PER_AKUN, berhenti, daftar, Deps, jalankanCron, KEDALUWARSA_MENIT, MAKS_PUSH_PER_RUN } from "../src/layanan";
+import { BATAS_LANGGANAN, BATAS_PER_AKUN, bacaKabar, berhenti, daftar, Deps, jalankanCron, KEDALUWARSA_MENIT, MAKS_PUSH_PER_RUN, umumkanKabar } from "../src/layanan";
 import { Memori } from "./memori";
 
 const subtle = crypto.subtle;
@@ -157,7 +157,9 @@ describe("daftar dan berhenti", () => {
     const m = new Memori();
     await daftar("token-sah", badan(), deps(m));
     const l = [...m.langganan.values()][0];
-    expect(Object.keys(l).sort()).toEqual(["dibuat", "endpoint", "gagal", "id", "tenang_mulai", "tenang_selesai", "tz_menit", "uid_hash"]);
+    // Sengaja berubah: kolom `kabar` (0 atau 1) menandai perangkat mau menerima kabar fitur baru; tanpa isi.
+    expect(Object.keys(l).sort()).toEqual(["dibuat", "endpoint", "gagal", "id", "kabar", "tenang_mulai", "tenang_selesai", "tz_menit", "uid_hash"]);
+    expect(l.kabar).toBe(0);
     expect(l.uid_hash).toBe("h(uid-1)");
     expect(JSON.stringify([...m.langganan.values()])).not.toContain('"uid-1"');
   });
@@ -187,7 +189,7 @@ describe("daftar dan berhenti", () => {
 describe("Cron", () => {
   const siapkan = async (n: number, tenang: [number, number] = [1260, 360]) => {
     const m = new Memori();
-    for (let i = 1; i <= n; i++) await m.gantiLangganan({ id: `l${i}`, uid_hash: `u${i}`, endpoint: EP(i), tz_menit: 420, tenang_mulai: tenang[0], tenang_selesai: tenang[1], dibuat: 0 }, [{ jenis: "imunisasi", kirimPada: NOW_MENIT - 10 }, { jenis: "tagihan", kirimPada: NOW_MENIT - 20 }]);
+    for (let i = 1; i <= n; i++) await m.gantiLangganan({ id: `l${i}`, uid_hash: `u${i}`, endpoint: EP(i), tz_menit: 420, tenang_mulai: tenang[0], tenang_selesai: tenang[1], dibuat: 0, kabar: false }, [{ jenis: "imunisasi", kirimPada: NOW_MENIT - 10 }, { jenis: "tagihan", kirimPada: NOW_MENIT - 20 }]);
     return m;
   };
   const jalan = async (m: Memori, status = 201, kunciV?: Awaited<ReturnType<typeof kunciVapid>>["k"]) => {
@@ -254,5 +256,128 @@ describe("Cron", () => {
     const { ringkas, panggilan } = await jalan(m);
     expect(ringkas.hilang).toBe(1);
     expect(panggilan).toHaveLength(0);
+  });
+});
+
+// ---------- kabar fitur baru ----------
+describe("kabar fitur baru", () => {
+  it("validasi: kabar opsional dan harus boolean", () => {
+    const dasar = { endpoint: EP(), tz: 420, tenang: [1260, 360], jadwal: [] };
+    const v = validasiDaftar(dasar, NOW_MENIT);
+    expect(v.ok && v.data.kabar).toBe(false);
+    const a = validasiDaftar({ ...dasar, kabar: true }, NOW_MENIT);
+    expect(a.ok && a.data.kabar).toBe(true);
+    expect(validasiDaftar({ ...dasar, kabar: "ya" }, NOW_MENIT).ok).toBe(false);
+  });
+
+  it("daftar menyimpan penanda kabar dan menggantinya saat mendaftar ulang", async () => {
+    const m = new Memori();
+    await daftar("token-sah", { ...badan(), kabar: true }, deps(m));
+    expect([...m.langganan.values()][0].kabar).toBe(1);
+    await daftar("token-sah", { ...badan(), kabar: false }, deps(m));
+    expect([...m.langganan.values()][0].kabar).toBe(0);
+  });
+
+  it("daftar dari app yang versinya sama dengan yang diumumkan: langsung ditandai, tanpa push kabar", async () => {
+    const m = new Memori();
+    m.versi = "1.1";
+    await daftar("token-sah", { ...badan(), kabar: true, versiApp: "1.1" }, deps(m));
+    expect(m.terakhir.get(`id(${EP(1)})`)).toBe("1.1");
+    const m2 = new Memori();
+    m2.versi = "1.1";
+    await daftar("token-sah", { ...badan(), kabar: true, versiApp: "1.0" }, deps(m2));
+    expect(m2.terakhir.size).toBe(0);
+    expect(validasiDaftar({ ...badan(), versiApp: "<x>" }, NOW_MENIT).ok).toBe(false);
+  });
+
+  it("umumkan: butuh rahasia pemilik; tanpa rahasia terkonfigurasi dinonaktifkan; versi harus sah", async () => {
+    const m = new Memori();
+    const dk = (adminToken?: string) => ({ penyimpanan: m, sekarangMenit: () => NOW_MENIT, adminToken });
+    expect((await umumkanKabar("x", { versi: "1.1" }, dk(undefined))).status).toBe(503);
+    expect((await umumkanKabar(null, { versi: "1.1" }, dk("rahasia"))).status).toBe(401);
+    expect((await umumkanKabar("salah", { versi: "1.1" }, dk("rahasia"))).status).toBe(401);
+    expect((await umumkanKabar("rahasia", { versi: "<script>" }, dk("rahasia"))).status).toBe(400);
+    expect((await umumkanKabar("rahasia", {}, dk("rahasia"))).status).toBe(400);
+    expect(m.versi).toBeNull();
+    expect((await umumkanKabar("rahasia", { versi: "1.1" }, dk("rahasia"))).status).toBe(200);
+    expect(m.versi).toBe("1.1");
+    expect((await bacaKabar({ penyimpanan: m })).body).toEqual({ versi: "1.1" });
+  });
+
+  const kunciKabar = async () => (await kunciVapid()).k;
+  const lingkup = async (m: Memori, status = 201) => {
+    const panggilan: { url: string; init: RequestInit }[] = [];
+    const ringkas = await jalankanCron({ penyimpanan: m, sekarangMenit: () => NOW_MENIT, kunci: await kunciKabar(), subjek: "mailto:a@example.invalid", fetchImpl: (async (url: string, init: RequestInit) => { panggilan.push({ url, init }); return new Response(null, { status }); }) as unknown as typeof fetch });
+    return { ringkas, panggilan };
+  };
+  const pasang = async (m: Memori, n: number, kabar: boolean, tenang: [number, number] = [1260, 360]) => {
+    for (let i = 1; i <= n; i++) await m.gantiLangganan({ id: `k${i}`, uid_hash: `u${i}`, endpoint: EP(i), tz_menit: 420, tenang_mulai: tenang[0], tenang_selesai: tenang[1], dibuat: 0, kabar }, []);
+  };
+
+  it("tanpa pengumuman, tidak ada push kabar", async () => {
+    const m = new Memori();
+    await pasang(m, 2, true);
+    const { ringkas, panggilan } = await lingkup(m);
+    expect(panggilan).toHaveLength(0);
+    expect(ringkas.kabar).toBe(0);
+  });
+
+  it("hanya perangkat yang mau kabar menerima, tanpa isi, dan sekali per versi", async () => {
+    const m = new Memori();
+    await pasang(m, 2, true);
+    await m.gantiLangganan({ id: "tidak", uid_hash: "ux", endpoint: EP(9), tz_menit: 420, tenang_mulai: 1260, tenang_selesai: 360, dibuat: 0, kabar: false }, []);
+    m.versi = "1.1";
+    const a = await lingkup(m);
+    expect(a.ringkas.kabar).toBe(2);
+    expect(a.panggilan).toHaveLength(2);
+    expect(a.panggilan.every((p) => p.init.body === undefined)).toBe(true);
+    expect(a.panggilan.some((p) => p.url === EP(9))).toBe(false);
+    const b = await lingkup(m);
+    expect(b.panggilan).toHaveLength(0);
+    m.versi = "1.2";
+    expect((await lingkup(m)).ringkas.kabar).toBe(2);
+  });
+
+  it("jam tenang menunda kabar tanpa menandainya; terkirim di run setelah jam tenang", async () => {
+    const m = new Memori();
+    await pasang(m, 1, true, [420, 600]); // 07:00-10:00 setempat, sekarang 08:00 WIB
+    m.versi = "1.1";
+    const a = await lingkup(m);
+    expect(a.panggilan).toHaveLength(0);
+    expect(a.ringkas.ditunda).toBe(1);
+    expect(m.terakhir.size).toBe(0);
+  });
+
+  it("pengingat didahulukan, memakai jatah bersama, dan satu push menutup keduanya", async () => {
+    const m = new Memori();
+    // k1 punya pengingat jatuh tempo dan mau kabar: satu push saja, kabar ikut ditandai
+    await m.gantiLangganan({ id: "k1", uid_hash: "u1", endpoint: EP(1), tz_menit: 420, tenang_mulai: 1260, tenang_selesai: 360, dibuat: 0, kabar: true }, [{ jenis: "imunisasi", kirimPada: NOW_MENIT - 10 }]);
+    await pasang(m, 0, true);
+    m.versi = "1.1";
+    const a = await lingkup(m);
+    expect(a.panggilan).toHaveLength(1);
+    expect(a.ringkas).toMatchObject({ terkirim: 1, kabar: 0 });
+    expect(m.terakhir.get("k1")).toBe("1.1");
+  });
+
+  it("jatah per run dijaga: paling banyak MAKS_PUSH_PER_RUN push, sisanya di run berikutnya", async () => {
+    const m = new Memori();
+    await pasang(m, MAKS_PUSH_PER_RUN + 10, true);
+    m.versi = "1.1";
+    const a = await lingkup(m);
+    expect(a.panggilan).toHaveLength(MAKS_PUSH_PER_RUN);
+    const b = await lingkup(m);
+    expect(b.panggilan).toHaveLength(10);
+  });
+
+  it("410 menghapus langganan; 503 menambah hitungan gagal dan kabar dicoba lagi", async () => {
+    const m = new Memori();
+    await pasang(m, 1, true);
+    m.versi = "1.1";
+    await lingkup(m, 503);
+    expect(m.langganan.get("k1")!.gagal).toBe(1);
+    expect(m.terakhir.size).toBe(0);
+    await lingkup(m, 410);
+    expect(m.langganan.size).toBe(0);
   });
 });

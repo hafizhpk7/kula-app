@@ -32,6 +32,8 @@
  * - `bantuan`: pusat Bantuan (`/bantuan`): panduan memakai layar yang ada, dengan pencarian. Panduan untuk fitur yang flag-nya mati tidak ditampilkan.
  * - `tur`: tur pengguna baru di Beranda Bayi (kartu ajakan Kura dan tur 5 langkah). Hanya tampil bila `revisiBayi` menyala. Penanda selesai disimpan di perangkat.
  * - `catatanRilis`: lembar "Baru di Kula" sekali setelah pembaruan dan halaman Riwayat pembaruan (`/pembaruan`). Isinya dari `modules/rilis/catatan.ts`; butir untuk fitur yang flag-nya mati tidak tampil.
+ * - `kabarFitur`: pilihan "Fitur baru" di Pengaturan notifikasi: satu push tanpa isi per versi rilis, bila pemilik mengumumkannya lewat Worker
+ *   (`POST /kabar`, docs/fitur/PUSH-DEPLOY.md). Butuh `pushNotif`, migrasi D1 0002 dan Worker versi baru sudah ter-deploy, dan sebaiknya `catatanRilis` (tujuan ketukan).
  * - `fotoMomen`: foto di Momen (R3b, D4; docs/fitur/USULAN-R3B.md). Butuh rules dan indeks R3b sudah di-deploy.
  */
 export const FEATURES = {
@@ -53,5 +55,6 @@ export const FEATURES = {
   androidPendamping: import.meta.env.VITE_FEATURE_ANDROID_PENDAMPING === "true",
   bantuan: import.meta.env.VITE_FEATURE_BANTUAN === "true",
   tur: import.meta.env.VITE_FEATURE_TUR === "true",
-  catatanRilis: import.meta.env.VITE_FEATURE_CATATAN_RILIS === "true"
+  catatanRilis: import.meta.env.VITE_FEATURE_CATATAN_RILIS === "true",
+  kabarFitur: import.meta.env.VITE_FEATURE_KABAR_FITUR === "true"
 } as const;

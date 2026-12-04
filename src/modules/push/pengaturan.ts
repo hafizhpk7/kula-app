@@ -10,6 +10,8 @@ export interface PengaturanPush {
   jamPengingat: number;
   tenangMulai: number;
   tenangSelesai: number;
+  /** Mau menerima satu notifikasi tiap ada fitur baru. Bawaan mati. */
+  kabarFiturBaru: boolean;
 }
 
 export const PENGATURAN_PUSH_AWAL: PengaturanPush = {
@@ -17,7 +19,8 @@ export const PENGATURAN_PUSH_AWAL: PengaturanPush = {
   jenis: { imunisasi: true, kpsp: true, tagihan: true },
   jamPengingat: 8 * 60,
   tenangMulai: 21 * 60,
-  tenangSelesai: 6 * 60
+  tenangSelesai: 6 * 60,
+  kabarFiturBaru: false
 };
 
 export const KUNCI_PENGATURAN_PUSH = "kula-push-pengaturan";
@@ -33,7 +36,8 @@ export function bacaPengaturanPush(): PengaturanPush {
       jenis: { imunisasi: p.jenis?.imunisasi !== false, kpsp: p.jenis?.kpsp !== false, tagihan: p.jenis?.tagihan !== false },
       jamPengingat: menit(p.jamPengingat, PENGATURAN_PUSH_AWAL.jamPengingat),
       tenangMulai: menit(p.tenangMulai, PENGATURAN_PUSH_AWAL.tenangMulai),
-      tenangSelesai: menit(p.tenangSelesai, PENGATURAN_PUSH_AWAL.tenangSelesai)
+      tenangSelesai: menit(p.tenangSelesai, PENGATURAN_PUSH_AWAL.tenangSelesai),
+      kabarFiturBaru: p.kabarFiturBaru === true
     };
   } catch {
     return PENGATURAN_PUSH_AWAL;

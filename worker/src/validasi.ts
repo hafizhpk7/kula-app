@@ -40,7 +40,9 @@ export function validasiDaftar(b: unknown, sekarangMenit: number): { ok: true; d
     lihat.add(k);
     jadwal.push({ jenis: jenis as PermintaanDaftar["jadwal"][number]["jenis"], kirimPada: kirimPada as number });
   }
-  return { ok: true, data: { endpoint: o.endpoint, tz: o.tz as number, tenang: [o.tenang[0] as number, o.tenang[1] as number], jadwal } };
+  if (o.kabar !== undefined && typeof o.kabar !== "boolean") return { ok: false, alasan: "kabar tidak sah" };
+  if (o.versiApp !== undefined && o.versiApp !== null && !versiSah(o.versiApp)) return { ok: false, alasan: "versi tidak sah" };
+  return { ok: true, data: { endpoint: o.endpoint, tz: o.tz as number, tenang: [o.tenang[0] as number, o.tenang[1] as number], jadwal, kabar: o.kabar === true, versiApp: (o.versiApp as string | null | undefined) ?? null } };
 }
 
 /** Apakah waktu setempat jatuh di jam tenang. mulai > selesai berarti melewati tengah malam. */
@@ -49,3 +51,6 @@ export function dalamJamTenang(nowMenit: number, tz: number, mulai: number, sele
   if (mulai === selesai) return false;
   return mulai < selesai ? t >= mulai && t < selesai : t >= mulai || t < selesai;
 }
+
+/** Versi catatan rilis: huruf, angka, titik, garis; paling panjang 20. Dipakai sebagai penanda, bukan isi. */
+export const versiSah = (v: unknown): v is string => typeof v === "string" && /^[0-9A-Za-z._-]{1,20}$/.test(v);
