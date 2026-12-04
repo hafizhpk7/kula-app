@@ -9,6 +9,7 @@ import { useToast } from "../../../../components/common/Toast";
 import { Kunjungan, kelompokkanKunjungan, kunjunganMendatang, labelWaktu, ringkasKunjungan } from "../logic/kunjungan";
 import { buatKalender, namaBerkasIcs, peristiwaDariKunjungan, unduhIcs } from "../logic/ics";
 import { labelHasil } from "../logic/istilah";
+import { Kartu } from "../../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -17,7 +18,6 @@ interface Props {
   sekarang?: Date;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 const tombolSekunder =
   "px-4 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] inline-flex items-center justify-center gap-2 hover:bg-surface-sunken transition cursor-pointer";
 
@@ -61,11 +61,11 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
     return (
       <div className="space-y-4 animate-fadeIn w-full">
         <PageHeader title="Kunjungan" />
-        <div className={kartu}>
+        <Kartu as="div">
           <p className="text-[14px] text-text-2">
             Kunjungan belum bisa dihitung. Periksa tanggal lahir di pengaturan anak.
           </p>
-        </div>
+        </Kartu>
       </div>
     );
   }
@@ -78,7 +78,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
       />
 
       {/* Kunjungan berikutnya */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="kunj-berikutnya">
+      <Kartu jarakIsi="3" aria-labelledby="kunj-berikutnya">
         <h2 id="kunj-berikutnya" className="font-display text-[16px] text-text">
           Kunjungan berikutnya
         </h2>
@@ -99,10 +99,10 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
             {terlewat.length} kunjungan sudah lewat jadwal dan masih ada yang belum dicatat. Lihat daftar di bawah.
           </p>
         )}
-      </section>
+      </Kartu>
 
       {/* Kalender */}
-      <section className={`${kartu} space-y-3`} aria-labelledby="kunj-kalender">
+      <Kartu jarakIsi="3" aria-labelledby="kunj-kalender">
         <h2 id="kunj-kalender" className="font-display text-[16px] text-text">
           Pengingat di kalender
         </h2>
@@ -129,7 +129,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
           Tambah semua kunjungan mendatang
         </button>
         {mendatang.length === 0 && <p className="text-[13px] text-text-2">Belum ada kunjungan mendatang untuk ditambahkan.</p>}
-      </section>
+      </Kartu>
 
       {/* Daftar kunjungan */}
       <ul className="space-y-3" aria-label="Daftar kunjungan">
@@ -138,7 +138,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
           const bisaKalender = k.status !== "Selesai" && k.hariKeTarget >= 0;
           return (
             <li key={k.bln}>
-              <section className={`${kartu} space-y-3`} aria-labelledby={idJudul}>
+              <Kartu jarakIsi="3" aria-labelledby={idJudul}>
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div>
                     <h2 id={idJudul} className="font-display text-[17px] text-text leading-snug">
@@ -193,7 +193,7 @@ export const KunjunganView: React.FC<Props> = ({ profile, onOpenVaccineDetail, s
                     Tambah ke kalender
                   </button>
                 )}
-              </section>
+              </Kartu>
             </li>
           );
         })}
