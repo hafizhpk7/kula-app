@@ -15,7 +15,7 @@
     "prebuild": "node scripts/validasi-konten.mjs",
     "test": "vitest run",
     "test:rules": "npx firebase-tools emulators:exec --only firestore --project demo-growbang \"vitest run --config vitest.rules.config.ts\"",
-    "lint": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json",
+    "lint": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json && node scripts/cek-desain.mjs",
     "test:worker": "vitest run --config vitest.worker.config.ts"
   },
   "dependencies": {
