@@ -4,6 +4,7 @@ import { createNewProfile } from "../../../data/seed";
 import { Profile } from "../../../types";
 import { todayLocal } from "../../../utils/dates";
 import { FieldError, ariaField } from "../../../components/common/FieldError";
+import { Field, Isian } from "../../../components/common/Field";
 
 interface Props {
   isOpen: boolean;
@@ -77,19 +78,14 @@ export const OnboardingModal: React.FC<Props> = ({ isOpen, onComplete }) => {
             </p>
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="onb-lahir" className="text-13 font-medium text-text">
-              Tanggal lahir
-            </label>
-            <input
-              id="onb-lahir"
+          <Field id="onb-lahir" label="Tanggal lahir">
+            <Isian
               type="date"
               required
               value={tanggalLahir}
               onChange={(e) => setTanggalLahir(e.target.value)}
-              className="w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]"
             />
-          </div>
+          </Field>
 
           <button
             type="submit"
