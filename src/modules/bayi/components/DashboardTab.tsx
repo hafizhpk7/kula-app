@@ -10,6 +10,7 @@ import { KulaMascotView } from "../../../components/three/KulaMascotView";
 import { KuraBerenang } from "../../../components/common/LautKura";
 import { PageHeader } from "../../../components/common/PageHeader";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
+import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 
 interface Props {
   profile: Profile;
@@ -22,7 +23,6 @@ interface Props {
   kartuKunjungan?: React.ReactNode;
 }
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 
 /** Ringkasan Bayi (docs/ux/UX-REDESIGN.md §5A): Berikutnya → Perlu perhatian → Kemajuan → Biaya. */
 export const DashboardTab: React.FC<Props> = ({
@@ -89,7 +89,7 @@ export const DashboardTab: React.FC<Props> = ({
 
   /* ── Blok 1: Berikutnya ── */
   const blokBerikutnya = (
-    <section className={`${kartu} space-y-3`} aria-labelledby="blok-berikutnya">
+    <Kartu jarakIsi="3" aria-labelledby="blok-berikutnya">
       <h2 id="blok-berikutnya" className="font-display text-[16px] text-text">
         Berikutnya
       </h2>
@@ -142,13 +142,13 @@ export const DashboardTab: React.FC<Props> = ({
           </p>
         </div>
       )}
-    </section>
+    </Kartu>
   );
 
   /* ── Blok 2: Perlu perhatian (hanya yang terlambat) ── */
   const blokPerhatian =
     overdueItems.length > 0 ? (
-      <section className={`${kartu} space-y-2`} aria-labelledby="blok-perhatian">
+      <Kartu jarakIsi="2" aria-labelledby="blok-perhatian">
         <div className="flex items-baseline justify-between">
           <h2 id="blok-perhatian" className="font-display text-[16px] text-text">
             Perlu perhatian
@@ -190,12 +190,12 @@ export const DashboardTab: React.FC<Props> = ({
             Lihat {overdueItems.length - 4} lainnya di Jadwal
           </button>
         )}
-      </section>
+      </Kartu>
     ) : null;
 
   /* ── Blok 3: Kemajuan ── */
   const blokKemajuan = (
-    <section className={`${kartu} space-y-3`} aria-labelledby="blok-kemajuan">
+    <Kartu jarakIsi="3" aria-labelledby="blok-kemajuan">
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="blok-kemajuan" className="font-display text-[16px] text-text">
           Kemajuan imunisasi
@@ -232,7 +232,7 @@ export const DashboardTab: React.FC<Props> = ({
           Vaksin pilihan <strong className="text-text font-medium">{pilihanDone} dari {pilihanRows.length}</strong>
         </span>
       </div>
-    </section>
+    </Kartu>
   );
 
   /* ── Blok 4: Biaya (satu baris) ── */
@@ -240,7 +240,7 @@ export const DashboardTab: React.FC<Props> = ({
     <button
       type="button"
       onClick={() => onNavigateToTab("biaya")}
-      className={`${kartu} w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition`}
+      className={`${kelasKartu()} w-full flex items-center gap-3 text-left cursor-pointer hover:border-border-strong transition`}
     >
       <span className="flex-1 min-w-0">
         <span className="block font-display text-[16px] text-text">Biaya vaksin</span>
