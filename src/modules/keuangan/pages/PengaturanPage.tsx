@@ -20,6 +20,7 @@ import { adalahAppPendamping } from "../android/plugin";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 export const PengaturanPage: React.FC = () => {
   const {
@@ -78,13 +79,11 @@ export const PengaturanPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
-            <button
-              type="button"
+            <Tombol
               onClick={uploadGuestDataToCloud}
-              className="px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-primary-fg text-13 font-medium transition cursor-pointer"
             >
               Unggah ke akun
-            </button>
+            </Tombol>
             <button
               type="button"
               onClick={() => setShowClearGuestConfirm(true)}
