@@ -5,7 +5,7 @@
 
 import React from "react";
 import { AnalitikRute } from "./analytics";
-import { HashRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { AuthScreen } from "./components/auth/AuthScreen";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { PWANotification } from "./components/common/PWANotification";
@@ -35,6 +35,8 @@ const BantuanPage = React.lazy(() => import("./modules/bantuan/BantuanPage"));
 const ArtikelPage = React.lazy(() => import("./modules/bantuan/ArtikelPage"));
 const RiwayatPage = React.lazy(() => import("./modules/rilis/RiwayatPage"));
 const PratinjauGerakanPage = React.lazy(() => import("./modules/bayi/pages/PratinjauGerakanPage"));
+// Katalog design system: hanya mode dev. Di produksi cabang ini dibuang saat build (import.meta.env.DEV = false).
+const KatalogKomponen = import.meta.env.DEV ? React.lazy(() => import("./shell/pages/KatalogKomponen")) : null;
 import { MomenPage } from "./modules/bayi/pages/MomenPage";
 import { AlihkanDenganQuery } from "./modules/bayi/pages/AlihkanDenganQuery";
 import { MilestonePage } from "./modules/bayi/pages/MilestonePage";
@@ -49,6 +51,16 @@ import { PengingatRilis } from "./modules/rilis/PengingatRilis";
 
 function AppRoutes() {
   const { user, loading: authLoading, isGuest } = useAuth();
+  const { pathname } = useLocation();
+
+  // Dev saja, sebelum gerbang login: katalog tidak memuat data pengguna.
+  if (KatalogKomponen && pathname === "/dev/komponen") {
+    return (
+      <React.Suspense fallback={null}>
+        <KatalogKomponen />
+      </React.Suspense>
+    );
+  }
 
   // Auth Loading Skeleton
   if (authLoading) {
