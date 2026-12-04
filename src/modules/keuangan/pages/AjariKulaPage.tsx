@@ -7,9 +7,9 @@ import { useFinance } from "../state/FinanceContext";
 import { buatTemplat, MasukanNotif, PenandaanAjar } from "../tangkap";
 import { ambilBawaanAjari } from "../tangkap/bagikan";
 import { Kartu } from "../../../components/common/Kartu";
+import { Field, Isian, IsianPanjang, Pilihan } from "../../../components/common/Field";
 import { Tombol } from "../../../components/common/Tombol";
 
-const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 type Mode = "nominal" | "merchant" | "arah";
 type ArahPilihan = "keluar" | "masuk" | "dari-kata";
@@ -161,21 +161,19 @@ export const AjariKulaPage: React.FC = () => {
       ) : (
         <>
           <Kartu jarakIsi="3">
-            <label htmlFor="ajari-teks" className="text-13 font-medium text-text">
-              Satu notifikasi
-            </label>
-            <textarea
-              id="ajari-teks"
-              value={teks}
-              onChange={(e) => {
-                setTeks(e.target.value);
-                setContoh(null);
-              }}
-              rows={4}
-              maxLength={2000}
-              placeholder="Tempel satu notifikasi di sini."
-              className={`${kelasInput} resize-y`}
-            />
+            <Field id="ajari-teks" label="Satu notifikasi">
+              <IsianPanjang
+                value={teks}
+                onChange={(e) => {
+                  setTeks(e.target.value);
+                  setContoh(null);
+                }}
+                rows={4}
+                maxLength={2000}
+                placeholder="Tempel satu notifikasi di sini."
+                className="resize-y"
+              />
+            </Field>
             <Tombol
               onClick={baca}
               disabled={!teks.trim()}
@@ -216,31 +214,27 @@ export const AjariKulaPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="ajari-arah" className="text-13 font-medium text-text">
-                  Arah
-                </label>
-                <select
-                  id="ajari-arah"
-                  value={arah}
-                  onChange={(e) => {
-                    setArah(e.target.value as ArahPilihan);
-                    setArahIdx(null);
-                    if (e.target.value === "dari-kata") setMode("arah");
-                    else if (mode === "arah") setMode("nominal");
-                  }}
-                  className={kelasInput}
-                >
-                  <option value="keluar">Selalu pengeluaran</option>
-                  <option value="masuk">Selalu pemasukan</option>
-                  <option value="dari-kata">Ikut kata di teks (debet atau kredit)</option>
-                </select>
+                <Field id="ajari-arah" label="Arah">
+                  <Pilihan
+                    value={arah}
+                    onChange={(e) => {
+                      setArah(e.target.value as ArahPilihan);
+                      setArahIdx(null);
+                      if (e.target.value === "dari-kata") setMode("arah");
+                      else if (mode === "arah") setMode("nominal");
+                    }}
+                  >
+                    <option value="keluar">Selalu pengeluaran</option>
+                    <option value="masuk">Selalu pemasukan</option>
+                    <option value="dari-kata">Ikut kata di teks (debet atau kredit)</option>
+                  </Pilihan>
+                </Field>
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="ajari-nama" className="text-13 font-medium text-text">
-                  Nama bank atau e-wallet
-                </label>
-                <input id="ajari-nama" value={nama} maxLength={40} onChange={(e) => setNama(e.target.value)} placeholder="Contoh: nama aplikasinya" className={kelasInput} />
+                <Field id="ajari-nama" label="Nama bank atau e-wallet">
+                  <Isian value={nama} maxLength={40} onChange={(e) => setNama(e.target.value)} placeholder="Contoh: nama aplikasinya" />
+                </Field>
               </div>
 
               {pratinjau && pratinjau.ok && (
