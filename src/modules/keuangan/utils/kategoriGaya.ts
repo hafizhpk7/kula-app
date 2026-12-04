@@ -26,16 +26,6 @@ export interface GayaKategori {
   warna: WarnaUbin;
 }
 
-/** Kelas statis supaya Tailwind menemukannya saat build. Dipakai untuk gelembung ikon. */
-export const KELAS_GELEMBUNG: Record<WarnaUbin, string> = {
-  hijau: "bg-ubin-hijau text-ubin-hijau-fg",
-  coral: "bg-ubin-coral text-ubin-coral-fg",
-  langit: "bg-ubin-langit text-ubin-langit-fg",
-  kuning: "bg-ubin-kuning text-ubin-kuning-fg",
-  ungu: "bg-ubin-ungu text-ubin-ungu-fg",
-  toska: "bg-ubin-toska text-ubin-toska-fg"
-};
-
 /** Warna pekat berurutan untuk segmen bar dan penandanya; token aksen agar terbaca di mode terang dan gelap. */
 export const WARNA_URUTAN = [
   "var(--primary)",

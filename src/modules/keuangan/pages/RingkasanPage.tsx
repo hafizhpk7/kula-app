@@ -25,7 +25,10 @@ import {
   TrendingUp,
   TrendingDown
 } from "lucide-react";
-import { gayaKategori, KELAS_GELEMBUNG, WARNA_URUTAN } from "../utils/kategoriGaya";
+import { gayaKategori, WARNA_URUTAN } from "../utils/kategoriGaya";
+import { WARNA as WARNA_UBIN } from "../../../components/common/UbinFitur";
+import { Kartu } from "../../../components/common/Kartu";
+import { Tombol, TautanTombol } from "../../../components/common/Tombol";
 import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
 import { MODULE_REGISTRY } from "../../registry";
@@ -55,8 +58,6 @@ const TOOLTIP_STYLE = {
   borderRadius: "12px",
   fontSize: "12px"
 };
-
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 
 export const RingkasanPage: React.FC = () => {
   const {
@@ -126,13 +127,9 @@ export const RingkasanPage: React.FC = () => {
       subtitle={<MonthSelector selectedMonth={selectedMonth} onMonthChange={setSelectedMonth} />}
       action={
         FEATURES.laporanKeuangan ? (
-          <Link
-            to="/keuangan-keluarga/laporan"
-            className="px-4 min-h-[44px] rounded-full border border-border-strong bg-surface text-text text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-surface-sunken transition"
-          >
-            <FileBarChart className="w-4 h-4" aria-hidden="true" />
-            <span>Laporan</span>
-          </Link>
+          <TautanTombol to="/keuangan-keluarga/laporan" nada="sekunder" ikon={FileBarChart}>
+            Laporan
+          </TautanTombol>
         ) : undefined
       }
     />
@@ -153,17 +150,12 @@ export const RingkasanPage: React.FC = () => {
     return (
       <div className="space-y-4">
         {header}
-        <div className={`${kartu} text-center space-y-3`}>
-          <p className="text-[14px] text-danger-text font-medium">Gagal memuat data keuangan.</p>
-          <button
-            type="button"
-            onClick={() => setSelectedMonth(selectedMonth)}
-            className="px-4 py-2 rounded-full bg-primary text-primary-fg text-[13px] font-medium transition cursor-pointer inline-flex items-center gap-2"
-          >
-            <RefreshCw className="w-4 h-4" />
-            <span>Coba lagi</span>
-          </button>
-        </div>
+        <Kartu as="div" className="text-center space-y-3">
+          <p className="text-14 text-danger-text font-medium">Gagal memuat data keuangan.</p>
+          <Tombol ikon={RefreshCw} onClick={() => setSelectedMonth(selectedMonth)}>
+            Coba lagi
+          </Tombol>
+        </Kartu>
       </div>
     );
   }
@@ -173,29 +165,26 @@ export const RingkasanPage: React.FC = () => {
   /* ── Blok 1: hero — sisa anggaran (atau total keluar kalau belum ada anggaran) ── */
   const warnaBar = persenTerpakai > 100 ? "bg-danger" : persenTerpakai >= 80 ? "bg-warning" : "bg-primary";
   const blokSisa = (
-    <section
-      className="relative overflow-hidden rounded-card border border-border bg-mod-uang-tint p-5 shadow-[var(--shadow-card)] space-y-4"
-      aria-labelledby="blok-sisa"
-    >
+    <Kartu varian="sorot" modul="uang" jarakIsi="4" aria-labelledby="blok-sisa">
       {/* hiasan: dua lingkaran koin di sudut, tidak membawa informasi */}
       <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 w-36 h-36 rounded-full bg-mod-uang/40" />
       <span aria-hidden="true" className="pointer-events-none absolute top-14 -right-14 w-28 h-28 rounded-full bg-mod-uang/25" />
 
       <div className="relative space-y-2">
-        <p id="blok-sisa" className="text-[12px] font-semibold text-text-2 uppercase tracking-wider">
+        <p id="blok-sisa" className="text-12 font-semibold text-text-2 uppercase tracking-wider">
           {adaAnggaran ? "Sisa anggaran kategori" : "Keluar bulan ini"}
         </p>
         {adaAnggaran ? (
-          <p className={`font-display text-[34px] leading-none font-tabular ${sisa < 0 ? "text-danger-text" : "text-text"}`}>
+          <p className={`font-display text-34 leading-none font-tabular ${sisa < 0 ? "text-danger-text" : "text-text"}`}>
             {sisa < 0 && <AlertTriangle className="inline w-6 h-6 mr-1.5 -mt-1" aria-hidden="true" />}
             {sisa < 0 ? `Lewat ${formatRupiah(-sisa)}` : formatRupiah(sisa)}
           </p>
         ) : (
-          <p className="font-display text-[34px] leading-none font-tabular text-text">{formatRupiah(summary.expense)}</p>
+          <p className="font-display text-34 leading-none font-tabular text-text">{formatRupiah(summary.expense)}</p>
         )}
         {expDelta !== null && expDelta !== 0 && (
           <p
-            className={`inline-flex items-center gap-1 rounded-full bg-surface/80 border border-border px-2.5 py-1 text-[12px] font-medium ${
+            className={`inline-flex items-center gap-1 rounded-full bg-surface/80 border border-border px-2.5 py-1 text-12 font-medium ${
               expDelta > 0 ? "text-accent-text" : "text-primary-text"
             }`}
           >
@@ -223,13 +212,13 @@ export const RingkasanPage: React.FC = () => {
           >
             <div className={`h-full rounded-full ${warnaBar}`} style={{ width: `${Math.min(100, persenTerpakai)}%` }} />
           </div>
-          <p className="text-[12.5px] text-text-2 font-tabular">
+          <p className="text-13 text-text-2 font-tabular">
             Terpakai {formatPersen(persenTerpakai)} dari {formatRupiah(budgetSummary.totalBudget)}
           </p>
           {tanpaBatas > 0 && (
             <Link
               to="/keuangan-keluarga/anggaran"
-              className="inline-flex items-center gap-1 min-h-[44px] text-[12.5px] text-text-2 hover:text-text font-tabular"
+              className="inline-flex items-center gap-1 min-h-[44px] text-13 text-text-2 hover:text-text font-tabular"
             >
               <span>Belum termasuk {formatRupiah(tanpaBatas)} di kategori tanpa anggaran</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -241,25 +230,25 @@ export const RingkasanPage: React.FC = () => {
       {/* Masuk / Keluar / Selisih */}
       <div className="relative grid grid-cols-2 gap-2.5">
         <div className="rounded-control bg-surface border border-border p-3 space-y-1.5 min-w-0">
-          <span className="flex items-center gap-2 text-[12.5px] text-text-2">
+          <span className="flex items-center gap-2 text-13 text-text-2">
             <span className="w-6 h-6 rounded-full bg-primary-tint text-primary-text flex items-center justify-center shrink-0">
               <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
             Masuk
           </span>
-          <p className="text-[15px] font-bold font-tabular text-primary-text break-words">{summary.income > 0 ? "+" : ""}{formatRupiah(summary.income)}</p>
+          <p className="text-15 font-bold font-tabular text-primary-text break-words">{summary.income > 0 ? "+" : ""}{formatRupiah(summary.income)}</p>
         </div>
         <div className="rounded-control bg-surface border border-border p-3 space-y-1.5 min-w-0">
-          <span className="flex items-center gap-2 text-[12.5px] text-text-2">
+          <span className="flex items-center gap-2 text-13 text-text-2">
             <span className="w-6 h-6 rounded-full bg-accent-tint text-accent-text flex items-center justify-center shrink-0">
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
             Keluar
           </span>
-          <p className="text-[15px] font-bold font-tabular text-text break-words">{summary.expense > 0 ? "−" : ""}{formatRupiah(summary.expense)}</p>
+          <p className="text-15 font-bold font-tabular text-text break-words">{summary.expense > 0 ? "−" : ""}{formatRupiah(summary.expense)}</p>
         </div>
       </div>
-      <div className="relative flex items-center justify-between gap-3 text-[13px]">
+      <div className="relative flex items-center justify-between gap-3 text-13">
         <span className="text-text-2">Selisih bulan ini</span>
         <strong className={`font-tabular font-bold ${summary.net < 0 ? "text-danger-text" : "text-primary-text"}`}>
           {summary.net < 0 ? "−" : summary.net > 0 ? "+" : ""}
@@ -270,20 +259,17 @@ export const RingkasanPage: React.FC = () => {
       {!adaAnggaran && (
         <Link
           to="/keuangan-keluarga/anggaran"
-          className="relative inline-flex items-center gap-1 min-h-[44px] text-[13px] font-semibold text-text hover:underline"
+          className="relative inline-flex items-center gap-1 min-h-[44px] text-13 font-semibold text-text hover:underline"
         >
           Atur anggaran <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       )}
-    </section>
+    </Kartu>
   );
 
   /* ── Blok 2: anggaran teratas ── */
   const blokAnggaran = adaAnggaran ? (
-    <section className={`${kartu} space-y-3`} aria-labelledby="blok-anggaran">
-      <h2 id="blok-anggaran" className="font-display text-[16px] text-text">
-        Anggaran
-      </h2>
+    <Kartu jarakIsi="3" judul="Anggaran">
       <ul className="space-y-3">
         {anggaranTeratas.map((row) => {
           const persen = Math.round((row.spent / row.budget) * 100);
@@ -295,7 +281,7 @@ export const RingkasanPage: React.FC = () => {
                 <span className="flex items-center gap-2 text-text font-medium min-w-0 break-words">
                   <span
                     aria-hidden="true"
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${KELAS_GELEMBUNG[gayaKategori(row.categoryId).warna]}`}
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${WARNA_UBIN[gayaKategori(row.categoryId).warna]}`}
                   >
                     {React.createElement(gayaKategori(row.categoryId).ikon, { className: "w-3.5 h-3.5", strokeWidth: 2.2 })}
                   </span>
@@ -327,28 +313,28 @@ export const RingkasanPage: React.FC = () => {
       </ul>
       <Link
         to="/keuangan-keluarga/anggaran"
-        className="inline-flex items-center gap-1 min-h-[44px] text-[13px] font-medium text-primary-text hover:underline"
+        className="inline-flex items-center gap-1 min-h-[44px] text-13 font-medium text-primary-text hover:underline"
       >
         Lihat semua anggaran <ChevronRight className="w-4 h-4" />
       </Link>
-    </section>
+    </Kartu>
   ) : null;
 
   /* ── Blok 3: transaksi terbaru ── */
   const blokTerbaru = (
-    <section className={`${kartu} space-y-2`} aria-labelledby="blok-terbaru">
-      <div className="flex items-center justify-between">
-        <h2 id="blok-terbaru" className="font-display text-[16px] text-text">
-          Terbaru
-        </h2>
+    <Kartu
+      jarakIsi="2"
+      judul="Terbaru"
+      aksiJudul={
         <Link
           to="/keuangan-keluarga/transaksi"
-          className="min-h-[44px] text-[13px] font-medium text-primary-text hover:underline flex items-center gap-1"
+          className="min-h-[44px] text-13 font-medium text-primary-text hover:underline flex items-center gap-1"
         >
           <span>Lihat semua</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
-      </div>
+      }
+    >
       <ul className="divide-y divide-border -mx-2">
         {recentEntries.map((entry) => {
           const isIncome = entry.type === "income";
@@ -358,26 +344,26 @@ export const RingkasanPage: React.FC = () => {
             <>
               <span
                 aria-hidden="true"
-                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${KELAS_GELEMBUNG[gaya.warna]}`}
+                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${WARNA_UBIN[gaya.warna]}`}
               >
                 <Ikon className="w-[18px] h-[18px]" strokeWidth={2.2} />
               </span>
               <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[14px] font-medium text-text truncate">
+                  <span className="text-14 font-medium text-text truncate">
                     {resolveCategoryName(config, entry.categoryId)}
                   </span>
                   {entry.source === "vaccine" && (
-                    <span className="text-[12px] px-2 py-0.5 rounded-full bg-info-tint text-info font-medium border border-info/20">
+                    <span className="text-12 px-2 py-0.5 rounded-full bg-info-tint text-info font-medium border border-info/20">
                       Dari jadwal vaksin
                     </span>
                   )}
                 </span>
-                <span className="block text-[12px] text-text-2 truncate">
+                <span className="block text-12 text-text-2 truncate">
                   {entry.note ? `${entry.note} · ${formatDayHeader(entry.date)}` : formatDayHeader(entry.date)}
                 </span>
               </span>
-              <span className={`text-[14px] font-bold font-tabular shrink-0 ${isIncome ? "text-primary-text" : "text-text"}`}>
+              <span className={`text-14 font-bold font-tabular shrink-0 ${isIncome ? "text-primary-text" : "text-text"}`}>
                 {isIncome ? "+" : "−"}
                 {formatRupiah(entry.amount)}
               </span>
@@ -400,7 +386,7 @@ export const RingkasanPage: React.FC = () => {
           );
         })}
       </ul>
-    </section>
+    </Kartu>
   );
 
   // Teks alternatif grafik: pembaca layar mendapat angkanya, bukan gambar kosong
@@ -412,15 +398,15 @@ export const RingkasanPage: React.FC = () => {
   // Warna bar menurut urutan (bukan kategori) supaya tiap segmen unik; "Kategori lain" selalu abu-abu.
   const warnaKategori = (id: string, i: number) => (id === "_lain" ? "var(--text-3)" : WARNA_URUTAN[i % WARNA_URUTAN.length]);
   const grafikKategori = (
-    <section className={`${kartu} space-y-4`} aria-labelledby="blok-kategori">
+    <Kartu jarakIsi="4" aria-labelledby="blok-kategori">
       <div className="space-y-0.5">
-        <h2 id="blok-kategori" className="font-display text-[16px] text-text">
+        <h2 id="blok-kategori" className="font-display text-16 text-text">
           Ke mana uangnya
         </h2>
-        <p className="text-[12.5px] text-text-2">Pengeluaran bulan ini per kategori</p>
+        <p className="text-13 text-text-2">Pengeluaran bulan ini per kategori</p>
       </div>
       {rincianKategori.length === 0 ? (
-        <p className="text-[13px] text-text-3 py-6 text-center">Belum ada pengeluaran di bulan ini.</p>
+        <p className="text-13 text-text-3 py-6 text-center">Belum ada pengeluaran di bulan ini.</p>
       ) : (
         <>
           <div className="flex h-3.5 w-full gap-[3px]" aria-hidden="true">
@@ -441,14 +427,14 @@ export const RingkasanPage: React.FC = () => {
                   <span
                     aria-hidden="true"
                     className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                      gaya ? KELAS_GELEMBUNG[gaya.warna] : "bg-surface-sunken text-text-2"
+                      gaya ? WARNA_UBIN[gaya.warna] : "bg-surface-sunken text-text-2"
                     }`}
                   >
-                    {Ikon ? <Ikon className="w-4 h-4" strokeWidth={2.2} /> : <span className="text-[13px] font-bold">…</span>}
+                    {Ikon ? <Ikon className="w-4 h-4" strokeWidth={2.2} /> : <span className="text-13 font-bold">…</span>}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] font-medium text-text truncate">{k.name}</span>
-                    <span className="flex items-center gap-1.5 text-[12px] text-text-2 font-tabular">
+                    <span className="flex items-center gap-1.5 text-12 text-text-2 font-tabular">
                       <span aria-hidden="true" className="w-2 h-2 rounded-full shrink-0" style={{ background: warnaKategori(k.id, i) }} />
                       {formatPersen(Math.round(k.persen))} dari total
                     </span>
@@ -460,7 +446,7 @@ export const RingkasanPage: React.FC = () => {
           </ul>
         </>
       )}
-    </section>
+    </Kartu>
   );
 
   /* ── Grafik tren (terlipat di HP) ── */
@@ -503,13 +489,13 @@ export const RingkasanPage: React.FC = () => {
 
       {config.includeVaccineCosts && pendingClaims.count > 0 && (
         <div className="p-3.5 bg-info-tint/60 border border-info/30 rounded-card flex items-center justify-between gap-3 text-text">
-          <span className="flex items-center gap-2 text-[13px] font-medium min-w-0">
+          <span className="flex items-center gap-2 text-13 font-medium min-w-0">
             <ShieldAlert className="w-5 h-5 text-info shrink-0" />
             <span>
               Klaim asuransi belum cair: {pendingClaims.count} klaim · {formatRupiah(pendingClaims.total)}
             </span>
           </span>
-          <Link to={bayiBiayaPath} className="text-[12px] font-medium text-info hover:underline inline-flex items-center gap-1 shrink-0">
+          <Link to={bayiBiayaPath} className="text-12 font-medium text-info hover:underline inline-flex items-center gap-1 shrink-0">
             <span>Lihat di Biaya vaksin</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -521,17 +507,17 @@ export const RingkasanPage: React.FC = () => {
           to="/keuangan-keluarga/perlu-dicek"
           className="p-3.5 bg-warning-tint/60 border border-warning/30 rounded-card flex items-center justify-between gap-3 text-text min-h-[44px]"
         >
-          <span className="flex items-center gap-2 text-[13px] font-medium min-w-0">
+          <span className="flex items-center gap-2 text-13 font-medium min-w-0">
             <Inbox className="w-5 h-5 text-warning-text shrink-0" aria-hidden="true" />
             <span>
               Perlu dicek:{" "}
-              <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-surface border border-warning/40 text-warning-text text-[12px] font-semibold" aria-label={`${draf.length} draf`}>
+              <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-surface border border-warning/40 text-warning-text text-12 font-semibold" aria-label={`${draf.length} draf`}>
                 {draf.length}
               </span>{" "}
               draf menunggu konfirmasi
             </span>
           </span>
-          <span className="text-[12px] font-medium text-warning-text inline-flex items-center gap-1 shrink-0">
+          <span className="text-12 font-medium text-warning-text inline-flex items-center gap-1 shrink-0">
             <span>Periksa</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
@@ -547,14 +533,9 @@ export const RingkasanPage: React.FC = () => {
             title="Belum ada transaksi bulan ini"
             description="Catat pemasukan dan pengeluaran untuk melihat sisa anggaran dan grafik."
             action={
-              <button
-                type="button"
-                onClick={() => bukaCatat()}
-                className="px-5 py-3 rounded-full bg-mod-uang text-mod-uang-fg text-[14px] font-semibold transition cursor-pointer inline-flex items-center gap-2"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Catat transaksi pertama</span>
-              </button>
+              <Tombol nada="modul" modul="uang" ikon={Plus} onClick={() => bukaCatat()}>
+                Catat transaksi pertama
+              </Tombol>
             }
           />
         </>
@@ -575,7 +556,7 @@ export const RingkasanPage: React.FC = () => {
       )}
 
       {config.includeVaccineCosts && skippedVaccineWithoutDate > 0 && (
-        <p className="text-[12px] text-text-3 flex items-center gap-1.5 pt-1">
+        <p className="text-12 text-text-3 flex items-center gap-1.5 pt-1">
           <Info className="w-3.5 h-3.5 shrink-0" />
           <span>{skippedVaccineWithoutDate} biaya vaksin belum punya tanggal pemberian, jadi belum dihitung.</span>
         </p>
