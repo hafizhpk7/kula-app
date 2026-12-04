@@ -28,7 +28,7 @@ export const PratinjauGerakanPage: React.FC = () => {
               setPilih(x.id);
               setWaktu(null);
             }}
-            className={`min-h-[44px] px-4 rounded-full border text-[14px] font-medium cursor-pointer transition ${
+            className={`min-h-[44px] px-4 rounded-full border text-14 font-medium cursor-pointer transition ${
               x.id === pilih ? "bg-primary-tint text-primary-text border-primary/40" : "bg-surface text-text border-border-strong hover:bg-surface-sunken"
             }`}
           >
@@ -41,14 +41,14 @@ export const PratinjauGerakanPage: React.FC = () => {
         <h2 id="gerakan-judul" className="font-display text-[17px] text-text">
           {g.judul}
         </h2>
-        <p className="text-[14px] text-text leading-relaxed">{g.keterangan}</p>
+        <p className="text-14 text-text leading-relaxed">{g.keterangan}</p>
         <AnimasiTumbuh key={`${g.id}-${diam}`} pose={g.id} modePaksa={diam ? "diam" : undefined} waktu={diam && waktu !== null ? waktu : undefined} />
-        <label className="flex items-center gap-3 min-h-[44px] text-[14px] text-text cursor-pointer">
+        <label className="flex items-center gap-3 min-h-[44px] text-14 text-text cursor-pointer">
           <input type="checkbox" checked={diam} onChange={(e) => setDiam(e.target.checked)} className="w-5 h-5" />
           <span>Tampilkan pose diam</span>
         </label>
         {diam && (
-          <label className="flex items-center gap-3 min-h-[44px] text-[14px] text-text">
+          <label className="flex items-center gap-3 min-h-[44px] text-14 text-text">
             <span className="shrink-0">Titik waktu</span>
             <input
               type="range"
@@ -61,7 +61,7 @@ export const PratinjauGerakanPage: React.FC = () => {
             />
           </label>
         )}
-        <p className="text-[12px] text-text-2">Gambar ini perlu dicek tenaga kesehatan sebelum dipakai.</p>
+        <p className="text-12 text-text-2">Gambar ini perlu dicek tenaga kesehatan sebelum dipakai.</p>
       </Kartu>
     </div>
   );
