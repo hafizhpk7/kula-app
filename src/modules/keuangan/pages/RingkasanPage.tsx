@@ -10,7 +10,22 @@ import {
   Legend,
   CartesianGrid
 } from "recharts";
-import { FileBarChart, ShieldAlert, Info, Plus, ArrowRight, RefreshCw, AlertTriangle, ChevronRight, Inbox } from "lucide-react";
+import {
+  FileBarChart,
+  ShieldAlert,
+  Info,
+  Plus,
+  ArrowRight,
+  ArrowDownLeft,
+  ArrowUpRight,
+  RefreshCw,
+  AlertTriangle,
+  ChevronRight,
+  Inbox,
+  TrendingUp,
+  TrendingDown
+} from "lucide-react";
+import { gayaKategori, KELAS_GELEMBUNG, WARNA_URUTAN } from "../utils/kategoriGaya";
 import { FEATURES } from "../../../config/features";
 import { formatRupiah } from "../../../utils/calc";
 import { MODULE_REGISTRY } from "../../registry";
@@ -81,19 +96,23 @@ export const RingkasanPage: React.FC = () => {
 
   const trendData = buildTrend(entries, selectedMonth, 6);
 
-  const chartCategoryData = React.useMemo(() => {
-    if (summary.expenseByCategory.length === 0) return [];
-    const top = summary.expenseByCategory.slice(0, 8);
-    const rest = summary.expenseByCategory.slice(8);
-    const result = top.map((item) => ({
+  // 5 kategori terbesar + sisanya digabung; persen dihitung dari total keluar bulan ini.
+  const rincianKategori = React.useMemo(() => {
+    const total = summary.expense;
+    if (summary.expenseByCategory.length === 0 || total <= 0) return [];
+    const top = summary.expenseByCategory.slice(0, 5).map((item) => ({
+      id: item.categoryId,
       name: resolveCategoryName(config, item.categoryId),
-      total: item.total
+      total: item.total,
+      persen: (item.total / total) * 100
     }));
-    if (rest.length > 0) {
-      result.push({ name: "Kategori lain", total: rest.reduce((s, i) => s + i.total, 0) });
+    const sisaKat = summary.expenseByCategory.slice(5);
+    if (sisaKat.length > 0) {
+      const jumlah = sisaKat.reduce((s, i) => s + i.total, 0);
+      top.push({ id: "_lain", name: "Kategori lain", total: jumlah, persen: (jumlah / total) * 100 });
     }
-    return result;
-  }, [summary.expenseByCategory, config]);
+    return top;
+  }, [summary.expenseByCategory, summary.expense, config]);
 
   const recentEntries = React.useMemo(() => {
     const monthList = entries.filter((e) => monthKeyOf(e.date) === selectedMonth);
@@ -151,76 +170,109 @@ export const RingkasanPage: React.FC = () => {
 
   const isMonthEmpty = summary.count === 0;
 
-  /* ── Blok 1: sisa anggaran (atau total keluar kalau belum ada anggaran) ── */
+  /* ── Blok 1: hero — sisa anggaran (atau total keluar kalau belum ada anggaran) ── */
+  const warnaBar = persenTerpakai > 100 ? "bg-danger" : persenTerpakai >= 80 ? "bg-warning" : "bg-primary";
   const blokSisa = (
-    <section className={`${kartu} space-y-3`} aria-labelledby="blok-sisa">
-      <p id="blok-sisa" className="text-[12px] font-semibold text-text-3 uppercase tracking-wider">
-        {adaAnggaran ? "Sisa anggaran kategori" : "Keluar bulan ini"}
-      </p>
-      {adaAnggaran ? (
-        <>
-          <p className={`font-display text-[32px] leading-none font-tabular ${sisa < 0 ? "text-danger-text" : "text-text"}`}>
+    <section
+      className="relative overflow-hidden rounded-card border border-border bg-mod-uang-tint p-5 shadow-[var(--shadow-card)] space-y-4"
+      aria-labelledby="blok-sisa"
+    >
+      {/* hiasan: dua lingkaran koin di sudut, tidak membawa informasi */}
+      <span aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 w-36 h-36 rounded-full bg-mod-uang/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-14 -right-14 w-28 h-28 rounded-full bg-mod-uang/25" />
+
+      <div className="relative space-y-2">
+        <p id="blok-sisa" className="text-[12px] font-semibold text-text-2 uppercase tracking-wider">
+          {adaAnggaran ? "Sisa anggaran kategori" : "Keluar bulan ini"}
+        </p>
+        {adaAnggaran ? (
+          <p className={`font-display text-[34px] leading-none font-tabular ${sisa < 0 ? "text-danger-text" : "text-text"}`}>
             {sisa < 0 && <AlertTriangle className="inline w-6 h-6 mr-1.5 -mt-1" aria-hidden="true" />}
             {sisa < 0 ? `Lewat ${formatRupiah(-sisa)}` : formatRupiah(sisa)}
           </p>
-          <div className="space-y-1">
-            <div
-              className="w-full h-3 bg-track border border-field rounded-full overflow-hidden"
-              role="progressbar"
-              aria-valuenow={persenTerpakai}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Anggaran terpakai"
-            >
-              <div
-                className={`h-full rounded-full ${
-                  persenTerpakai > 100 ? "bg-danger" : persenTerpakai >= 80 ? "bg-warning" : "bg-primary"
-                }`}
-                style={{ width: `${Math.min(100, persenTerpakai)}%` }}
-              />
-            </div>
-            <p className="text-[12.5px] text-text-2 font-tabular">
-              Terpakai {formatPersen(persenTerpakai)} dari {formatRupiah(budgetSummary.totalBudget)}
-            </p>
-            {tanpaBatas > 0 && (
-              <Link
-                to="/keuangan-keluarga/anggaran"
-                className="inline-flex items-center gap-1 min-h-[44px] text-[12.5px] text-text-2 hover:text-text font-tabular"
-              >
-                <span>Belum termasuk {formatRupiah(tanpaBatas)} di kategori tanpa anggaran</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </Link>
+        ) : (
+          <p className="font-display text-[34px] leading-none font-tabular text-text">{formatRupiah(summary.expense)}</p>
+        )}
+        {expDelta !== null && expDelta !== 0 && (
+          <p
+            className={`inline-flex items-center gap-1 rounded-full bg-surface/80 border border-border px-2.5 py-1 text-[12px] font-medium ${
+              expDelta > 0 ? "text-accent-text" : "text-primary-text"
+            }`}
+          >
+            {expDelta > 0 ? (
+              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <TrendingDown className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-          </div>
-        </>
-      ) : (
-        <p className="font-display text-[32px] leading-none font-tabular text-text">{formatRupiah(summary.expense)}</p>
-      )}
-      <div className="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-[13px] font-tabular">
-        <span className="text-text-2">
-          Masuk <strong className="text-primary-text font-semibold">+{formatRupiah(summary.income)}</strong>
-        </span>
-        <span className="text-text-2">
-          Keluar <strong className="text-text font-semibold">−{formatRupiah(summary.expense)}</strong>
-        </span>
-        <span className="text-text-2">
-          Selisih{" "}
-          <strong className={`font-semibold ${summary.net < 0 ? "text-danger-text" : "text-primary-text"}`}>
-            {formatRupiah(summary.net)}
-          </strong>
-        </span>
+            <span>
+              {expDelta > 0 ? "Naik" : "Turun"} {formatPersen(Math.abs(expDelta))} dari bulan lalu
+            </span>
+          </p>
+        )}
       </div>
-      {expDelta !== null && expDelta !== 0 && (
-        <p className="text-[12px] text-text-2">
-          Pengeluaran {expDelta > 0 ? "↑ naik" : "↓ turun"} {formatPersen(Math.abs(expDelta))} dari bulan lalu
-        </p>
+
+      {adaAnggaran && (
+        <div className="relative space-y-1">
+          <div
+            className="w-full h-3 bg-surface/70 border border-field rounded-full overflow-hidden"
+            role="progressbar"
+            aria-valuenow={persenTerpakai}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Anggaran terpakai"
+          >
+            <div className={`h-full rounded-full ${warnaBar}`} style={{ width: `${Math.min(100, persenTerpakai)}%` }} />
+          </div>
+          <p className="text-[12.5px] text-text-2 font-tabular">
+            Terpakai {formatPersen(persenTerpakai)} dari {formatRupiah(budgetSummary.totalBudget)}
+          </p>
+          {tanpaBatas > 0 && (
+            <Link
+              to="/keuangan-keluarga/anggaran"
+              className="inline-flex items-center gap-1 min-h-[44px] text-[12.5px] text-text-2 hover:text-text font-tabular"
+            >
+              <span>Belum termasuk {formatRupiah(tanpaBatas)} di kategori tanpa anggaran</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       )}
+
+      {/* Masuk / Keluar / Selisih */}
+      <div className="relative grid grid-cols-2 gap-2.5">
+        <div className="rounded-control bg-surface border border-border p-3 space-y-1.5 min-w-0">
+          <span className="flex items-center gap-2 text-[12.5px] text-text-2">
+            <span className="w-6 h-6 rounded-full bg-primary-tint text-primary-text flex items-center justify-center shrink-0">
+              <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            Masuk
+          </span>
+          <p className="text-[15px] font-bold font-tabular text-primary-text break-words">{summary.income > 0 ? "+" : ""}{formatRupiah(summary.income)}</p>
+        </div>
+        <div className="rounded-control bg-surface border border-border p-3 space-y-1.5 min-w-0">
+          <span className="flex items-center gap-2 text-[12.5px] text-text-2">
+            <span className="w-6 h-6 rounded-full bg-accent-tint text-accent-text flex items-center justify-center shrink-0">
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            Keluar
+          </span>
+          <p className="text-[15px] font-bold font-tabular text-text break-words">{summary.expense > 0 ? "−" : ""}{formatRupiah(summary.expense)}</p>
+        </div>
+      </div>
+      <div className="relative flex items-center justify-between gap-3 text-[13px]">
+        <span className="text-text-2">Selisih bulan ini</span>
+        <strong className={`font-tabular font-bold ${summary.net < 0 ? "text-danger-text" : "text-primary-text"}`}>
+          {summary.net < 0 ? "−" : summary.net > 0 ? "+" : ""}
+          {formatRupiah(Math.abs(summary.net))}
+        </strong>
+      </div>
+
       {!adaAnggaran && (
         <Link
           to="/keuangan-keluarga/anggaran"
-          className="inline-flex items-center gap-1 min-h-[44px] text-[13px] font-medium text-primary-text hover:underline"
+          className="relative inline-flex items-center gap-1 min-h-[44px] text-[13px] font-semibold text-text hover:underline"
         >
-          Atur anggaran <ArrowRight className="w-3.5 h-3.5" />
+          Atur anggaran <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       )}
     </section>
@@ -238,9 +290,15 @@ export const RingkasanPage: React.FC = () => {
           const lewat = row.status.state === "over";
           const hampir = row.status.state === "warning";
           return (
-            <li key={row.categoryId} className="space-y-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[13.5px]">
-                <span className="flex items-center gap-1.5 text-text font-medium min-w-0 break-words">
+            <li key={row.categoryId} className="space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[13.5px]">
+                <span className="flex items-center gap-2 text-text font-medium min-w-0 break-words">
+                  <span
+                    aria-hidden="true"
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${KELAS_GELEMBUNG[gayaKategori(row.categoryId).warna]}`}
+                  >
+                    {React.createElement(gayaKategori(row.categoryId).ikon, { className: "w-3.5 h-3.5", strokeWidth: 2.2 })}
+                  </span>
                   {(lewat || hampir) && (
                     <AlertTriangle className={`w-4 h-4 shrink-0 ${lewat ? "text-danger-text" : "text-warning-text"}`} aria-hidden="true" />
                   )}
@@ -294,9 +352,17 @@ export const RingkasanPage: React.FC = () => {
       <ul className="divide-y divide-border -mx-2">
         {recentEntries.map((entry) => {
           const isIncome = entry.type === "income";
+          const gaya = gayaKategori(entry.categoryId);
+          const Ikon = gaya.ikon;
           const isi = (
             <>
-              <span className="min-w-0 space-y-0.5">
+              <span
+                aria-hidden="true"
+                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${KELAS_GELEMBUNG[gaya.warna]}`}
+              >
+                <Ikon className="w-[18px] h-[18px]" strokeWidth={2.2} />
+              </span>
+              <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="flex items-center gap-2 flex-wrap">
                   <span className="text-[14px] font-medium text-text truncate">
                     {resolveCategoryName(config, entry.categoryId)}
@@ -308,7 +374,7 @@ export const RingkasanPage: React.FC = () => {
                   )}
                 </span>
                 <span className="block text-[12px] text-text-2 truncate">
-                  {entry.note || formatDayHeader(entry.date)}
+                  {entry.note ? `${entry.note} · ${formatDayHeader(entry.date)}` : formatDayHeader(entry.date)}
                 </span>
               </span>
               <span className={`text-[14px] font-bold font-tabular shrink-0 ${isIncome ? "text-primary-text" : "text-text"}`}>
@@ -320,12 +386,12 @@ export const RingkasanPage: React.FC = () => {
           return (
             <li key={entry.id}>
               {entry.readOnly ? (
-                <div className="py-3 px-2 flex items-center justify-between gap-3">{isi}</div>
+                <div className="py-3 px-2 flex items-center gap-3">{isi}</div>
               ) : (
                 <button
                   type="button"
                   onClick={() => bukaCatat(entry)}
-                  className="w-full text-left py-3 px-2 flex items-center justify-between gap-3 rounded-chip hover:bg-surface-sunken/60 transition cursor-pointer"
+                  className="w-full text-left py-3 px-2 flex items-center gap-3 rounded-chip hover:bg-surface-sunken/60 transition cursor-pointer"
                 >
                   {isi}
                 </button>
@@ -338,38 +404,66 @@ export const RingkasanPage: React.FC = () => {
   );
 
   // Teks alternatif grafik: pembaca layar mendapat angkanya, bukan gambar kosong
-  const labelGrafikKategori = `Pengeluaran per kategori bulan ini. ${chartCategoryData
-    .map((d) => `${d.name} ${formatRupiah(d.total)}`)
-    .join("; ")}.`;
   const labelGrafikTren = `Pemasukan dan pengeluaran ${trendData.length} bulan terakhir. ${trendData
     .map((d) => `${d.label}: masuk ${formatRupiah(d.income)}, keluar ${formatRupiah(d.expense)}`)
     .join("; ")}.`;
 
-  /* ── Grafik (terlipat di HP) ── */
+  /* ── Blok 4: ke mana uangnya (bar bertumpuk + daftar kategori teratas) ── */
+  // Warna bar menurut urutan (bukan kategori) supaya tiap segmen unik; "Kategori lain" selalu abu-abu.
+  const warnaKategori = (id: string, i: number) => (id === "_lain" ? "var(--text-3)" : WARNA_URUTAN[i % WARNA_URUTAN.length]);
   const grafikKategori = (
-    <Lipat
-      title="Pengeluaran per kategori"
-      summary={chartCategoryData[0] ? `Terbesar: ${chartCategoryData[0].name}` : undefined}
-      forceOpen={lebar}
-    >
-      {chartCategoryData.length === 0 ? (
-        <p className="text-[13px] text-text-3 py-8 text-center">Belum ada pengeluaran di bulan ini.</p>
+    <section className={`${kartu} space-y-4`} aria-labelledby="blok-kategori">
+      <div className="space-y-0.5">
+        <h2 id="blok-kategori" className="font-display text-[16px] text-text">
+          Ke mana uangnya
+        </h2>
+        <p className="text-[12.5px] text-text-2">Pengeluaran bulan ini per kategori</p>
+      </div>
+      {rincianKategori.length === 0 ? (
+        <p className="text-[13px] text-text-3 py-6 text-center">Belum ada pengeluaran di bulan ini.</p>
       ) : (
-        <div className="h-64 w-full" role="img" aria-label={labelGrafikKategori}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartCategoryData} layout="vertical" margin={{ top: 5, right: 20, left: 40, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
-              <XAxis type="number" tick={{ fill: "var(--text-2)", fontSize: 12 }} tickFormatter={(val) => `Rp ${val / 1000}k`} />
-              <YAxis type="category" dataKey="name" width={90} tick={{ fill: "var(--text)", fontSize: 12 }} />
-              <Tooltip formatter={(val: any) => [formatRupiah(Number(val) || 0), "Total"]} contentStyle={TOOLTIP_STYLE} />
-              <Bar dataKey="total" fill="var(--primary)" radius={[0, 6, 6, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <>
+          <div className="flex h-3.5 w-full gap-[3px]" aria-hidden="true">
+            {rincianKategori.map((k, i) => (
+              <span
+                key={k.id}
+                className="h-full rounded-full min-w-[6px]"
+                style={{ flexGrow: k.total, flexBasis: 0, background: warnaKategori(k.id, i) }}
+              />
+            ))}
+          </div>
+          <ul className="space-y-3">
+            {rincianKategori.map((k, i) => {
+              const gaya = k.id === "_lain" ? null : gayaKategori(k.id);
+              const Ikon = gaya?.ikon;
+              return (
+                <li key={k.id} className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+                      gaya ? KELAS_GELEMBUNG[gaya.warna] : "bg-surface-sunken text-text-2"
+                    }`}
+                  >
+                    {Ikon ? <Ikon className="w-4 h-4" strokeWidth={2.2} /> : <span className="text-[13px] font-bold">…</span>}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13.5px] font-medium text-text truncate">{k.name}</span>
+                    <span className="flex items-center gap-1.5 text-[12px] text-text-2 font-tabular">
+                      <span aria-hidden="true" className="w-2 h-2 rounded-full shrink-0" style={{ background: warnaKategori(k.id, i) }} />
+                      {formatPersen(Math.round(k.persen))} dari total
+                    </span>
+                  </span>
+                  <span className="text-[13.5px] font-bold font-tabular text-text shrink-0">{formatRupiah(k.total)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
-    </Lipat>
+    </section>
   );
 
+  /* ── Grafik tren (terlipat di HP) ── */
   const grafikTren = (
     <Lipat title="Tren 6 bulan" summary="Pemasukan dan pengeluaran" forceOpen={lebar}>
       <div className="h-64 w-full" role="img" aria-label={labelGrafikTren}>
