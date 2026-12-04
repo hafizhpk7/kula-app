@@ -5,8 +5,8 @@ import { FEATURES } from "../../config/features";
 import { Tur } from "./Tur";
 import { langkahTurKeuangan } from "./langkahKeuangan";
 import { bacaStatusTur, simpanStatusTur } from "./penanda";
+import { Kartu } from "../../components/common/Kartu";
 
-const kartu = "bg-surface rounded-card border border-border p-5 shadow-[var(--shadow-card)]";
 
 /** Ajakan dan tur Keuangan di layar Ringkasan. Tidak menulis apa pun selain penanda tur di perangkat ini. */
 export const TurKeuangan: React.FC = () => {
@@ -33,7 +33,7 @@ export const TurKeuangan: React.FC = () => {
   return (
     <>
       {status === null && !buka && (
-        <section className={`${kartu} space-y-3`} aria-labelledby="ajakan-tur-keuangan">
+        <Kartu jarakIsi="3" aria-labelledby="ajakan-tur-keuangan">
           <h2 id="ajakan-tur-keuangan" className="sr-only">
             Tur Keuangan
           </h2>
@@ -51,7 +51,7 @@ export const TurKeuangan: React.FC = () => {
             </button>
           </div>
           {FEATURES.bantuan && <p className="text-[13px] text-text-2">Bisa diulang kapan saja dari Bantuan.</p>}
-        </section>
+        </Kartu>
       )}
       {buka && <Tur aksen="uang" langkah={langkahTurKeuangan({ bantuan: FEATURES.bantuan })} onTutup={tutup} />}
     </>
