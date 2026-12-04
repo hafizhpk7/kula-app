@@ -19,6 +19,7 @@ import {
 } from "./JadwalFilterSheet";
 import { ScheduleCheckbox } from "./ScheduleCheckbox";
 import { Kartu } from "../../../components/common/Kartu";
+import { Tombol } from "../../../components/common/Tombol";
 
 interface Props {
   profile: Profile;
@@ -169,19 +170,17 @@ export const ScheduleTab: React.FC<Props> = ({
         title="Jadwal imunisasi"
         subtitle={`${totalDone} dari ${profile.schedule.length} selesai`}
         action={
-          <button
-            type="button"
+          <Tombol nada="sekunder"
             onClick={() => setFilterOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 rounded-full border border-border-strong bg-surface text-text text-[14px] font-medium min-h-[44px] hover:bg-surface-sunken transition cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>Filter</span>
             {filterAktif > 0 && (
-              <span className="min-w-5 h-5 px-1 rounded-full bg-mod-bayi text-mod-bayi-fg text-[12px] font-bold flex items-center justify-center">
+              <span className="min-w-5 h-5 px-1 rounded-full bg-mod-bayi text-mod-bayi-fg text-12 font-bold flex items-center justify-center">
                 {filterAktif}
               </span>
             )}
-          </button>
+          </Tombol>
         }
       />
 
@@ -200,7 +199,7 @@ export const ScheduleTab: React.FC<Props> = ({
             role="radio"
             aria-checked={segmen === s.id}
             onClick={() => setSegmen(s.id)}
-            className={`flex-1 py-2 rounded-full text-[13px] min-h-[44px] transition cursor-pointer ${
+            className={`flex-1 py-2 rounded-full text-13 min-h-[44px] transition cursor-pointer ${
               segmen === s.id ? "bg-surface text-text font-semibold border border-border shadow-xs" : "text-text-2 hover:text-text font-medium"
             }`}
           >
@@ -241,13 +240,11 @@ export const ScheduleTab: React.FC<Props> = ({
           }
           action={
             filterAktif > 0 ? (
-              <button
-                type="button"
+              <Tombol nada="sekunder"
                 onClick={() => setFilters(FILTER_AWAL)}
-                className="px-5 py-2.5 rounded-full border border-border-strong text-text text-[14px] font-medium min-h-[44px] hover:bg-surface-sunken transition cursor-pointer"
               >
                 Hapus filter
-              </button>
+              </Tombol>
             ) : undefined
           }
         />
@@ -267,10 +264,10 @@ export const ScheduleTab: React.FC<Props> = ({
                   onClick={() => toggleTahun(yearNum)}
                   className="w-full flex items-center justify-between gap-3 px-1 py-2 text-left min-h-[48px] cursor-pointer"
                 >
-                  <span className="font-display text-[18px] text-text">
-                    Tahun {yearNum} <span className="text-[13px] text-text-2 font-sans font-normal">({rentang})</span>
+                  <span className="font-display text-18 text-text">
+                    Tahun {yearNum} <span className="text-13 text-text-2 font-sans font-normal">({rentang})</span>
                   </span>
-                  <span className="flex items-center gap-2 text-[13px] text-text-2 font-medium font-tabular">
+                  <span className="flex items-center gap-2 text-13 text-text-2 font-medium font-tabular">
                     {selesaiTahun}/{semuaTahun.length} selesai
                     <ChevronDown className={`w-5 h-5 transition-transform ${terbuka ? "rotate-180" : ""}`} />
                   </span>
@@ -303,7 +300,7 @@ export const ScheduleTab: React.FC<Props> = ({
                         >
                           <span className="flex-1 min-w-0 space-y-0.5">
                             <span
-                              className={`block text-[15px] font-semibold leading-snug break-words ${
+                              className={`block text-15 font-semibold leading-snug break-words ${
                                 isDone ? "text-text-2 line-through" : "text-text"
                               }`}
                             >
@@ -333,7 +330,7 @@ export const ScheduleTab: React.FC<Props> = ({
         /* Table View with robust structured layout and responsive overflow */
         <Kartu as="div" varian="tanpaPadding">
           <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full text-left text-[14px] min-w-[720px] table-fixed border-collapse">
+            <table className="w-full text-left text-14 min-w-[720px] table-fixed border-collapse">
               <colgroup>
                 <col className="w-[168px]" />
                 <col className="min-w-[260px]" />
@@ -342,7 +339,7 @@ export const ScheduleTab: React.FC<Props> = ({
                 <col className="w-[168px]" />
                 <col className="w-[88px]" />
               </colgroup>
-              <thead className="bg-surface-sunken border-b border-border text-[12px] font-semibold text-text-2 uppercase tracking-wider">
+              <thead className="bg-surface-sunken border-b border-border text-12 font-semibold text-text-2 uppercase tracking-wider">
                 <tr>
                   <th scope="col" className="py-3 px-4 text-left">
                     Status
@@ -367,7 +364,7 @@ export const ScheduleTab: React.FC<Props> = ({
               <tbody className="divide-y divide-border/70">
                 {displayedRows.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-10 text-center text-text-2 text-[14px]">
+                    <td colSpan={6} className="py-10 text-center text-text-2 text-14">
                       Tidak ada imunisasi yang cocok dengan filter atau kata kunci.
                     </td>
                   </tr>
@@ -403,7 +400,7 @@ export const ScheduleTab: React.FC<Props> = ({
                               <button
                                 type="button"
                                 onClick={() => onOpenVaccineDetail(item.row.ref)}
-                                className={`font-semibold text-[14px] text-left hover:text-primary transition-colors cursor-pointer break-words leading-snug ${
+                                className={`font-semibold text-14 text-left hover:text-primary transition-colors cursor-pointer break-words leading-snug ${
                                   isDone ? "text-text-2 line-through" : "text-text"
                                 }`}
                               >
@@ -423,7 +420,7 @@ export const ScheduleTab: React.FC<Props> = ({
 
                         {/* 3. Age Column */}
                         <td className="py-3 px-4 align-middle whitespace-nowrap">
-                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-[12px] font-medium bg-surface-sunken text-text border border-border">
+                          <span className="inline-block px-2 py-0.5 rounded-[6px] text-12 font-medium bg-surface-sunken text-text border border-border">
                             {item.row.usia}
                           </span>
                         </td>
@@ -434,14 +431,14 @@ export const ScheduleTab: React.FC<Props> = ({
                         </td>
 
                         {/* 5. Cost Column: Tabular price estimate */}
-                        <td className="py-3 px-4 align-middle whitespace-nowrap font-tabular text-[13px] font-medium">
+                        <td className="py-3 px-4 align-middle whitespace-nowrap font-tabular text-13 font-medium">
                           {priceInfo.isFree ? (
                             <span className="text-primary font-semibold">{priceInfo.text}</span>
                           ) : (
                             <div>
                               <span className="text-text">{priceInfo.text}</span>
                               {priceInfo.warningNote && (
-                                <span className="block text-[12px] text-warning-text bg-warning-tint border border-warning/20 rounded px-1.5 py-0.5 mt-0.5 w-max font-medium">
+                                <span className="block text-12 text-warning-text bg-warning-tint border border-warning/20 rounded px-1.5 py-0.5 mt-0.5 w-max font-medium">
                                   {priceInfo.warningNote}
                                 </span>
                               )}
@@ -454,7 +451,7 @@ export const ScheduleTab: React.FC<Props> = ({
                           <button
                             type="button"
                             onClick={() => onOpenVaccineDetail(item.row.ref)}
-                            className="px-2.5 py-1 text-[13px] text-primary hover:text-primary-hover hover:bg-primary-tint font-semibold rounded-[6px] transition cursor-pointer min-h-[44px] inline-flex items-center justify-center border border-transparent hover:border-primary/20"
+                            className="px-2.5 py-1 text-13 text-primary hover:text-primary-hover hover:bg-primary-tint font-semibold rounded-[6px] transition cursor-pointer min-h-[44px] inline-flex items-center justify-center border border-transparent hover:border-primary/20"
                           >
                             Detail
                           </button>
@@ -466,7 +463,7 @@ export const ScheduleTab: React.FC<Props> = ({
               </tbody>
             </table>
           </div>
-          <p className="lg:hidden text-[12px] text-text-2 mt-2 px-4 pb-3">
+          <p className="lg:hidden text-12 text-text-2 mt-2 px-4 pb-3">
             Geser ke samping untuk melihat kolom lainnya.
           </p>
         </Kartu>
