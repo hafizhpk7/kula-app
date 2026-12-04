@@ -15,11 +15,11 @@ import { BATAS_BARIS_IMPOR, buatBatchId, keMasukanDraf, sertakanBawaan } from ".
 import { bacaProfil, cocokkanProfil, hapusProfil, ProfilCsv, simpanProfil, tandaJudul } from "../impor/profil";
 import { Kartu } from "../../../components/common/Kartu";
 import { Tombol } from "../../../components/common/Tombol";
+import { Field, Isian, Pilihan } from "../../../components/common/Field";
 
 const JUMLAH_PRATINJAU = 10;
 const PEMISAH_PILIHAN: [string, string][] = [["auto", "Otomatis"], [",", "Koma ( , )"], [";", "Titik koma ( ; )"], ["\t", "Tab"], ["|", "Garis tegak ( | )"]];
 
-const kelasInput = "w-full px-3 py-2 text-15 rounded-control border border-border-strong bg-surface text-text min-h-[44px]";
 
 interface Hasil {
   baru: number;
@@ -249,10 +249,9 @@ export const ImporCsvPage: React.FC = () => {
                   </p>
                 )}
                 <div className="space-y-1">
-                  <label htmlFor="csv-penyedia" className="text-13 font-medium text-text">
-                    Nama bank atau e-wallet
-                  </label>
-                  <input id="csv-penyedia" list="csv-saran-penyedia" value={penyedia} maxLength={40} onChange={(e) => setPenyedia(e.target.value)} placeholder="Contoh: BCA, GoPay" className={kelasInput} />
+                  <Field id="csv-penyedia" label="Nama bank atau e-wallet">
+                    <Isian list="csv-saran-penyedia" value={penyedia} maxLength={40} onChange={(e) => setPenyedia(e.target.value)} placeholder="Contoh: BCA, GoPay" />
+                  </Field>
                   <datalist id="csv-saran-penyedia">
                     {saranPenyedia.map((s) => (
                       <option key={s} value={s} />
@@ -265,43 +264,39 @@ export const ImporCsvPage: React.FC = () => {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label htmlFor="csv-pemisah" className="text-13 font-medium text-text">
-                      Pemisah kolom
-                    </label>
-                    <select id="csv-pemisah" value={pemisahPaksa} onChange={(e) => setPemisahPaksa(e.target.value)} className={kelasInput}>
-                      {PEMISAH_PILIHAN.map(([v, l]) => (
-                        <option key={v} value={v}>
-                          {l}
-                        </option>
-                      ))}
-                    </select>
+                    <Field id="csv-pemisah" label="Pemisah kolom">
+                      <Pilihan value={pemisahPaksa} onChange={(e) => setPemisahPaksa(e.target.value)}>
+                        {PEMISAH_PILIHAN.map(([v, l]) => (
+                          <option key={v} value={v}>
+                            {l}
+                          </option>
+                        ))}
+                      </Pilihan>
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-judul" className="text-13 font-medium text-text">
-                      Baris judul kolom (0 = tanpa judul)
-                    </label>
-                    <input id="csv-judul" type="number" min={0} max={rekaman.length} value={judulKe} onChange={(e) => ubahJudulKe(Number(e.target.value) || 0)} className={kelasInput} />
+                    <Field id="csv-judul" label="Baris judul kolom (0 = tanpa judul)">
+                      <Isian type="number" min={0} max={rekaman.length} value={judulKe} onChange={(e) => ubahJudulKe(Number(e.target.value) || 0)} />
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-angka" className="text-13 font-medium text-text">
-                      Format angka
-                    </label>
-                    <select id="csv-angka" value={formatAngka} onChange={(e) => setFormatAngka(e.target.value as FormatAngka | "auto")} className={kelasInput}>
-                      <option value="auto">Otomatis{formatAngka === "auto" ? ` (${uraian.formatAngka === "id" ? "1.234,56" : "1234.56"})` : ""}</option>
-                      <option value="id">Titik ribuan, koma desimal (1.234,56)</option>
-                      <option value="en">Koma ribuan, titik desimal (1,234.56)</option>
-                      <option value="polos">Tanpa ribuan, titik desimal (1234.56)</option>
-                    </select>
+                    <Field id="csv-angka" label="Format angka">
+                      <Pilihan value={formatAngka} onChange={(e) => setFormatAngka(e.target.value as FormatAngka | "auto")}>
+                        <option value="auto">Otomatis{formatAngka === "auto" ? ` (${uraian.formatAngka === "id" ? "1.234,56" : "1234.56"})` : ""}</option>
+                        <option value="id">Titik ribuan, koma desimal (1.234,56)</option>
+                        <option value="en">Koma ribuan, titik desimal (1,234.56)</option>
+                        <option value="polos">Tanpa ribuan, titik desimal (1234.56)</option>
+                      </Pilihan>
+                    </Field>
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="csv-tanggal" className="text-13 font-medium text-text">
-                      Urutan tanggal
-                    </label>
-                    <select id="csv-tanggal" value={urutanTanggal} onChange={(e) => setUrutanTanggal(e.target.value as UrutanTanggal)} className={kelasInput}>
-                      <option value="auto">Otomatis{urutanTanggal === "auto" ? ` (${uraian.urutanTanggal === "dmy" ? "hari/bulan" : "bulan/hari"})` : ""}</option>
-                      <option value="dmy">Hari/bulan/tahun</option>
-                      <option value="mdy">Bulan/hari/tahun</option>
-                    </select>
+                    <Field id="csv-tanggal" label="Urutan tanggal">
+                      <Pilihan value={urutanTanggal} onChange={(e) => setUrutanTanggal(e.target.value as UrutanTanggal)}>
+                        <option value="auto">Otomatis{urutanTanggal === "auto" ? ` (${uraian.urutanTanggal === "dmy" ? "hari/bulan" : "bulan/hari"})` : ""}</option>
+                        <option value="dmy">Hari/bulan/tahun</option>
+                        <option value="mdy">Bulan/hari/tahun</option>
+                      </Pilihan>
+                    </Field>
                   </div>
                 </div>
               </Kartu>
@@ -362,14 +357,13 @@ export const ImporCsvPage: React.FC = () => {
 
                   {belumArah.length > 0 && (
                     <div className="space-y-1 bg-warning-tint/60 border border-warning/30 rounded-control p-3">
-                      <label htmlFor="csv-arah-bawaan" className="text-13 font-medium text-text">
-                        {belumArah.length} baris tidak punya tanda masuk atau keluar. Anggap semuanya:
-                      </label>
-                      <select id="csv-arah-bawaan" value={arahBawaan} onChange={(e) => setArahBawaan(e.target.value as ArahAngka | "")} className={kelasInput}>
-                        <option value="">Pilih per baris</option>
-                        <option value="keluar">Pengeluaran (keluar)</option>
-                        <option value="masuk">Pemasukan (masuk)</option>
-                      </select>
+                      <Field id="csv-arah-bawaan" label={<>{belumArah.length} baris tidak punya tanda masuk atau keluar. Anggap semuanya:</>}>
+                        <Pilihan value={arahBawaan} onChange={(e) => setArahBawaan(e.target.value as ArahAngka | "")}>
+                          <option value="">Pilih per baris</option>
+                          <option value="keluar">Pengeluaran (keluar)</option>
+                          <option value="masuk">Pemasukan (masuk)</option>
+                        </Pilihan>
+                      </Field>
                     </div>
                   )}
 
