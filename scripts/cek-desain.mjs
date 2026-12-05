@@ -5,9 +5,9 @@
 //   1. warna: hex atau rgb()/rgba() ditulis langsung. Warna harus lewat token
 //      (`bg-primary`, `var(--…)`). Pengecualian hanya di DAFTAR_PENGECUALIAN_WARNA,
 //      tiap butir wajib punya alasan tertulis.
-//   2. kartu-manual, tombol-manual, dan pembungkus-halaman: string kelas yang ditulis
+//   2. kartu-manual, tombol-manual, pembungkus-halaman, bar-manual, dan banner-manual: string kelas yang ditulis
 //      ulang di luar komponennya (Kartu, Tombol, Halaman). Pakai <Kartu>, <Tombol>,
-//      <TautanTombol>, <Halaman>. Sisa lama dicatat di scripts/cek-desain.baseline.json
+//      <TautanTombol>, <Halaman>, <BarProgres>, <Banner>. Sisa lama dicatat di scripts/cek-desain.baseline.json
 //      (hitungan per berkas); hitungan tidak boleh naik. Turun itu bagus: jalankan
 //      `node scripts/cek-desain.mjs --perbarui` untuk mengunci angka baru.
 //
@@ -29,6 +29,8 @@ const KOMPONEN_PEMILIK = new Set([
   "src/components/common/Tombol.tsx",
   "src/components/common/Field.tsx",
   "src/components/common/Halaman.tsx", // blok KerangkaMemuat meniru bentuk kartu
+  "src/components/common/BarProgres.tsx",
+  "src/components/common/Banner.tsx",
 ]);
 
 // Warna literal yang sah. `pola` (opsional) membatasi pada baris yang memuat teks itu;
@@ -55,7 +57,15 @@ const POLA_TOMBOL = (b) =>
 
 const POLA_PEMBUNGKUS = (b) => /\bspace-y-[0-9]\b/.test(b) && /\banimate-fadeIn\b/.test(b) && /\bw-full\b/.test(b);
 
+const POLA_BAR = (b) => /role="progressbar"/.test(b);
+const POLA_BANNER = (b) =>
+  /\brounded-(control|card|xl)\b/.test(b) &&
+  /\bbg-(info|warning|danger|primary)-tint\b/.test(b) &&
+  /\bborder-(info|warning|danger|primary)\//.test(b);
+
 const ATURAN_KELAS = [
+  { id: "bar-manual", uji: POLA_BAR, saran: "pakai <BarProgres> (src/components/common/BarProgres.tsx)" },
+  { id: "banner-manual", uji: POLA_BANNER, saran: "pakai <Banner> (src/components/common/Banner.tsx)" },
   { id: "pembungkus-halaman", uji: POLA_PEMBUNGKUS, saran: "pakai <Halaman> (src/components/common/Halaman.tsx)" },
   { id: "kartu-manual", uji: POLA_KARTU, saran: "pakai <Kartu> (src/components/common/Kartu.tsx)" },
   { id: "tombol-manual", uji: POLA_TOMBOL, saran: "pakai <Tombol> atau <TautanTombol> (src/components/common/Tombol.tsx)" },

@@ -1,4 +1,23 @@
 {
+  "bar-manual": {},
+  "banner-manual": {
+    "src/components/auth/AuthScreen.tsx": 1,
+    "src/modules/bayi/components/KeuanganTab.tsx": 2,
+    "src/modules/bayi/components/ProfileModal.tsx": 1,
+    "src/modules/bayi/components/PWABanner.tsx": 1,
+    "src/modules/bayi/components/VaccineDetailModal.tsx": 1,
+    "src/modules/bayi/mpasi/components/MpasiHalaman.tsx": 1,
+    "src/modules/bayi/mpasi/components/PanduanReaksi.tsx": 1,
+    "src/modules/bayi/resep/components/ResepHalaman.tsx": 1,
+    "src/modules/bayi/tumbuhkembang/components/JurnalView.tsx": 1,
+    "src/modules/bayi/tumbuhkembang/components/MomenHalaman.tsx": 1,
+    "src/modules/bayi/tumbuhkembang/components/PertumbuhanSection.tsx": 1,
+    "src/modules/bayi/tumbuhkembang/components/RiwayatKpsp.tsx": 1,
+    "src/modules/keuangan/pages/ImporCsvPage.tsx": 1,
+    "src/modules/keuangan/pages/PengaturanPage.tsx": 1,
+    "src/modules/keuangan/pages/RingkasanPage.tsx": 1,
+    "src/shell/family/pages/FamilyPage.tsx": 1
+  },
   "pembungkus-halaman": {
     "src/modules/bantuan/ArtikelPage.tsx": 1,
     "src/modules/bayi/beranda/BerandaView.tsx": 1,
@@ -30,10 +49,9 @@
     "src/modules/keuangan/components/MonthSelector.tsx": 1,
     "src/modules/keuangan/pages/LaporanPage.tsx": 1,
     "src/modules/keuangan/pages/PengaturanPage.tsx": 1,
-    "src/modules/keuangan/pages/RingkasanPage.tsx": 2,
+    "src/modules/keuangan/pages/RingkasanPage.tsx": 1,
     "src/modules/tur/Tur.tsx": 1,
     "src/shell/components/ShellHeader.tsx": 1,
-    "src/shell/family/components/FamilyEmpty.tsx": 1,
     "src/shell/family/pages/FamilyPage.tsx": 4
   },
   "tombol-manual": {

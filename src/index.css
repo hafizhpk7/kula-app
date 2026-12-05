@@ -30,6 +30,7 @@
   --warning: #C98F28;
   --warning-text: #8F5E0F;
   --warning-tint: #FFF2CC;
+  --warning-bar: #A86F0E; /* isi bar progres: 3,44:1 terhadap --track (isi --warning hanya 2,28:1) */
   --danger: #BA3826;
   --danger-text: #BA3826;
   --danger-tint: #FBE7E3;
@@ -147,6 +148,7 @@
   --warning: #E0A73E;
   --warning-text: #ECC36D;
   --warning-tint: #3A2F1C;
+  --warning-bar: #E0A73E; /* sama dengan --warning: 4,66:1 terhadap --track gelap */
   --danger: #E87261;
   --danger-text: #F29A8C;
   --danger-tint: #3A221E;
@@ -237,6 +239,7 @@
   --color-warning: var(--warning);
   --color-warning-text: var(--warning-text);
   --color-warning-tint: var(--warning-tint);
+  --color-warning-bar: var(--warning-bar);
 
   --color-danger: var(--danger);
   --color-danger-text: var(--danger-text);

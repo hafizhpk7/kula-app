@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { AppShell } from "../../shell/components/AppShell";
-import { WARNA } from "../../components/common/UbinFitur";
+import { GelembungIkon } from "../../components/common/GelembungIkon";
 import { artikelTersedia, cariArtikel, type BenderaBantuan } from "./artikel";
 import { Tebal, benderaBantuan } from "./bantuan";
 import { kelasTombol } from "../../components/common/Tombol";
@@ -25,9 +25,7 @@ export const ArtikelIsi: React.FC<{ id: string; bendera: BenderaBantuan }> = ({ 
   return (
     <article className="space-y-5 animate-fadeIn w-full max-w-[720px] mx-auto" aria-labelledby="artikel-judul">
       <div className="flex items-center gap-2 text-[13px] text-text-2">
-        <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${WARNA[a.warna]}`}>
-          <Ikon className="w-5 h-5" aria-hidden="true" />
-        </span>
+        <GelembungIkon warna={a.warna} ikon={Ikon} ukuran="9" />
         <span>{a.jalur}</span>
       </div>
       <div className="space-y-2">
@@ -85,9 +83,7 @@ export const ArtikelIsi: React.FC<{ id: string; bendera: BenderaBantuan }> = ({ 
               return (
                 <li key={t!.id}>
                   <Link to={`/bantuan/${t!.id}`} className="flex items-center gap-3 px-4 py-3 min-h-[56px] hover:bg-surface-sunken transition">
-                    <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${WARNA[t!.warna]}`}>
-                      <TI className="w-5 h-5" aria-hidden="true" />
-                    </span>
+                    <GelembungIkon warna={t!.warna} ikon={TI} />
                     <span className="flex-1 min-w-0 text-[15px] font-semibold text-text">{t!.judul}</span>
                     <ChevronRight className="w-5 h-5 text-text-2 shrink-0" aria-hidden="true" />
                   </Link>

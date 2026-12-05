@@ -124,7 +124,7 @@ Baris dalam kartu dipisah `divide-y divide-border`. Baris yang bisa diketuk: sel
 
 ### Bar progres
 
-`role="progressbar"` dengan `aria-valuenow/min/max` dan label. Tepi bar `border-field` (≥ 3:1), alur `track`, isi: `primary` normal, `warning` ≥ 80%, `danger` > 100%. Persen dan status ditulis sebagai teks ("93% · hampir habis", "117% · lewat batas") dan ikon peringatan untuk dua keadaan terakhir. *(RingkasanPage; CONTRAST-SESI6)*
+**Pakai `<BarProgres>`** (`src/components/common/BarProgres.tsx`); jangan menulis ulang `role="progressbar"`. Isi `peringatan` memakai token `warning-bar` (terang `#A86F0E`, 3,44:1 terhadap `track`; gelap sama dengan `warning`, 4,66:1), menutup celah kontras 2,28:1 (Keputusan 9). Nilai di atas `maks` dipotong ke `maks`. `role="progressbar"` dengan `aria-valuenow/min/max` dan label. Tepi bar `border-field` (≥ 3:1), alur `track`, isi: `primary` normal, `warning` ≥ 80%, `danger` > 100%. Persen dan status ditulis sebagai teks ("93% · hampir habis", "117% · lewat batas") dan ikon peringatan untuk dua keadaan terakhir. *(RingkasanPage; CONTRAST-SESI6)*
 
 ### Lencana dan status
 
@@ -132,7 +132,7 @@ Baris dalam kartu dipisah `divide-y divide-border`. Baris yang bisa diketuk: sel
 
 ### Banner
 
-`bg-{info|warning|danger|primary|accent}-tint` + `border` berwarna ramp yang sama (alfa 20 sampai 30%) + `rounded-card`/`rounded-control`; ikon di kiri dan satu tautan aksi di kanan. Contoh: banner klaim asuransi dan "Perlu dicek" di Ringkasan Keuangan.
+**Pakai `<Banner>`** (`src/components/common/Banner.tsx`): satu bentuk `rounded-control p-3.5`, latar tint penuh, batas `{nada}/30`; bahaya boleh `peran="alert"`. Bentuk yang dulu terlihat: `bg-{info|warning|danger|primary|accent}-tint` + `border` berwarna ramp yang sama (alfa 20 sampai 30%) + `rounded-card`/`rounded-control`; ikon di kiri dan satu tautan aksi di kanan. Contoh: banner klaim asuransi dan "Perlu dicek" di Ringkasan Keuangan.
 
 ### Keadaan kosong, loading, galat
 
@@ -179,6 +179,9 @@ Katalog hidup: `/dev/komponen` (hanya mode dev, `src/shell/pages/KatalogKomponen
 | `Tombol`, `TautanTombol` (+ `kelasTombol`) | `components/common/Tombol.tsx` | Tombol dan tautan berbentuk tombol | nada `primer`/`sekunder`/`bahaya`/`modul`; ukuran 44 atau 48; `penuh`, `ikon`, `sibuk` |
 | `Field`, `Isian`, `Pilihan`, `IsianPanjang` | `components/common/Field.tsx` | Isian formulir berlabel | `bantuan`, `galat`, `labelTersembunyi`; latar `biasa`/`cekung` |
 | `Halaman` (+ `KerangkaMemuat`) | `components/common/Halaman.tsx` | Kerangka isi halaman: pembungkus berjarak dan berlebar baku, judul, tautan induk, keadaan memuat dan galat | `lebar` penuh/baca/duaKolom/sempit; `jarak` 4/5; `status` siap/memuat/galat |
+| `BarProgres` | `components/common/BarProgres.tsx` | Semua bar progres (nilai, maks, label wajib) | nada primer/peringatan/bahaya; tinggi sm/md/lg; latar track/kaca |
+| `Banner` | `components/common/Banner.tsx` | Pemberitahuan satu blok di dalam halaman | nada info/peringatan/bahaya/primer; `ikon`, `aksi`, `peran` |
+| `GelembungIkon` | `components/common/GelembungIkon.tsx` | Lingkaran berwarna ubin dengan ikon di baris daftar | `warna` (ubin), `ukuran` 9/10 |
 | `FieldError`, `ariaField` | `components/common/FieldError.tsx` | Galat isian yang dirangkai manual | |
 | `IconButton` | `components/common/IconButton.tsx` | Tombol ikon tunggal (label wajib) | |
 | `UbinFitur` | `components/common/UbinFitur.tsx` | Gelembung ikon berwarna (peta `WARNA`) | |
@@ -220,4 +223,4 @@ Dijawab oleh Claude atas delegasi pemilik produk (2026-12-04). Prinsip pemilihan
 
 ### Dampak ke sesi berikutnya
 
-DS2 sampai DS5 selesai; DS6 menambah komponen `Halaman`; DS7 memigrasikan 34 halaman. Belum dikerjakan: `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.
+DS2 sampai DS5 selesai; DS6 menambah komponen `Halaman`; DS7 memigrasikan 34 halaman; DS9 menambah `BarProgres`, `Banner`, `GelembungIkon` dan token `warning-bar`. Belum dikerjakan (DS10): `warning-bar` (menunggu `BarProgres`), `Banner`, gelembung ikon sebagai komponen sendiri, penghapusan `GratisBadge`/`ScheduleStatusBadge`, dan migrasi sisa baseline.

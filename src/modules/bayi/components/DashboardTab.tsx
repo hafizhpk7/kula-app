@@ -12,6 +12,7 @@ import { PageHeader } from "../../../components/common/PageHeader";
 import { useLayarLebar } from "../../../hooks/useMediaQuery";
 import { Kartu, kelasKartu } from "../../../components/common/Kartu";
 import { Tombol, kelasTombol } from "../../../components/common/Tombol";
+import { BarProgres } from "../../../components/common/BarProgres";
 
 interface Props {
   profile: Profile;
@@ -204,16 +205,7 @@ export const DashboardTab: React.FC<Props> = ({
         </span>
       </div>
       <div className="relative pt-5">
-        <div
-          className="w-full bg-track border border-field rounded-full h-3 overflow-hidden"
-          role="progressbar"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label="Kemajuan imunisasi"
-        >
-          <div className="bg-primary h-full rounded-full transition-all duration-300" style={{ width: `${progressPercent}%` }} />
-        </div>
+        <BarProgres nilai={progressPercent} tinggi="lg" label="Kemajuan imunisasi" />
         {/* Kura kecil mengikuti ujung bar (HP); dijaga agar tidak keluar kartu */}
         <div
           className="absolute top-0 w-9 -translate-x-1/2 transition-all duration-300 lg:hidden"

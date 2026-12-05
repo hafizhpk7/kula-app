@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { KuraBerenang } from "../../components/common/LautKura";
 import { BottomSheet } from "../../components/common/BottomSheet";
-import { WARNA } from "../../components/common/UbinFitur";
+import { GelembungIkon } from "../../components/common/GelembungIkon";
 import { FEATURES } from "../../config/features";
 import { artikelTersedia } from "../bantuan/artikel";
 import { bacaStatusTur } from "../tur/penanda";
@@ -29,9 +29,7 @@ export const IsiRilis: React.FC<{ rilis: Rilis[]; bendera: BenderaRilis; onTutup
           const Ikon = b.ikon;
           return (
             <li key={b.id} className="flex items-start gap-3 py-3">
-              <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${WARNA[b.warna]}`}>
-                <Ikon className="w-5 h-5" aria-hidden="true" />
-              </span>
+              <GelembungIkon warna={b.warna} ikon={Ikon} />
               <div className="min-w-0">
                 <h3 className="text-[15px] font-semibold text-text">{b.judul}</h3>
                 <p className="text-[14px] text-text-2 leading-relaxed">{b.isi}</p>

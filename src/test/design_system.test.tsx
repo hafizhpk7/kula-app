@@ -11,6 +11,10 @@ import { Tombol, TautanTombol, kelasTombol } from "../components/common/Tombol";
 import { Field, Isian, Pilihan, IsianPanjang, bantuanId } from "../components/common/Field";
 import { errId } from "../components/common/FieldError";
 import { Halaman } from "../components/common/Halaman";
+import { BarProgres } from "../components/common/BarProgres";
+import { Banner } from "../components/common/Banner";
+import { GelembungIkon } from "../components/common/GelembungIkon";
+import { AlertTriangle } from "lucide-react";
 
 describe("Kartu (DS2)", () => {
   it("varian memberi padding dan latar yang benar", () => {
@@ -326,5 +330,109 @@ describe("Halaman (DS6)", () => {
     );
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.getByText("Hubungi kami.")).toBeInTheDocument();
+  });
+});
+
+describe("BarProgres (DS9)", () => {
+  it("progressbar bernama dengan nilai, batas, dan lebar isi", () => {
+    render(<BarProgres nilai={45} label="Anggaran Makan terpakai" />);
+    const bar = screen.getByRole("progressbar", { name: "Anggaran Makan terpakai" });
+    expect(bar).toHaveAttribute("aria-valuenow", "45");
+    expect(bar).toHaveAttribute("aria-valuemin", "0");
+    expect(bar).toHaveAttribute("aria-valuemax", "100");
+    expect((bar.firstElementChild as HTMLElement).style.width).toBe("45%");
+    expect(bar.className).toContain("border-field");
+    expect(bar.className).toContain("h-2.5");
+  });
+
+  it("nilai di atas maks dipotong ke maks, di bawah nol jadi nol", () => {
+    const { rerender } = render(<BarProgres nilai={117} label="x" />);
+    let bar = screen.getByRole("progressbar");
+    expect(bar).toHaveAttribute("aria-valuenow", "100");
+    expect((bar.firstElementChild as HTMLElement).style.width).toBe("100%");
+    rerender(<BarProgres nilai={-5} label="x" />);
+    bar = screen.getByRole("progressbar");
+    expect(bar).toHaveAttribute("aria-valuenow", "0");
+  });
+
+  it("maks sendiri (rupiah) dan maks nol tidak membagi nol", () => {
+    const { rerender } = render(<BarProgres nilai={250} maks={1000} label="Tabungan" />);
+    expect((screen.getByRole("progressbar").firstElementChild as HTMLElement).style.width).toBe("25%");
+    rerender(<BarProgres nilai={5} maks={0} label="Tabungan" />);
+    expect((screen.getByRole("progressbar").firstElementChild as HTMLElement).style.width).toBe("0%");
+  });
+
+  it("nada memilih isi; peringatan memakai warning-bar, bukan warning", () => {
+    const { rerender } = render(<BarProgres nilai={50} label="x" nada="peringatan" />);
+    const isi = () => screen.getByRole("progressbar").firstElementChild as HTMLElement;
+    expect(isi().className).toContain("bg-warning-bar");
+    expect(isi().className).not.toMatch(/bg-warning(?!-)/);
+    rerender(<BarProgres nilai={50} label="x" nada="bahaya" />);
+    expect(isi().className).toContain("bg-danger");
+    rerender(<BarProgres nilai={50} label="x" />);
+    expect(isi().className).toContain("bg-primary");
+  });
+
+  it("tinggi dan latar", () => {
+    render(<BarProgres nilai={1} label="x" tinggi="lg" latar="kaca" />);
+    const bar = screen.getByRole("progressbar");
+    expect(bar.className).toContain("h-3");
+    expect(bar.className).toContain("bg-surface/70");
+  });
+});
+
+describe("Banner (DS9)", () => {
+  it("satu bentuk untuk semua nada", () => {
+    for (const nada of ["info", "peringatan", "bahaya", "primer"] as const) {
+      const { unmount } = render(<Banner nada={nada}>Teks {nada}</Banner>);
+      const el = screen.getByText(`Teks ${nada}`).parentElement as HTMLElement;
+      expect(el.className).toContain("rounded-control");
+      expect(el.className).toContain("p-3.5");
+      expect(el.className).toContain(`bg-${{ info: "info", peringatan: "warning", bahaya: "danger", primer: "primary" }[nada]}-tint`);
+      unmount();
+    }
+  });
+
+  it("peran alert, ikon dekoratif, dan aksi", () => {
+    render(
+      <Banner nada="bahaya" peran="alert" ikon={AlertTriangle} aksi={<a href="#x">Periksa</a>}>
+        Kode tidak berlaku.
+      </Banner>
+    );
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Kode tidak berlaku.");
+    expect(alert.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    expect(alert).toContainElement(screen.getByRole("link", { name: "Periksa" }));
+    expect(alert.className).toContain("text-danger-text");
+  });
+
+  it("tanpa peran tidak menjadi alert", () => {
+    render(<Banner nada="info">Info</Banner>);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+});
+
+describe("GelembungIkon (DS9)", () => {
+  it("warna ubin, ukuran, dan ikon dekoratif", () => {
+    const { container } = render(<GelembungIkon warna="coral" ikon={AlertTriangle} ukuran="9" />);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el.className).toContain("w-9");
+    expect(el.className).toContain("bg-ubin-coral");
+    expect(el.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
+  it("ukuran bawaan 40px", () => {
+    const { container } = render(<GelembungIkon warna="hijau" ikon={AlertTriangle} />);
+    expect((container.firstElementChild as HTMLElement).className).toContain("w-10");
+  });
+});
+
+describe("Token warning-bar (DS9)", () => {
+  const css = fs.readFileSync(path.resolve("src/index.css"), "utf-8");
+  it("ada di terang dan gelap dan dipetakan ke utilitas", () => {
+    const gelap = css.slice(css.indexOf('[data-theme="dark"]'), css.indexOf("@theme"));
+    const terang = css.slice(0, css.indexOf('[data-theme="dark"]'));
+    expect(terang).toMatch(/--warning-bar:\s*#A86F0E/i);
+    expect(gelap).toMatch(/--warning-bar:\s*#E0A73E/i);
+    expect(css).toContain("--color-warning-bar: var(--warning-bar)");
   });
 });

@@ -8,6 +8,7 @@ import { labelHasil } from "../logic/istilah";
 import { DisclaimerTumbuhKembang } from "./DisclaimerTumbuhKembang";
 import { Kartu } from "../../../../components/common/Kartu";
 import { kelasTombol } from "../../../../components/common/Tombol";
+import { BarProgres } from "../../../../components/common/BarProgres";
 
 interface Props {
   formulir: FormulirKpsp;
@@ -216,16 +217,7 @@ export const KpspFlow: React.FC<Props> = ({ formulir, dikoreksi, readOnly, onSim
             </h2>
             <span className="text-12 text-text-2">KPSP {formulir.umurBulan} bulan</span>
           </div>
-          <div
-            className="w-full bg-track border border-field rounded-full h-2 overflow-hidden"
-            role="progressbar"
-            aria-valuenow={persen}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Kemajuan KPSP"
-          >
-            <div className="bg-primary h-full rounded-full" style={{ width: `${persen}%` }} />
-          </div>
+          <BarProgres nilai={persen} tinggi="sm" label="Kemajuan KPSP" />
         </div>
 
         <div className="flex items-center gap-2 flex-wrap text-12">
